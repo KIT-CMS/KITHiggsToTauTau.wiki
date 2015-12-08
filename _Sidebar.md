@@ -9,10 +9,12 @@
 
 1. [Skimming](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Skimming)
 1. [Analysis](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Analysis)
-1. [Postprocessing](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Postprocessing)
+1. [Post-processing](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Post-processing)
 
 
 ***
 
 *Tutorials*
 
+- [Getting Started](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Getting_Started)
+- Git and GitHub
