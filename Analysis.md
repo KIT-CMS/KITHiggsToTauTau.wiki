@@ -18,7 +18,7 @@ In every new shell, CMSSW needs to be setup up and also some settings for the an
 export VO_CMS_SW_DIR=/cvmfs/cms.cern.ch
 source $VO_CMS_SW_DIR/cmsset_default.sh
 
-cd <path/to/CMSSW_X_Y_Z/src>
+cd <path/to/CMSSW_X_Y_Z>/src/
 cmsenv
 
 source ${CMSSW_BASE}/src/HiggsAnalysis/KITHiggsToTauTau/scripts/ini_KITHiggsToTauTauAnalysis.sh
