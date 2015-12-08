@@ -16,5 +16,5 @@
 
 *Tutorials*
 
-- [Getting Started](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Getting_Started)
+- [Getting Started](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Getting-Started)
 - Git and GitHub
