@@ -101,7 +101,7 @@ This works for every ROOT file and is not limited to Artus outputs. HarryPlotter
 
 - **1D profile histogram**
 	```bash
-	higgsplot.py -i output.root -f mt/ntuple -x eta_1 -y pt_1 -tree-draw-options prof
+	higgsplot.py -i output.root -f mt/ntuple -x eta_1 -y pt_1 --tree-draw-options prof -m E
 	```
 
 ## Basic Plots from (Drawable) ROOT Objects
