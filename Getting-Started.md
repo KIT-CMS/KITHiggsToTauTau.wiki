@@ -23,7 +23,6 @@ Request to be subscribed to the following mailing lists:
 - kit-higgs@lists.kit.edu: ask PhD students. Forum for discussions related to the Higgs analysis.
 - cms-htautau-work@cern.ch: ask Roger. H->tautau working group at CERN
 - cms-tau-desy-kit@desy.de: ask Roger. German H->tautau working group
-
 - ekp-hh-l@lists.kit.edu/ekp-hh@lists.kit.edu: ask PhD students if not automatically subscribed. General EKP discussions
 - ekp-quastis@lists.kit.edu: ask PhD students. Read by group of Prof. Quast.
 
@@ -43,7 +42,6 @@ Ask PhD students for commit rights in the following repositories by telling them
 
 - [Artus](https://github.com/artus-analysis/Artus)
 - [KITHiggsToTauTau](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau)
-
 - [Kappa](https://github.com/KappaAnalysis/Kappa)
 - [KappaTools](https://github.com/KappaAnalysis/KappaTools)
 

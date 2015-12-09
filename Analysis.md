@@ -7,7 +7,7 @@ wget https://raw.githubusercontent.com/cms-analysis/HiggsAnalysis-KITHiggsToTauT
 source checkout_packages.sh
 ```
 
-This recipe exits and logs out from the current shell if an error occurs. If this is not wanted, remove [this line](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/blob/master/scripts/checkout_packages.sh#L2)
+This recipe exits and logs out from the current shell if an error occurs. If this is not wanted, remove [this line](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/blob/master/scripts/checkout_packages.sh#L2).
 
 
 # Regular Analysis Setups
