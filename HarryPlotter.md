@@ -1,6 +1,6 @@
 This tutorial uses the outputs of the synchonisation analysis as described in [Running Artus](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Running-Artus). The ROOT output file is denoted by `output.root`. It can be the output of an individual run, the one of an individual job or the merged output file.
 
-# Basics
+# General Basics
 
 The Artus run consisted of several pipelines. Each pipeline creates a separated TDirectory in the ROOT file and can be identified by looking into the file or the configuration.
 ```bash
@@ -67,3 +67,79 @@ List of all histogram/graph/function quantities (in the first file):
 
 This works for every ROOT file and is not limited to Artus outputs. HarryPlotter can plot contents of arbitrary ROOT files.
 
+# Plotting Examples
+
+## Basic Plots from Trees
+
+- **1D histogram**
+	```bash
+	higgsplot.py -i output.root -f mt/ntuple -x m_vis
+	```
+
+- **1D histogram with weights and selection**
+	```bash
+	higgsplot.py -i output.root -f mt/ntuple -x m_vis -w weight
+	higgsplot.py -i output.root -f mt/ntuple -x m_vis -w "weight*(eta_1>0)"
+	```
+
+- **1D histogram with binning**
+	```bash
+	higgsplot.py -i output.root -f mt/ntuple -x m_vis --x-bins "15,20,170"
+	higgsplot.py -i output.root -f mt/ntuple -x m_vis --x-bins "15 30 45 60 75 90 105 120 170 220 270"
+	```
+
+- **More 1D histograms**
+	```bash
+	higgsplot.py -i output.root -f mt/ntuple et/ntuple -x m_vis [--labels MT ET --legend 0.5 0.6 0.8 0.8]"
+	higgsplot.py -i output.root -f mt/ntuple -x m_vis "m_vis+10" [--labels m "m+10" --legend 0.5 0.6 0.8 0.8]"
+	```
+
+- **2D histogram**
+	```bash
+	higgsplot.py -i output.root -f mt/ntuple -x eta_1 -y pt_1 -m COLZ
+	```
+
+- **1D profile histogram**
+	```bash
+	higgsplot.py -i output.root -f mt/ntuple -x eta_1 -y pt_1 -tree-draw-options prof
+	```
+
+## Basic Plots from (Drawable) ROOT Objects
+
+- *Histogram*
+	```bash
+	higgsplot.py -i output.root -f mt -x cutFlowWeighted
+	```
+
+## Using Analysis Modules
+
+- **Histogram normalised to unity**
+	```bash
+	higgsplot.py -i output.root -f mt/ntuple -x m_vis --analysis-modules NormalizeToUnity
+	```
+
+- **Ratio of two histograms**
+	```bash
+	higgsplot.py -i output.root -f mt/ntuple et/ntuple -x m_vis --analysis-modules Ratio
+	higgsplot.py -i output.root -f mt/ntuple et/ntuple -x m_vis --analysis-modules Ratio --nicks mt et --ratio-numerator-nicks mt --ratio-denominator-nicks et --ratio-result-nicks ratio
+	```
+
+- **Modules and their Options**
+	```bash
+	higgsplot.py --list-available-modules
+	higgsplot.py --analysis-modules <modules> -h
+	```
+
+## More Sophisticated Plots
+
+- **Stacked histograms**
+	```bash
+	higgsplot.py -i output.root -f mt/ntuple et/ntuple mt/ntuple -x m_vis -w weight weight "1.5*weight" --stacks mc mc data -m HIST HIST E --colors kGreen kRed kBlack
+	higgsplot.py -i output.root -f mt/ntuple et/ntuple mt/ntuple -x m_vis -w weight weight "1.5*weight" --stacks mc mc data -m HIST HIST E E --colors kGreen kRed kBlack kBlack --nicks mc1 mc2 data --analysis-modules Ratio --ratio-numerator-nicks data --ratio-denominator-nicks "mc1 mc2"
+	```
+
+- **Sum of inputs**
+	```bash
+	higgsplot.py -i output.root -f "mt/ntuple et/ntuple" -x m_vis
+	higgsplot.py -i output.root -f mt/ntuple et/ntuple -x m_vis --nicks mt_noplot et_noplot --analysis-modules AddHistograms --histogram-nicks "mt_noplot et_noplot" --sum-result-nicks sum
+	```
