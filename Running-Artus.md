@@ -53,6 +53,7 @@ The printed output contains the following steps:
 	```
 	Saved JSON config "/tmp/artus_83d5ad095bbf0f7888357c90b107b314.json" for temporary usage.
 	```
+	The filename of the temporary configuration file is unique for each Artus run. This means, that input configuration files can safely be edited while Artus is running.
 
 1. The C++ executable is called and loads the temporary configuration file:
 	```
@@ -71,11 +72,33 @@ The printed output contains the following steps:
 1. The event processing starts printing the current progress.
 
 
+## Running Batch Jobs
 
+Make sure, the grid-control executable `go.py` is in the `$PATH`
+```bash
+which go.py
+```
+and that you use the [correct version of grid-control](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/search?q=grid-control). This should normally be ensured by using the default [checkout recipe](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Analysis#checkout-recipe) and by [sourcing the ini script](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Analysis#regular-analysis-setups).
 
+The artus wrapper is able to set of grid-control configurations for various batch systems. The most commonly used system is the [NAF batch system, called BIRD](http://it.desy.de/services/computing_infrastructure/bird_cluster_general_purpose_batch_farm/index_eng.html). When you are logged in to a NAF portal, you can access this system by simply specifying
+```batch
+HiggsToTauTauAnalysis.py -b [naf] <arguments as used interactively>
+```
+Confirm the grid-control initialisation and wait some minutes for packing the CMSSW environment and sending it to the batch system. After that you will see a job overview table.
+```
+-----------------------------------------------------------------
+REPORT SUMMARY:                                    GCb6849faf7353
+---------------
+Total number of jobs:        6     Successful jobs:       0    0%
+Jobs assigned to WMS:        6        Failing jobs:       0    0%
 
-
-
-
-
+Detailed Status Information:
+Jobs       INIT:       0    0%     Jobs  SUBMITTED:       0    0%
+Jobs   DISABLED:       0    0%     Jobs      READY:       0    0%
+Jobs    WAITING:       0    0%     Jobs     QUEUED:       3   50%
+Jobs    ABORTED:       0    0%     Jobs    RUNNING:       3   50%
+Jobs  CANCELLED:       0    0%     Jobs       DONE:       0    0%
+Jobs     FAILED:       0    0%     Jobs    SUCCESS:       0    0%
+-----------------------------------------------------------------
+```
 

@@ -24,3 +24,4 @@
 - [Git and GitHub](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Git-and-GitHub)
 - [C++](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Cpp)
 - [Python](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Python)
+- [Batch Systems and the Grid](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Batch-Systems-and-the-Grid)
