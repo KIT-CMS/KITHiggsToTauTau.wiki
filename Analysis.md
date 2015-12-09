@@ -2,7 +2,7 @@
 
 Checkout the recommended version of CMSSW and all packages that are needed for compiling and executing the analysis. The script also compiles everything properly.
 
-```
+```bash
 wget https://raw.githubusercontent.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/master/scripts/checkout_packages.sh
 source checkout_packages.sh
 ```
