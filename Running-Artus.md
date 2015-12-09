@@ -12,4 +12,4 @@ The call of this executable is wrapped by a Python script which provides more fu
 gdb --args HiggsToTauTauAnalysis <config.json>
 ```
 
-See https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Cpp for more information.
+See [C++ tutorial](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Cpp) for more information.
