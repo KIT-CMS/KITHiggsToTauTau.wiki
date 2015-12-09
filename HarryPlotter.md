@@ -106,7 +106,7 @@ This works for every ROOT file and is not limited to Artus outputs. HarryPlotter
 
 ## Basic Plots from (Drawable) ROOT Objects
 
-- *Histogram*
+- **Histogram**
 	```bash
 	higgsplot.py -i output.root -f mt -x cutFlowWeighted
 	```
