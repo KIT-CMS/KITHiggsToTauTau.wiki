@@ -45,5 +45,4 @@ Ask PhD students for commit rights in the following repositories by telling them
 - [Kappa](https://github.com/KappaAnalysis/Kappa)
 - [KappaTools](https://github.com/KappaAnalysis/KappaTools)
 
-
-# Bash Setup
+Make sure, that you *watch* all of these repositories on GitHub.
