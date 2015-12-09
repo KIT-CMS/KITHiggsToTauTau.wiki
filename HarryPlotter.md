@@ -90,8 +90,8 @@ This works for every ROOT file and is not limited to Artus outputs. HarryPlotter
 
 - **More 1D histograms**
 	```bash
-	higgsplot.py -i output.root -f mt/ntuple et/ntuple -x m_vis [--labels MT ET --legend 0.5 0.6 0.8 0.8]"
-	higgsplot.py -i output.root -f mt/ntuple -x m_vis "m_vis+10" [--labels m "m+10" --legend 0.5 0.6 0.8 0.8]"
+	higgsplot.py -i output.root -f mt/ntuple et/ntuple -x m_vis [--labels MT ET --legend 0.5 0.6 0.8 0.8]
+	higgsplot.py -i output.root -f mt/ntuple -x m_vis "m_vis+10" [--labels m "m+10" --legend 0.5 0.6 0.8 0.8]
 	```
 
 - **2D histogram**
