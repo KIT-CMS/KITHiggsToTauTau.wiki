@@ -101,4 +101,16 @@ Jobs  CANCELLED:       0    0%     Jobs       DONE:       0    0%
 Jobs     FAILED:       0    0%     Jobs    SUCCESS:       0    0%
 -----------------------------------------------------------------
 ```
+The output is written to a subdirectory of `$ARTUS_WORK_BASE` (or the one specified via `-w`) containing a date/time stamp, which is called the work directory. After all jobs are finished, the output directory is printed
+```
+Output is written to directory <path/to/work directory>/output
+```
+At the same time, commands are proposed for merging the outputs into single files per processed sample.
+```
+artusMergeOutputs.py [-n <number of parallel processes>] <path/to/work directory>
+```
+The this creates a new directory `<path/to/work directory>/merged`. Although, both the outputs in `<path/to/work directory>/output` and the ones in `<path/to/work directory>/merged` and be used in the same way for the following post-processing/plotting steps. It is recommended to use the merged files, as they allow for a faster processing later on.
+
+The batch mode of the artus wrapper allows the simultaneous processing of different samples, which is forbidden in the interactive mode. Each batch job then processes only inputs of one sample. A sample is defined by a nickname.
+
 
