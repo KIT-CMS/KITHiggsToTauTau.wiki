@@ -36,7 +36,7 @@ tt/cutFlowWeighted (TH1F)
 ...
 ```
 
-HarryPlotter provides the executable `[harry.py](https://github.com/artus-analysis/Artus/blob/master/HarryPlotter/scripts/harry.py) [-h]`. This script is extended with analysis-specific needs and then called `[higgsplot.py](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/blob/master/scripts/higgsplot.py) [-h]`. Basic functionallity is possible with `harry.py`, but here it is always referred to `higgsplot.py`.
+HarryPlotter provides the executable [harry.py](https://github.com/artus-analysis/Artus/blob/master/HarryPlotter/scripts/harry.py). This script is extended with analysis-specific needs and then called [higgsplot.py](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/blob/master/scripts/higgsplot.py). Basic functionallity is possible with `harry.py [-h]`, but here it is always referred to `higgsplot.py [-h]`.
 
 HarryPlotter can read in ROOT histograms, graphs and similar objects as well as create histograms or graphs from trees. Possible quantities to plot can be obtained with the following command:
 ```
