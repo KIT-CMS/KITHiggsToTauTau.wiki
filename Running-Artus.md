@@ -112,5 +112,3 @@ artusMergeOutputs.py [-n <number of parallel processes>] <path/to/work directory
 The this creates a new directory `<path/to/work directory>/merged`. Although, both the outputs in `<path/to/work directory>/output` and the ones in `<path/to/work directory>/merged` and be used in the same way for the following post-processing/plotting steps. It is recommended to use the merged files, as they allow for a faster processing later on.
 
 The batch mode of the artus wrapper allows the simultaneous processing of different samples, which is forbidden in the interactive mode. Each batch job then processes only inputs of one sample. A sample is defined by a nickname.
-
-
