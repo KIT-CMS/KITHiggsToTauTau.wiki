@@ -17,4 +17,8 @@
 *Tutorials*
 
 - [Getting Started](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Getting-Started)
-- Git and GitHub
+- [Bash and SSH](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Bash-and-SSH)
+- [Performing a Skim](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Performing-a-Skim)
+- [Running Artus](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Running-Artus)
+- [HarryPlotter](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/HarryPlotter)
+- [Git and GitHub](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Git-and-GitHub)
