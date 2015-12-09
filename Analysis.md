@@ -14,7 +14,7 @@ This recipe exits and logs out from the current shell if an error occurs. If thi
 
 In every new shell, CMSSW needs to be setup up and also some settings for the analysis need to be declared.
 
-```
+```bash
 export VO_CMS_SW_DIR=/cvmfs/cms.cern.ch
 source $VO_CMS_SW_DIR/cmsset_default.sh
 
