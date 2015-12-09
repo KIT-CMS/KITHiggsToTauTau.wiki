@@ -33,7 +33,7 @@ Thunderbird is a useful mail client, that also supports filtering/moving mails i
 
 ## Jabber
 
-Your EKP account comes along with a jabber account (**<username>@ekpjabber.physik.uni-karlsruhe.de**). The same is true for your CERN account (**<username>@jabber.cern.ch**). Connect to them with existing jabber clients (e.g. Pidgin). The EKP jabber provides a contact list of all EKP memebers and therefore makes communication between colleagues very easy. For the CERN jabber there is also a [web interface](https://jabber.cern.ch/).
+Your EKP account comes along with a jabber account (`<username>@ekpjabber.physik.uni-karlsruhe.de`). The same is true for your CERN account (`<username>@jabber.cern.ch`). Connect to them with existing jabber clients (e.g. Pidgin). The EKP jabber provides a contact list of all EKP memebers and therefore makes communication between colleagues very easy. For the CERN jabber there is also a [web interface](https://jabber.cern.ch/).
 
 
 # Commit Rights
