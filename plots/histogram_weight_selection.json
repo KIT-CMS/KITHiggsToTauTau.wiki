@@ -1,0 +1,16 @@
+{
+    "filename": "histogram_weight_selection", 
+    "files": [
+        "output.root"
+    ], 
+    "folders": [
+        "mt/ntuple"
+    ], 
+    "output_dir": "HiggsAnalysis/KITHiggsToTauTau/doc/wiki/plots", 
+    "weights": [
+        "weight*(eta_1>0)"
+    ], 
+    "x_expressions": [
+        "m_vis"
+    ]
+}

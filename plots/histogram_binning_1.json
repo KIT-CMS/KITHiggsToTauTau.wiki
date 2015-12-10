@@ -1,0 +1,16 @@
+{
+    "filename": "histogram_binning_1", 
+    "files": [
+        "output.root"
+    ], 
+    "folders": [
+        "mt/ntuple"
+    ], 
+    "output_dir": "HiggsAnalysis/KITHiggsToTauTau/doc/wiki/plots", 
+    "x_bins": [
+        "15,20,170"
+    ], 
+    "x_expressions": [
+        "m_vis"
+    ]
+}

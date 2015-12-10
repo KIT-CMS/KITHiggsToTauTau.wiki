@@ -1,0 +1,30 @@
+{
+    "analysis_modules": [
+        "Ratio"
+    ], 
+    "filename": "ratio_subplot_2", 
+    "files": [
+        "output.root"
+    ], 
+    "folders": [
+        "mt/ntuple", 
+        "et/ntuple"
+    ], 
+    "nicks": [
+        "mt", 
+        "et"
+    ], 
+    "output_dir": "HiggsAnalysis/KITHiggsToTauTau/doc/wiki/plots", 
+    "ratio_denominator_nicks": [
+        "et"
+    ], 
+    "ratio_numerator_nicks": [
+        "mt"
+    ], 
+    "ratio_result_nicks": [
+        "ratio"
+    ], 
+    "x_expressions": [
+        "m_vis"
+    ]
+}

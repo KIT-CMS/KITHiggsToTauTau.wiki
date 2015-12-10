@@ -1,0 +1,17 @@
+{
+    "analysis_modules": [
+        "Ratio"
+    ], 
+    "filename": "ratio_subplot_1", 
+    "files": [
+        "output.root"
+    ], 
+    "folders": [
+        "mt/ntuple", 
+        "et/ntuple"
+    ], 
+    "output_dir": "HiggsAnalysis/KITHiggsToTauTau/doc/wiki/plots", 
+    "x_expressions": [
+        "m_vis"
+    ]
+}

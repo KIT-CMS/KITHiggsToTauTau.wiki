@@ -1,0 +1,18 @@
+{
+    "filename": "sum_inputs_2", 
+    "files": [
+        "output.root"
+    ], 
+    "folders": [
+        "mt/ntuple", 
+        "et/ntuple"
+    ], 
+    "nicks": [
+        "mc", 
+        "mc"
+    ], 
+    "output_dir": "HiggsAnalysis/KITHiggsToTauTau/doc/wiki/plots", 
+    "x_expressions": [
+        "m_vis"
+    ]
+}

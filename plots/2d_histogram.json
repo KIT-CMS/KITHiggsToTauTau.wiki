@@ -1,0 +1,19 @@
+{
+    "filename": "2d_histogram", 
+    "files": [
+        "output.root"
+    ], 
+    "folders": [
+        "mt/ntuple"
+    ], 
+    "markers": [
+        "COLZ"
+    ], 
+    "output_dir": "HiggsAnalysis/KITHiggsToTauTau/doc/wiki/plots", 
+    "x_expressions": [
+        "eta_1"
+    ], 
+    "y_expressions": [
+        "pt_1"
+    ]
+}
