@@ -82,6 +82,7 @@ This works for every ROOT file and is not limited to Artus outputs. HarryPlotter
 	higgsplot.py -i output.root -f mt/ntuple -x m_vis -w weight
 	higgsplot.py -i output.root -f mt/ntuple -x m_vis -w "weight*(eta_1>0)"
 	```
+	![plots/histogram_weight.png](plots/histogram_weight.png) ![plots/histogram_weight_selection.png](plots/histogram_weight_selection.png)
 
 - **1D histogram with binning**
 	```bash
