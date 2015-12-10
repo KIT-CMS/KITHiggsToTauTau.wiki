@@ -75,7 +75,7 @@ This works for every ROOT file and is not limited to Artus outputs. HarryPlotter
 	```bash
 	higgsplot.py -i output.root -f mt/ntuple -x m_vis
 	```
-	![plots/histogram_from_tree.png](plots/histogram_from_tree.png)
+	[![plots/histogram_from_tree.png](plots/histogram_from_tree.png)](plots/histogram_from_tree.json)
 
 - **1D histogram with weights and selection**
 	```bash
