@@ -1,0 +1,19 @@
+{
+    "analysis_modules": [
+        "Ratio"
+    ], 
+    "filename": "labels_2", 
+    "files": [
+        "output.root"
+    ], 
+    "folders": [
+        "mt/ntuple", 
+        "et/ntuple"
+    ], 
+    "output_dir": "HiggsAnalysis/KITHiggsToTauTau/doc/wiki/plots", 
+    "x_expressions": [
+        "m_vis"
+    ], 
+    "x_label": "m_{vis} / GeV", 
+    "y_subplot_label": "Data/MC"
+}

@@ -1,0 +1,25 @@
+{
+    "filename": "labels_1", 
+    "files": [
+        "output.root"
+    ], 
+    "folders": [
+        "mt/ntuple"
+    ], 
+    "markers": [
+        "E"
+    ], 
+    "output_dir": "HiggsAnalysis/KITHiggsToTauTau/doc/wiki/plots", 
+    "title": "Title", 
+    "tree_draw_options": [
+        "prof"
+    ], 
+    "x_expressions": [
+        "eta_1"
+    ], 
+    "x_label": "#eta(#mu)", 
+    "y_expressions": [
+        "pt_1"
+    ], 
+    "y_label": "p_{T}(#mu) / GeV"
+}
