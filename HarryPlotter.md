@@ -123,6 +123,7 @@ This works for every ROOT file and is not limited to Artus outputs. HarryPlotter
 	higgsplot.py -i output.root -f mt/ntuple et/ntuple -x m_vis --analysis-modules Ratio
 	higgsplot.py -i output.root -f mt/ntuple et/ntuple -x m_vis --analysis-modules Ratio --nicks mt et --ratio-numerator-nicks mt --ratio-denominator-nicks et --ratio-result-nicks ratio
 	```
+	These two commands are equivalent.
 
 - **Modules and their Options**
 	```bash
@@ -141,5 +142,7 @@ This works for every ROOT file and is not limited to Artus outputs. HarryPlotter
 - **Sum of inputs**
 	```bash
 	higgsplot.py -i output.root -f "mt/ntuple et/ntuple" -x m_vis
+	higgsplot.py -i output.root -f mt/ntuple et/ntuple -x m_vis --nicks mc mc
 	higgsplot.py -i output.root -f mt/ntuple et/ntuple -x m_vis --nicks mt_noplot et_noplot --analysis-modules AddHistograms --histogram-nicks "mt_noplot et_noplot" --sum-result-nicks sum
 	```
+	These three commands are equivalent.
