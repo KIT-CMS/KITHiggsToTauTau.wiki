@@ -75,6 +75,7 @@ This works for every ROOT file and is not limited to Artus outputs. HarryPlotter
 	```bash
 	higgsplot.py -i output.root -f mt/ntuple -x m_vis
 	```
+	![plots/histogram_from_tree.png](plots/histogram_from_tree.png)
 
 - **1D histogram with weights and selection**
 	```bash
@@ -145,4 +146,4 @@ This works for every ROOT file and is not limited to Artus outputs. HarryPlotter
 	higgsplot.py -i output.root -f mt/ntuple et/ntuple -x m_vis --nicks mc mc
 	higgsplot.py -i output.root -f mt/ntuple et/ntuple -x m_vis --nicks mt_noplot et_noplot --analysis-modules AddHistograms --histogram-nicks "mt_noplot et_noplot" --sum-result-nicks sum
 	```
-	These three commands are equivalent.
+	These three commands are equivalent, although the automatically chosen binning can make them look different. This can be changed specifying `--x-bins`.
