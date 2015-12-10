@@ -189,4 +189,12 @@ This works for every ROOT file and is not limited to Artus outputs. HarryPlotter
 	higgsplot.py -i output.root -f mt/ntuple et/ntuple mt/ntuple -x m_vis -w weight weight "1.5*weight" --stacks mc mc data -m HIST HIST E --colors "#220088" kYellow 1
 	```
 	![plots/colors.png](plots/colors.png)
-	
+
+- **Axis ranges**
+	```bash
+	higgsplot.py -i output.root -f mt/ntuple -x eta_1 -y pt_1 --tree-draw-options prof -m E --y-lims 40 50
+	higgsplot.py -i output.root -f mt/ntuple et/ntuple -x m_vis --analysis-modules Ratio --y-subplot-lims 0 2 --x-lims 0 750
+	```
+	![plots/axis_ranges_1.png](plots/axis_ranges_1.png)
+	![plots/axis_ranges_2.png](plots/axis_ranges_2.png)
+
