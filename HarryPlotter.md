@@ -184,3 +184,9 @@ This works for every ROOT file and is not limited to Artus outputs. HarryPlotter
 	![plots/labels_1.png](plots/markers_legend_1.png)
 	![plots/labels_2.png](plots/markers_legend_2.png)
 
+- **Colors**
+	```bash
+	higgsplot.py -i output.root -f mt/ntuple et/ntuple mt/ntuple -x m_vis -w weight weight "1.5*weight" --stacks mc mc data -m HIST HIST E --colors "#220088" kYellow 1
+	```
+	![plots/colors.png](plots/colors.png)
+	

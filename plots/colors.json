@@ -1,0 +1,35 @@
+{
+    "colors": [
+        "#220088", 
+        "kYellow", 
+        "1"
+    ], 
+    "filename": "colors", 
+    "files": [
+        "output.root"
+    ], 
+    "folders": [
+        "mt/ntuple", 
+        "et/ntuple", 
+        "mt/ntuple"
+    ], 
+    "markers": [
+        "HIST", 
+        "HIST", 
+        "E"
+    ], 
+    "output_dir": "HiggsAnalysis/KITHiggsToTauTau/doc/wiki/plots", 
+    "stacks": [
+        "mc", 
+        "mc", 
+        "data"
+    ], 
+    "weights": [
+        "weight", 
+        "weight", 
+        "1.5*weight"
+    ], 
+    "x_expressions": [
+        "m_vis"
+    ]
+}
