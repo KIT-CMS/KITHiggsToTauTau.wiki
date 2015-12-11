@@ -105,6 +105,8 @@ The output is written to a subdirectory of `$ARTUS_WORK_BASE` (or the one specif
 ```
 Output is written to directory <path/to/work directory>/output
 ```
+The directory `<path/to/work directory>/output` contains both the ROOT output files (`<nick>/<nick>_job_<number>_output.root`) and debug level log files (`<nick>/<nick>_job_<number>_log.txt`).
+
 At the same time, commands are proposed for merging the outputs into single files per processed sample.
 ```
 artusMergeOutputs.py [-n <number of parallel processes>] <path/to/work directory>
@@ -112,3 +114,13 @@ artusMergeOutputs.py [-n <number of parallel processes>] <path/to/work directory
 The this creates a new directory `<path/to/work directory>/merged`. Although, both the outputs in `<path/to/work directory>/output` and the ones in `<path/to/work directory>/merged` and be used in the same way for the following post-processing/plotting steps. It is recommended to use the merged files, as they allow for a faster processing later on.
 
 The batch mode of the artus wrapper allows the simultaneous processing of different samples, which is forbidden in the interactive mode. Each batch job then processes only inputs of one sample. A sample is defined by a nickname.
+
+
+## Trouble-shooting
+
+1. **First assumption: Artus is wrongly configured or there is a bug in Artus code.**
+	In case Artus has been successfully launched on a batch node, a log file exists. Check for the existence of the file `<path/to/work directory>/output/*/*_<number>_log.txt` in case job number `<number>` fails and look for possible problems by reading its last lines. In most cases, you will find a direct hint pointing to the problem.
+
+2. **Second assumption: Problems with the batch system.**
+	In this case it is useful to check the [error codes of grid-control](https://ekptrac.physik.uni-karlsruhe.de/trac/grid-control/wiki/ErrorCodes)
+
