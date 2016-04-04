@@ -7,3 +7,7 @@
 
 - [Mastering Markdown](https://guides.github.com/features/mastering-markdown/)
 - [Markdown Live Preview](http://markdownlivepreview.com/)
+
+# Tipps
+
+Avoid GUI asking for username and password for commits/pulls: `git config --global core.askpass ""`
