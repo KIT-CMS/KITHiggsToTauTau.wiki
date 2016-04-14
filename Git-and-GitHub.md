@@ -1,7 +1,7 @@
 # Git Tutorial
 
 - [an introduction to git](http://www.ekp.kit.edu/~zeise/git/git.pdf) by Manuel Zeise
-
+- [octocat introduction](https://try.github.io/)
 
 # Useful GitHub documentation
 
