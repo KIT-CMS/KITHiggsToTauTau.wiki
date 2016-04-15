@@ -120,6 +120,7 @@ The batch mode of the artus wrapper allows the simultaneous processing of differ
 
 1. **First assumption: Artus is wrongly configured or there is a bug in Artus code.**
 	In case Artus has been successfully launched on a batch node, a log file exists. Check for the existence of the file `<path/to/work directory>/output/*/*_<number>_log.txt` in case job number `<number>` fails and look for possible problems by reading its last lines. In most cases, you will find a direct hint pointing to the problem.
+        If needed Artus can also be recompiled with debug-flags to facilitate more advanced debugging of the code. To do so you will need to run `scram b -j 4  USER_CXXFLAGS="-g"`.
 
 2. **Second assumption: Problems with the batch system.**
 	In this case it is useful to check the [error codes of grid-control](https://ekptrac.physik.uni-karlsruhe.de/trac/grid-control/wiki/ErrorCodes)
