@@ -10,13 +10,18 @@
 
 # Forked Repositories
 
-- [Pull changes from a forked repository](https://help.github.com/articles/fork-a-repo/):
+- [Pull/push changes from a forked repository](https://help.github.com/articles/fork-a-repo/):
 ```bash
 git remote add upstream <https://github.com/...> # only once
 git pull upstream <branch>
 git push [origin <branch>]
 ```
 
+- [Pull/push tags from a forked repository]
+```bash
+git fetch --tags upstream <branch>
+git push origin <tag>
+```
 # Tipps
 
 Avoid GUI asking for username and password for commits/pulls: `git config --global core.askpass ""`
