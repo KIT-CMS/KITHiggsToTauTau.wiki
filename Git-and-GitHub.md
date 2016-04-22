@@ -12,7 +12,7 @@
 
 ## Pull changes from a forked repository:
 ```
-git remote add upstream <https://github.com/...>
+git remote add upstream <https://github.com/...> # only once
 git pull upstream <branch>
 git push [origin <branch>]
 ```
