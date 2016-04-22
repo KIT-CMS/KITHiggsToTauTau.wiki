@@ -10,7 +10,7 @@
 
 # Fork Repositories and Create Pull Requests
 
-## Pull changes from a forked repository:
+- [Pull changes from a forked repository](https://help.github.com/articles/fork-a-repo/):
 ```bash
 git remote add upstream <https://github.com/...> # only once
 git pull upstream <branch>
