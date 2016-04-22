@@ -17,7 +17,7 @@ git pull upstream <branch>
 git push [origin <branch>]
 ```
 
-- [Pull/push tags from a forked repository]
+- Pull/push tags from a forked repository:
 ```bash
 git fetch --tags upstream <branch>
 git push origin <tag>
