@@ -8,7 +8,7 @@
 - [Mastering Markdown](https://guides.github.com/features/mastering-markdown/)
 - [Markdown Live Preview](http://markdownlivepreview.com/)
 
-# Fork Repositories and Create Pull Requests
+# Forked Repositories
 
 - [Pull changes from a forked repository](https://help.github.com/articles/fork-a-repo/):
 ```bash
