@@ -8,6 +8,15 @@
 - [Mastering Markdown](https://guides.github.com/features/mastering-markdown/)
 - [Markdown Live Preview](http://markdownlivepreview.com/)
 
+# Fork Repositories and Create Pull Requests
+
+## Pull changes from a forked repository:
+```
+git remote add upstream <https://github.com/...>
+git pull upstream <branch>
+git push [origin <branch>]
+```
+
 # Tipps
 
 Avoid GUI asking for username and password for commits/pulls: `git config --global core.askpass ""`
