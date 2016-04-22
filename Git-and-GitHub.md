@@ -11,7 +11,7 @@
 # Fork Repositories and Create Pull Requests
 
 ## Pull changes from a forked repository:
-```
+```bash
 git remote add upstream <https://github.com/...> # only once
 git pull upstream <branch>
 git push [origin <branch>]
