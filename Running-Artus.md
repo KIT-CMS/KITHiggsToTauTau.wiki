@@ -39,7 +39,9 @@ However, in practice, an analysis configuration is constructed from multiple JSO
 HiggsToTauTauAnalysis.py @HiggsAnalysis/KITHiggsToTauTau/data/ArtusWrapperConfigs/<config.cfg> -i HiggsAnalysis/KITHiggsToTauTau/tree/master/data/Samples/<list.txt>
 ```
 
-> As an example, the 2015 synchonisation analysis is performed using the following command:
+> **A specific example**
+> 
+> The 2015 synchonisation analysis is performed using the following command:
 > ```bash
 >
 > HiggsToTauTauAnalysis.py @HiggsAnalysis/KITHiggsToTauTau/data/ArtusWrapperConfigs/Sync13TeV.cfg -i HiggsAnalysis/KITHiggsToTauTau/data/Samples/DCAP_sample_SUSYGluGluToHToTauTauM160_RunIISpring15MiniAODv2_74X_13TeV_MINIAOD_pythia8_recent.txt [-f 1]
@@ -107,14 +109,22 @@ Output is written to directory <path/to/work directory>/output
 ```
 The directory `<path/to/work directory>/output` contains both the ROOT output files (`<nick>/<nick>_job_<number>_output.root`) and debug level log files (`<nick>/<nick>_job_<number>_log.txt`).
 
-At the same time, commands are proposed for merging the outputs into single files per processed sample.
+> **A specific example**
+> 
+> The 2015 baseline analysis can be run with:
+> ```bash
+>
+> HiggsToTauTauAnalysis.py [-b --work <project name>] @HiggsAnalysis/KITHiggsToTauTau/data/ArtusWrapperConfigs/Run2Analysis.cfg -i HiggsAnalysis/KITHiggsToTauTau/data/Samples/DCAP_collection_SM_Run2Analysis_Fall15.txt
+> ```
+> Beware that the above example runs on a (very!) large number of input files and has a complicated structure, which is driven by the complexity of the analysis.
+
+Commands are proposed for merging the outputs into single files per processed sample.
 ```
 artusMergeOutputs.py [-n <number of parallel processes>] <path/to/work directory>
 ```
 The this creates a new directory `<path/to/work directory>/merged`. Although, both the outputs in `<path/to/work directory>/output` and the ones in `<path/to/work directory>/merged` and be used in the same way for the following post-processing/plotting steps. It is recommended to use the merged files, as they allow for a faster processing later on.
 
 The batch mode of the artus wrapper allows the simultaneous processing of different samples, which is forbidden in the interactive mode. Each batch job then processes only inputs of one sample. A sample is defined by a nickname.
-
 
 ## Trouble-shooting
 
@@ -125,3 +135,20 @@ The batch mode of the artus wrapper allows the simultaneous processing of differ
 2. **Second assumption: Problems with the batch system.**
 	In this case it is useful to check the [error codes of grid-control](https://ekptrac.physik.uni-karlsruhe.de/trac/grid-control/wiki/ErrorCodes)
 
+**Some useful tools**
+
+In case some jobs fail, they can be collected by [getFailedJobOutputs.py](https://github.com/artus-analysis/Artus/blob/master/Configuration/scripts/getFailedJobOutputs.py) into a single directory to ease digesting the errors:
+```bash
+getFailedJobOutputs.py <project directory>
+```
+
+JSON configurations (\*.json, \*.root, "{...}") can be compared by [artusConfigDiff.py](https://github.com/artus-analysis/Artus/blob/master/Configuration/scripts/artusConfigDiff.py):
+```bash
+artusConfigDiff.py <config 1> <config 2>
+```
+
+The (committed) status of two different Artus runs can be compared using [artusRepositoryDiff.py](https://github.com/artus-analysis/Artus/blob/master/Configuration/scripts/artusRepositoryDiff.py):
+```bash
+cd <repository to compare>
+artusRepositoryDiff.py <config 1> <config 2>
+```
