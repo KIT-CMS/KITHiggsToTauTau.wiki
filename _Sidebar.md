@@ -3,7 +3,7 @@
 - About this wiki
 - [Software Packages](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Software-Packages)
 - [Location of files](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Location-of-files)
-- [Useful scripts](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Useful-scripts-and-helpers)
+- [Useful scripts and helpers](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Useful-scripts-and-helpers)
 
 ***
 
