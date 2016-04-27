@@ -5,7 +5,7 @@
 
 # Useful GitHub documentation
 
-- [Mastering Markdown](https://guides.github.com/features/mastering-markdown/)
+- [Markdown Cheatsheet](https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet)
 - [Markdown Live Preview](http://markdownlivepreview.com/)
 
 # Forked Repositories
