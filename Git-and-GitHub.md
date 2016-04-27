@@ -24,13 +24,35 @@ git push origin <tag>
 ```
 # Tipps
 
-Avoid GUI asking for username and password for commits/pulls: `git config --global core.askpass ""`
-
-If you have a local commit and pushing it fails because there have been developments on the remote, pull with the rebase option to avoid unnecessary merge commits:
+* Avoid GUI asking for username and password for commits/pulls: `git config --global core.askpass ""`
+* It can be convenient to let git cache the passwords for you. You can enable this feature via `git config --global credential.helper cache""`
+* If you have a local commit and pushing it fails because there have been developments on the remote, pull with the rebase option to avoid unnecessary merge commits:
 
 ```bash
 git pull --rebase
 ```
+* Windows popping up to ask for username and passwort after git push/pull can be avoided and replaced by a bash prompt. `unset SSH_ASKPASS""`
+
+* If only some of the commits in the development branch are useful, just cherry-pick them to another branch:
+```bash
+git checkout master
+git cherry-pick 1c8ac576fadc49
+git push
+```
+* Make sure to be on the newest commit possible when creating a new branch
+* Use gitk or a comparable tool to have a graphical representation
+* `git rebase""` can not be used if the branch has already been commited – better do not use it at all but `git pull --rebase""` all the time
+* resolve merge conflicts with `git mergetool –tool=meld""`
+  * Mind that this only works in a window without CMSSW. The Version in the middle is the result of your merge efforts. Save it and commit the changes, then your merge is successful
+* See interactively what you are commiting:  <verbatim>git add -p</verbatim>
+* Use local commits in branches you will not push. This is useful e.g. for setting of local paths
+* The stashing procedure is very useful. The related commands are.
+```bash
+git stash
+git stash pop
+git stash drop
+```
+to remove uncommited changes, get them back or completely forget them
 
 # Collaboration Guidelines
 
