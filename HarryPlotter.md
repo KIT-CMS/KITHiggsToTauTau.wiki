@@ -1,5 +1,23 @@
 This tutorial uses the outputs of the synchonisation analysis as described in [Running Artus](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Running-Artus). The ROOT output file is denoted by `output.root`. It can be the output of an individual run, the one of an individual job or the merged output file.
 
+# Individual checkout recipe
+
+HarryPlotter is part of the Artus repository. To only check out HarryPlotter, do the following:
+
+```bash
+git clone git@github.com:artus-analysis/Artus.git -n
+cd Artus
+git remote add -f Artus git@github.com:artus-analysis/Artus.git
+git config core.sparsecheckout true
+echo "/HarryPlotter/" >> .git/info/sparse-checkout
+echo "/Utility/python/" >> .git/info/sparse-checkout
+echo "/Utility/scripts/" >> .git/info/sparse-checkout
+git pull
+
+git read-tree --empty
+git read-tree -mu HEAD
+```
+
 # General Basics
 
 The Artus run consisted of several pipelines. Each pipeline creates a separated TDirectory in the ROOT file and can be identified by looking into the file or the configuration.
