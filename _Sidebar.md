@@ -16,6 +16,8 @@
 
 **Example analyses**
 
+- [Tau ES measurement](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Tau-ES-measurement)
+
 
 ***
 
