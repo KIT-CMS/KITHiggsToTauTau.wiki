@@ -4,7 +4,7 @@ The measurement is performed calling the following script:
 HiggsAnalysis/KITHiggsToTauTau/scripts/makePlots_datacardsTauEsStudies.py -i <Artus-folder>/merged
 ```
 
-The script takes care of producing the datacards and calling the commands:
+The script takes care of producing the datacards and calls the following commands for producing the workspace, execute combine and produce a rootfile containing the prefit and postfit shapes (this functionality is taken from Combine Harvester):
 
 ```bash
 text2workspace.py ztt_13TeV.txt -o ztt_13TeV.root
