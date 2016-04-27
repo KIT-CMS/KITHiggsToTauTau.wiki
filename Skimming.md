@@ -1,1 +1,1 @@
-Test
+Have a look at the tutorial "Performing a skim" [here](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Performing-a-Skim)
