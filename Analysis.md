@@ -28,3 +28,6 @@ It is recommended to put this into a dedicated function/alias in the `~/.bashrc`
 
 # Running Artus
 Have a look at the "Running Artus" tutorial [here](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Running-Artus).
+
+# SVFit
+Have a look at the "SVFit tools" tutorial [here](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/SVFit-tools).
