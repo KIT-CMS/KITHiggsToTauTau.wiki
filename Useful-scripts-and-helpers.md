@@ -16,3 +16,12 @@ The following code fragments are meant as examples. All scripts offer meaningful
 - Print content of ROOT files recursively: [`get_root_file_content.py -h`](https://github.com/artus-analysis/Artus/blob/master/HarryPlotter/scripts/get_root_file_content.py)
 - Get binning of ROOT histograms: [`get_binning.py -h`](https://github.com/artus-analysis/Artus/blob/master/HarryPlotter/scripts/get_binning.py)
 - Create friend trees with additional branches containing constant values: [`annotate-trees.py -h`](https://github.com/artus-analysis/Artus/blob/master/Utility/scripts/annotate-trees.py)
+
+### JSON tools
+
+Manipulation of all sorts of JSON configurations can be done using the Artus wrapper:
+
+	HiggsToTauTauAnalysis.py -P --no-run ...
+
+- Print JSON configs: [`jsonTools.py <JSON configs>`](https://github.com/artus-analysis/Artus/blob/master/Utility/scripts/jsonTools.py)
+- Compare JSON configs: [`artusConfigDiff.py -h`](https://github.com/artus-analysis/Artus/blob/master/Configuration/scripts/artusConfigDiff.py)
