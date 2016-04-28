@@ -59,3 +59,4 @@ This gives an overview about the tasks to be done for the Standard Model Higgs t
 - Do plotting of everything produced by CombineHarvester within CombineHarvester
 - Replace nickname matching by corresponding extractor functions based on datasets.json
 - Automatically do significance plots
+- Do transition to CMSSW8 samples
