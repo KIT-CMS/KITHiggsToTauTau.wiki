@@ -39,6 +39,7 @@ This gives an overview about the tasks to be done for the Standard Model Higgs t
   - wait for JetMET POG to supply scale corrections and uncertainties [link](https://twiki.cern.ch/twiki/bin/view/CMSPublic/WorkBookJetEnergyCorrections)?
 - MET
   - use the official prescription: https://twiki.cern.ch/twiki/bin/view/CMS/MissingETUncertaintyPrescription
+  - see also the [Working Twiki](https://twiki.cern.ch/twiki/bin/viewaut/CMS/HiggsToTauTauWorking2015#MVA_MET_systematic_uncertainties)
 
 ### Fake rates:
 - jet to tau
