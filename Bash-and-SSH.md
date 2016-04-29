@@ -13,8 +13,9 @@ You can generate your own key for SSH authentification using one of the two comm
 ssh-keygen -t rsa
 ssh-keygen -t dsa
 ```
-The public key is then installed on the remote machine with the corresponding command
+This has to be done only once. Then the public key is then installed on any the remote machine with the corresponding command
 ```bash
 ssh-copy-id -i ~/.ssh/id_rsa.pub <user>@<address of remote machine>
 ssh-copy-id -i ~/.ssh/id_dsa.pub <user>@<address of remote machine>
 ```
+in order to simplify the authentification at this machine. A passwort is then only needed to unlock the key.
