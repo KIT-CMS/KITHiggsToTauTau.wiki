@@ -19,3 +19,52 @@ ssh-copy-id -i ~/.ssh/id_rsa.pub <user>@<address of remote machine>
 ssh-copy-id -i ~/.ssh/id_dsa.pub <user>@<address of remote machine>
 ```
 in order to simplify the authentification at this machine. A passwort is then only needed to unlock the key.
+
+# SSH Config
+
+If not already existing you create a text file in `~/.ssh/config`. In this file you can then define settings for connections to remote machines. Here is a list of settings that is usually needed in our group:
+
+- NAF
+```
+Host naf
+	Hostname = naf-cms.desy.de
+	Compression = yes
+	User = <user>
+	ForwardX11 = yes
+
+Host naf1
+	Hostname = nafhh-cms01.desy.de
+	Compression = yes
+	User = <user>
+	ForwardX11 = yes
+
+Host naf2
+	Hostname = nafhh-cms02.desy.de
+	Compression = yes
+	User = <user>
+	ForwardX11 = yes
+
+Host naf3
+	Hostname = nafhh-cms03.desy.de
+	Compression = yes
+	User = <user>
+	ForwardX11 = yes
+
+Host naf4
+	Hostname = nafhh-cms04.desy.de
+	Compression = yes
+	User = <user>
+	ForwardX11 = yes
+
+Host naf5
+	Hostname = nafhh-cms05.desy.de
+	Compression = yes
+	User = <user>
+	ForwardX11 = yes
+
+Host naf6
+	Hostname = nafhh-cms06.desy.de
+	Compression = yes
+	User = <user>
+	ForwardX11 = yes
+```
