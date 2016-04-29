@@ -24,7 +24,7 @@ in order to simplify the authentification at this machine. A passwort is then on
 
 If not already existing you create a text file in `~/.ssh/config`. In this file you can then define settings for connections to remote machines. Here is a list of settings that is usually needed in our group:
 
-- NAF
+- **NAF@DESY**
 ```
 Host naf
 	Hostname = naf-cms.desy.de
@@ -64,6 +64,59 @@ Host naf5
 
 Host naf6
 	Hostname = nafhh-cms06.desy.de
+	Compression = yes
+	User = <user>
+	ForwardX11 = yes
+```
+
+- **EKP@KIT**
+```
+Host ekplx*
+	Hostname = %h.physik.uni-karlsruhe.de
+	Compression = yes
+	User = <user>
+	ForwardX11 = yes
+
+Host ekpcms*
+	Hostname = %h.physik.uni-karlsruhe.de
+	Compression = yes
+	User = <user>
+	ForwardX11 = yes
+
+Host ekpams*
+	Hostname = %h.physik.uni-karlsruhe.de
+	Compression = yes
+	User = <user>
+	ForwardX11 = yes
+```
+
+- **RWTH Aachen**
+```
+Host lx3b*
+	Hostname = %h.physik.rwth-aachen.de
+	Compression = yes
+	User = <user>
+	ForwardX11 = yes
+	ProxyCommand = ssh -l <user> portal.physik.rwth-aachen.de "nc %h 22"
+
+
+Host rwthportal
+	Hostname = portal.physik.rwth-aachen.de
+	Compression = yes
+	User = <user>
+	ForwardX11 = yes
+
+Host rwthtunnel
+	Hostname = portal.physik.rwth-aachen.de
+	Compression = yes
+	User = <user>
+	ForwardX11 = yes
+```
+
+- **LXPLUS@CERN**
+```
+Host lxplus	
+	Hostname = lxplus.cern.ch
 	Compression = yes
 	User = <user>
 	ForwardX11 = yes
