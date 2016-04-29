@@ -6,6 +6,24 @@ Your bash environment is configured via the file `~/.bashrc` (or sometimes `~/.b
 
 If these files to not exist, you can just create them. It is recommended to make use of shared configurations in [artus-analysis/bashrc](https://github.com/artus-analysis/bashrc).
 
+# screen
+
+The window manager screen is a very useful tool for multiplexing terminals. Start a screen session with
+```bash
+screen
+```
+If a screen screen session already exists, you can reattach it with
+```bash
+screen -r [-d]
+```
+Inside a screen session you need the following commands:
+```bash
+Ctrl-a c # create a new window
+Ctrl-a n # change to next window
+Ctrl-a p # change to previous window
+Ctrl-a d # detach session, which continues running in the background
+```bash
+
 # SSH Keys
 
 You can generate your own key for SSH authentification using one of the two commands
