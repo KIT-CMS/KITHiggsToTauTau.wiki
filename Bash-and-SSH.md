@@ -22,7 +22,7 @@ Ctrl-a c # create a new window
 Ctrl-a n # change to next window
 Ctrl-a p # change to previous window
 Ctrl-a d # detach session, which continues running in the background
-```bash
+```
 
 # SSH Keys
 
