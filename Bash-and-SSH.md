@@ -120,3 +120,13 @@ If not already existing you create a text file in `~/.ssh/config`. In this file 
 		User = <user>
 		ForwardX11 = yes
 	```
+
+# Access to Remote Directories in File Browser Nautilus
+
+Go to menu `File` and then `Connect to server` and type one of the following lines in the dialog that opens.
+```
+ssh://<user>@<remote machine>
+ssh://<user>@<remote machine>:/<path>
+ssh://<host alias from SSH config>
+```
+Then create a bookmark and you can easily edit your files with your favourite local and graphical editor.
