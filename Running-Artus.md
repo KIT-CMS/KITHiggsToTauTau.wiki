@@ -141,6 +141,10 @@ In case some jobs fail, they can be collected by [getFailedJobOutputs.py](https:
 ```bash
 getFailedJobOutputs.py <project directory>
 ```
+If you want do resubmit failed jobs, use the following script:
+```bash
+go.py <project directory> -d all
+```
 
 JSON configurations (\*.json, \*.root, "{...}") can be compared by [artusConfigDiff.py](https://github.com/artus-analysis/Artus/blob/master/Configuration/scripts/artusConfigDiff.py):
 ```bash
@@ -152,3 +156,4 @@ The (committed) status of two different Artus runs can be compared using [artusR
 cd <repository to compare>
 artusRepositoryDiff.py <config 1> <config 2>
 ```
+
