@@ -2,6 +2,7 @@
 
 ## CMSSW_7_6_3
 
+Checkout the recommended version of CMSSW and all packages that are needed for compiling and executing the skim.
 ```bash
 wget https://raw.githubusercontent.com/KappaAnalysis/Kappa/CMSSW_7_6_X/Skimming/scripts/checkoutCmssw76xPackagesForSkimming.py
 chmod u+x checkoutCmssw76xPackagesForSkimming.py
@@ -14,7 +15,9 @@ scramv1 project CMSSW CMSSW_7_6_3
 cd CMSSW_7_6_3/src
 eval `scramv1 runtime -sh`
 
-./checkoutCmssw76xPackagesForSkimming.py # maybe you need to call this twice if you get error in the first apporach
+./checkoutCmssw76xPackagesForSkimming.py
 
 scram b [-j 8]
 ```
+
+In some cases thet script `./checkoutCmssw76xPackagesForSkimming.py` fails, when it is called for the first time. Then just call it once again. Choose the defauls provided when you are asked for input.
