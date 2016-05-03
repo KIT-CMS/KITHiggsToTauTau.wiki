@@ -2,6 +2,7 @@
 
 - About this wiki
 - [Software Packages](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Software-Packages)
+- [Email lists](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Email-lists)
 - [Location of files](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Location-of-files)
 - [Useful scripts and helpers](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Useful-scripts-and-helpers)
 - [Coding Style Guidelines](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/CodingStyle)
