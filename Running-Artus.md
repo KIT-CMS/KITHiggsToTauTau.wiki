@@ -133,7 +133,7 @@ The batch mode of the artus wrapper allows the simultaneous processing of differ
         If needed Artus can also be recompiled with debug-flags to facilitate more advanced debugging of the code. To do so you will need to run `scram b -j 4  USER_CXXFLAGS="-g"`.
 
 2. **Second assumption: Problems with the batch system.**
-	In this case it is useful to check the [error codes of grid-control](https://ekptrac.physik.uni-karlsruhe.de/trac/grid-control/wiki/ErrorCodes)
+	In this case it is useful to check the [error codes of grid-control](https://ekptrac.physik.uni-karlsruhe.de/trac/grid-control/wiki/ErrorCodes). You should have a look at the log outputs of grid-control located in `<path/to/work directory>/workdir/output/job_<number>` in case job number `<number>` fails. Most probably you will find a hint at the end of `gc.stdout` (or in `gc.stderr`).
 
 **Some useful tools**
 
