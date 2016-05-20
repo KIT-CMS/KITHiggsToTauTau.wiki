@@ -126,6 +126,26 @@ The this creates a new directory `<path/to/work directory>/merged`. Although, bo
 
 The batch mode of the artus wrapper allows the simultaneous processing of different samples, which is forbidden in the interactive mode. Each batch job then processes only inputs of one sample. A sample is defined by a nickname.
 
+### Running jobs in Aachen
+
+Since the default batch system for grid-control is NAF, in order to run in Aachen you need to explicitly specify the batchsystem. In Aachen you have two possibilities, that you use slightly differently from each other:
+
+1. `-b rwthcondor` for running on the desktop cluster.
+This works without additional settings.
+
+1. `-b rwthtier2` for running on the Tier2.
+In this case, you need to specify the dcache output path, because the outputs cannot be written to the default argument of the `-w` parameter (which is a local path). Then, if you want to write on the RWTH dcache, you do:
+```bash
+HiggsToTauTauAnalysis.py <your-usual-arguments> -b rwthtier2 @Artus/Configuration/data/ArtusWrapperConfigs/rwth_dcache.cfg
+```
+Just appending `rwth_dcache.cfg` works properly only if your CERN username is the same as your local one because of `$USER` in the path in [`rwth_dcache.cfg`](https://github.com/artus-analysis/Artus/blob/master/Configuration/
+data/ArtusWrapperConfigs/rwth_dcache.cfg#L2). If this is not the case, you can either create your special version of this file, or do the following:
+```bash
+HiggsToTauTauAnalysis.py <your-usual-arguments> -b rwthtier2 -w srm://grid-srm.physik.rwth-aachen.de:8443/srm/managerv2?SFN=/pnfs/physik.rwth-aachen.de/cms/store/user/<your-cern-user>/artus
+```
+where you manually set you CERN username.
+
+
 ## Trouble-shooting
 
 1. **First assumption: Artus is wrongly configured or there is a bug in Artus code.**
