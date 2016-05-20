@@ -128,7 +128,7 @@ The batch mode of the artus wrapper allows the simultaneous processing of differ
 
 ### Running jobs in Aachen
 
-Since the default batch system for grid-control is NAF, in order to run in Aachen you need to explicitly specify the batchsystem. In Aachen you have two possibilities, that you use slightly differently from each other:
+Since the default batch system for grid-control is NAF, in order to run in Aachen you need to explicitly specify the batch system. In Aachen you have two possibilities, that you use slightly differently from each other:
 
 1. `-b rwthcondor` for running on the desktop cluster.
 This works without additional settings.
