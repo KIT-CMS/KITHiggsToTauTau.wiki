@@ -174,7 +174,7 @@ It is recommended, that everybody uses the same directory structure in order to 
 1. **First assumption: Artus is wrongly configured or there is a bug in Artus code.**
 	In case Artus has been successfully launched on a batch node, a log file exists. Check for the existence of the file `<path/to/work directory>/output/*/*_<number>_log.txt` in case job number `<number>` fails and look for possible problems by reading its last lines. In most cases, you will find a direct hint pointing to the problem.
 
-       In case you ran your Artus jobs in a remote batch system (e.g. in the Grid), Artus cannot directly write out the log files to local directories. Instead, you will find the Artus log in `<path/to/work directory>/workdir/output/job_<number>/gc.stdout` (or `gc.stderr`) after the line
+       In case you ran your Artus jobs on a remote batch system (e.g. in the Grid), Artus cannot directly write out the log files to local directories. Instead, you will find the Artus log in `<path/to/work directory>/workdir/output/job_<number>/gc.stdout` after the line
        > Starting HiggsToTauTauAnalysis.py $@ with arguments:
 
 2. **Second assumption: Problems with the batch system.**
