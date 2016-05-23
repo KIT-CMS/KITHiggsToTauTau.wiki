@@ -166,7 +166,7 @@ It is recommended, that everybody uses the same directory structure in order to 
 	```bash
 	cd $CMSSW_BASE/src/Artus && scram b clean
 	cd $CMSSW_BASE/src/HiggsAnalysis/KITHiggsToTauTau && scram b clean
-	cd $CMSSW_BASE/src && scram b -j 4  USER_CXXFLAGS="-g"
+	cd $CMSSW_BASE/src && scram b -j 4 USER_CXXFLAGS="-g"
 	```
 	 to facilitate more advanced debugging of the code. Find more information (e.g. about GDB) [here](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Cpp).
 
