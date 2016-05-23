@@ -145,6 +145,12 @@ HiggsToTauTauAnalysis.py <your-usual-arguments> -b rwthtier2 -w srm://grid-srm.p
 ```
 where you manually set you CERN username.
 
+In order to add read access for your colleagues to the Artus outputs, do
+```bash
+setfacl -R -m g:inst3b:rx $ARTUS_WORK_BASE
+setfacl -d -R -m g:inst3b:rx $ARTUS_WORK_BASE
+```
+It is recommended, that everybody uses the same directory structure in order to ease sharing of Artus outputs.
 
 ## Trouble-shooting
 
