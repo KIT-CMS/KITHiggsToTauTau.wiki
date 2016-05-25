@@ -36,7 +36,7 @@ Here, `<input>` denotes input ROOT files, file lists to ROOT files or paths to a
 However, in practice, an analysis configuration is constructed from multiple JSON configuration files. The complete settings for `-c` and `-p` is usually collected in [data/ArtusWrapperConfigs](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/tree/master/data/ArtusWrapperConfigs). Filelists for the inputs are collected in [data/Samples](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/tree/master/data/Samples). Thus, a more realistic call could look like the following one:
 
 ```bash
-HiggsToTauTauAnalysis.py @HiggsAnalysis/KITHiggsToTauTau/data/ArtusWrapperConfigs/<config.cfg> -i HiggsAnalysis/KITHiggsToTauTau/tree/master/data/Samples/<list.txt>
+HiggsToTauTauAnalysis.py @HiggsAnalysis/KITHiggsToTauTau/data/ArtusWrapperConfigs/<config.cfg> -i HiggsAnalysis/KITHiggsToTauTau/data/Samples/<list.txt>
 ```
 
 > **A specific example**
