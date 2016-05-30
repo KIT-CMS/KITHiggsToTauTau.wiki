@@ -43,6 +43,11 @@ It is essential to specify `--nick` here, as the nickname will not be found, bec
 
 # Skimming with CRAB3
 
+The samples to be skimmed are defined in the following line in [Kappa/Skimming/higgsTauTau/crabConfig.py](https://github.com/KappaAnalysis/Kappa/blob/master/Skimming/higgsTauTau/crabConfig.py#L75)
+```python
+nicknames = read_grid_control_includes(["samples/13TeV/..."])
+```
+
 To submit your jobs, do the following:
 ```bash
 source /cvmfs/cms.cern.ch/crab3/crab.sh
