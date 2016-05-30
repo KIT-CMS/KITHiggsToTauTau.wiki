@@ -4,7 +4,7 @@ The following code fragments are meant as examples. All scripts offer meaningful
 
 If you want to skim a new dataset, use [registerDataset.py](https://github.com/KappaAnalysis/Kappa/blob/master/Skimming/scripts/registerDataset.py) from the Kappa repository. This script requires a valid VOMS proxy. It autmatically fills meta information of each sample, including the number of generated events for each dataset. The changes (in [Skimming/data/datasets.json](https://github.com/KappaAnalysis/Kappa/blob/master/Skimming/data/datasets.json)) should be committed.
 
-The official dataformats are found in [DAS](https://cmsweb.cern.ch/das/), e.g. [dataset=/*HToTauTau_M*_13TeV_powheg_pythia8/RunIIFall15MiniAODv2*/MINIAODSIM](https://cmsweb.cern.ch/das/request?view=list&limit=50&instance=prod%2Fglobal&input=dataset%3D%2F*HToTauTau_M*_13TeV_powheg_pythia8%2FRunIIFall15MiniAODv2*%2FMINIAODSIM).
+Official datasets are found in [DAS](https://cmsweb.cern.ch/das/), e.g. [dataset=/*HToTauTau_M*_13TeV_powheg_pythia8/RunIIFall15MiniAODv2*/MINIAODSIM](https://cmsweb.cern.ch/das/request?view=list&limit=50&instance=prod%2Fglobal&input=dataset%3D%2F*HToTauTau_M*_13TeV_powheg_pythia8%2FRunIIFall15MiniAODv2*%2FMINIAODSIM).
 
 # Interative Running of a Kappa Skim
 
