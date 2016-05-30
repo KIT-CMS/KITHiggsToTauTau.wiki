@@ -21,6 +21,13 @@ Before submitting large numbers of grid jobs and during development phases, you 
 cd $CMSSW_BASE/src/Kappa/Skimming/higgsTauTau/
 cmsRun kSkimming_run2_cfg.py [<argument1>=<value1> <argument2>=<value2> ...]
 ```
+> **Example: skimming of one file of a di-muon data sample**
+> ```bash
+> cmsRun kSkimming_run2_cfg.py \
+> globalTag=76X_dataRun2_16Dec2015_v0 \
+> nickname=DoubleMuon_Run2015C25ns_16Dec2015v1_13TeV_MINIAOD \
+> testfile=root://xrootd.unl.edu//store/data/Run2015C_25ns/DoubleMuon/MINIAOD/16Dec2015-v1/20000/081A3AE2-ABB5-E511-9A0D-7845C4FC368C.root
+> ```
 
 # Skimming with CRAB3
 
