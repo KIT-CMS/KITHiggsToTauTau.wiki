@@ -49,6 +49,10 @@ cd $CMSSW_BASE/src/Kappa/Skimming/higgsTauTau/
 python crabConfig.py submit
 ```
 
+## Useful information
+- [Grab3 Tutorial](https://twiki.cern.ch/twiki/bin/view/CMSPublic/WorkBookCRAB3Tutorial)
+
+# Preparations for Running Artus on new Skims
 Outputs are written in your personal DESY dCache directory:
 
 ```bash
