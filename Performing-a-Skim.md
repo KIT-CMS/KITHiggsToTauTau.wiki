@@ -6,9 +6,7 @@ If you want to skim a new dataset, use [registerDataset.py](https://github.com/K
 ```python
 nicknames = read_grid_control_includes(["samples/13TeV/..."])
 ```
-in [crabConfig.py](https://github.com/KappaAnalysis/Kappa/blob/master/Skimming/higgsTauTau/crabConfig.py#L73).
-
- The changes (in [Skimming/data/datasets.json](https://github.com/KappaAnalysis/Kappa/blob/master/Skimming/data/datasets.json)) should be committed.
+in [crabConfig.py](https://github.com/KappaAnalysis/Kappa/blob/master/Skimming/higgsTauTau/crabConfig.py#L73). The resulting changes in all files should be committed.
 
 Official datasets are found in [DAS](https://cmsweb.cern.ch/das/), e.g. [dataset=/*HToTauTau_M*_13TeV_powheg_pythia8/RunIIFall15MiniAODv2*/MINIAODSIM](https://cmsweb.cern.ch/das/request?view=list&limit=50&instance=prod%2Fglobal&input=dataset%3D%2F*HToTauTau_M*_13TeV_powheg_pythia8%2FRunIIFall15MiniAODv2*%2FMINIAODSIM).
 
