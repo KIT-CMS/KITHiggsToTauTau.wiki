@@ -58,7 +58,7 @@ The file is prepared for beeing run on the NAF. If you want to run it elsewhere,
 
 The outputs are written in your personal DESY dCache directory
 ```bash
-se path = srm://dcache-se-cms.desy.de:8443/srm/managerv2?SFN=/pnfs/desy.de/cms/tier2/store/user/$USER/higgs-kit/skimming/<date>_<campaign>
+srm://dcache-se-cms.desy.de:8443/srm/managerv2?SFN=/pnfs/desy.de/cms/tier2/store/user/$USER/higgs-kit/skimming/<date>_<campaign>
 ```
 Normally, there is no reason to change this location.
 
