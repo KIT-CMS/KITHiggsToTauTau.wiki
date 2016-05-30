@@ -43,21 +43,28 @@ It is essential to specify `--nick` here, as the nickname will not be found, bec
 
 # Skimming with CRAB3
 
+To submit your jobs, do the following:
 ```bash
 source /cvmfs/cms.cern.ch/crab3/crab.sh
 cd $CMSSW_BASE/src/Kappa/Skimming/higgsTauTau/
 python crabConfig.py submit
 ```
+The file is prepared for beeing run on the NAF. If you want to run it elsewhere, you should adjust the paths starting with `/nfs/dust/cms/user/` as prepared in [this commit](https://github.com/KappaAnalysis/Kappa/commit/7a2c1a1b06c5fc5cbdeeffe8e63fd49b0648cfa6) for running in Aachen.
 
-## Useful information
-- [Grab3 Tutorial](https://twiki.cern.ch/twiki/bin/view/CMSPublic/WorkBookCRAB3Tutorial)
-
-# Preparations for Running Artus on new Skims
-Outputs are written in your personal DESY dCache directory:
-
+The outputs are written in your personal DESY dCache directory
 ```bash
 se path = srm://dcache-se-cms.desy.de:8443/srm/managerv2?SFN=/pnfs/desy.de/cms/tier2/store/user/$USER/higgs-kit/skimming/<date>_<campaign>
 ```
+Normally, there is no reason to change this location.
+
+After your jobs are created, you can monitor them using `crab status` or use the [Task Monitoring website](http://dashb-cms-job.cern.ch/dashboard/templates/task-analysis), where you need to search for your name.
+
+## Useful information
+- [http://dashb-cms-job.cern.ch/dashboard/templates/task-analysis/#user=default&refresh=0&table=Mains&p=1&records=25&activemenu=2&pattern=&task=&from=&till=&timerange=lastWeek]()
+- [Grab3 Tutorial](https://twiki.cern.ch/twiki/bin/view/CMSPublic/WorkBookCRAB3Tutorial)
+
+# Preparations for Running Artus on new Skims
+
 
 In case not all skims of a MC sample have been skimmed succesfully, you can manually check how many have been processed with [getNumberOfGeneratedEvents.py](https://github.com/artus-analysis/Artus/blob/master/KappaAnalysis/scripts/getNumberOfGeneratedEvents.py).
 
