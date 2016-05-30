@@ -1,6 +1,6 @@
 The following code fragments are meant as examples. All scripts offer meaningfull help via `-h/--help` (or sometimes without arguments).
 
-If you want to skim a new Dataset, use [registerDataset.py](https://github.com/KappaAnalysis/Kappa/blob/CMSSW_7_6_X/Skimming/scripts/registerDataset.py) from the Kappa repository. It autmatically fills meta information of each sample, including the number of generated events for each dataset.
+If you want to skim a new Dataset, use [registerDataset.py](https://github.com/KappaAnalysis/Kappa/blob/master/Skimming/scripts/registerDataset.py) from the Kappa repository. It autmatically fills meta information of each sample, including the number of generated events for each dataset.
 
 Skimming with crab3:
 
