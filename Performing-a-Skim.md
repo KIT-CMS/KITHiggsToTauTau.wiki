@@ -65,7 +65,7 @@ Normally, there is no reason to change this location.
 After your jobs are created, you can monitor them using `crab status` or use the [Task Monitoring website](http://dashb-cms-job.cern.ch/dashboard/templates/task-analysis), where you need to search for your name.
 
 ## Useful information
-- [Grab3 Tutorial](https://twiki.cern.ch/twiki/bin/view/CMSPublic/WorkBookCRAB3Tutorial)
+- [CRAB3 Tutorial](https://twiki.cern.ch/twiki/bin/view/CMSPublic/WorkBookCRAB3Tutorial)
 
 # Preparations for Running Artus on new Skims
 
