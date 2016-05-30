@@ -30,7 +30,10 @@ cmsRun kSkimming_run2_cfg.py [<argument1>=<value1> <argument2>=<value2> ...]
 > globalTag=76X_dataRun2_16Dec2015_v0
 > ```
 > A (xrootd) path to a testfile for a given sample you find by [searching the sample in DAS](https://cmsweb.cern.ch/das/request?view=list&limit=50&instance=prod%2Fglobal&input=dataset%3D%2FDoubleMuon%2FRun2015C_25ns-16Dec2015-v1%2FMINIAOD), [clicking on *Files*](https://cmsweb.cern.ch/das/request?input=file%20dataset%3D/DoubleMuon/Run2015C_25ns-16Dec2015-v1/MINIAOD&instance=prod/global&idx=0&limit=10) and then [clicking on *Download*](https://cmsweb.cern.ch/das/download?lfn=/store/data/Run2015C_25ns/DoubleMuon/MINIAOD/16Dec2015-v1/20000/081A3AE2-ABB5-E511-9A0D-7845C4FC368C.root).
-> The nickname can be looked up in [Kappa/Skimming/higgsTauTau/samples/13TeV](https://github.com/KappaAnalysis/Kappa/tree/master/Skimming/higgsTauTau/samples/13TeV) and is essential for the steering of the skim (see also the section [New Datasets](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Performing-a-Skim#new-datasets)). The global tag is different for simulation and data. The most recently used versions can be looked up in [Kappa/Skimming/higgsTauTau/crabConfig.py](https://github.com/KappaAnalysis/Kappa/blob/master/Skimming/higgsTauTau/crabConfig.py#L79). A complete list of global tags is found in the [SWGuideFrontierConditions TWiki](https://twiki.cern.ch/twiki/bin/view/CMSPublic/SWGuideFrontierConditions).
+> 
+> The nickname can be looked up in [Kappa/Skimming/higgsTauTau/samples/13TeV](https://github.com/KappaAnalysis/Kappa/tree/master/Skimming/higgsTauTau/samples/13TeV) and is essential for the steering of the skim (see also the section [New Datasets](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Performing-a-Skim#new-datasets)).
+> 
+> The global tag is different for simulation and data. The most recently used versions can be looked up in [Kappa/Skimming/higgsTauTau/crabConfig.py](https://github.com/KappaAnalysis/Kappa/blob/master/Skimming/higgsTauTau/crabConfig.py#L79). A complete list of global tags is found in the [SWGuideFrontierConditions TWiki](https://twiki.cern.ch/twiki/bin/view/CMSPublic/SWGuideFrontierConditions).
 
 
 # Skimming with CRAB3
