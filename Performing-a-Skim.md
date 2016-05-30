@@ -4,7 +4,7 @@ The following code fragments are meant as examples. All scripts offer meaningful
 
 If you want to skim a new dataset, use [registerDataset.py](https://github.com/KappaAnalysis/Kappa/blob/master/Skimming/scripts/registerDataset.py) from the Kappa repository. This script requires a valid VOMS proxy. It autmatically retrieves meta information of each sample, e.g. the number of generated events.
 
-The output of the corresponding dict entry in [Kappa/Skimming/data/datasets.json](https://github.com/KappaAnalysis/Kappa/blob/master/Skimming/data/datasets.json) is followed by a proposal for a nickname, which should be able to serve as a unique idenfier for each sample later. For each sample, a line should be added in an appropriate file in [Kappa/Skimming/higgsTauTau/samples](https://github.com/KappaAnalysis/Kappa/tree/master/Skimming/higgsTauTau/samples)/[[13TeV](https://github.com/KappaAnalysis/Kappa/tree/master/Skimming/higgsTauTau/samples/13TeV)] based on this proposed nickname. The file is then later read in by
+The output of the corresponding dict entry in [Kappa/Skimming/data/datasets.json](https://github.com/KappaAnalysis/Kappa/blob/master/Skimming/data/datasets.json) is followed by a proposal for a nickname, which should be able to serve as a unique idenfier for each sample later. For each sample, a line should be added in an appropriate file in [Kappa/Skimming/higgsTauTau/samples/[13TeV](https://github.com/KappaAnalysis/Kappa/tree/master/Skimming/higgsTauTau/samples/13TeV)] based on this proposed nickname. The file is then later read in by
 ```python
 nicknames = read_grid_control_includes(["samples/13TeV/..."])
 ```
@@ -16,7 +16,11 @@ Official datasets are found in [DAS](https://cmsweb.cern.ch/das/), e.g. [dataset
 
 # Interative Running of a Kappa Skim
 
-TODO
+Before submitting large numbers of grid jobs and during development phases, you can/should check your skim interactively. The python configuration for `cmsRun` is found in [Kappa/Skimming/higgsTauTau/kSkimming_run2_cfg.py](https://github.com/KappaAnalysis/Kappa/blob/master/Skimming/higgsTauTau/kSkimming_run2_cfg.py). It is steared by [program arguments](https://github.com/KappaAnalysis/Kappa/blob/master/Skimming/higgsTauTau/kSkimming_run2_cfg.py#L32-L42) such that it called via
+```bash
+cd $CMSSW_BASE/src/Kappa/Skimming/higgsTauTau/
+cmsRun kSkimming_run2_cfg.py [<argument1>=<value1> <argument2>=<value2> ...]
+```
 
 # Skimming with CRAB3
 
