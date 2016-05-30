@@ -1,8 +1,14 @@
 The following code fragments are meant as examples. All scripts offer meaningfull help via `-h/--help` (or sometimes without arguments).
 
+# New Datasets
+
 If you want to skim a new Dataset, use [registerDataset.py](https://github.com/KappaAnalysis/Kappa/blob/master/Skimming/scripts/registerDataset.py) from the Kappa repository. It autmatically fills meta information of each sample, including the number of generated events for each dataset.
 
-Skimming with crab3:
+# Interative Running of a Kappa Skim
+
+TODO
+
+# Skimming with CRAB3
 
 ```bash
 source /cvmfs/cms.cern.ch/crab3/crab.sh
