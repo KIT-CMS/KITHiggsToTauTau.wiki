@@ -73,7 +73,12 @@ After your jobs are created, you can monitor them using `crab status` or use the
 
 ## Trouble-shooting
 
-CRAB writes log output to the same place as the ROOT output files (which is different compared to Grid-Control). You should log in to the NAF (see [Getting Started - Accounts](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Getting-Started#accounts) and [Bash and SSH](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Bash-and-SSH)) and change to
+CRAB writes log output to the same place as the ROOT output files (which is different compared to Grid-Control). You should log in to the NAF (see [Getting Started - Accounts](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Getting-Started#accounts) and [Bash and SSH](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Bash-and-SSH)) and digest the log files there. The most convenient way might be to use the midnight commander.
+```bash
+cd /pnfs/desy.de/cms/tier2/store/user/$USER/higgs-kit/skimming/<date>...
+mc
+```
+The directories containing the ROOT outputs also contain a sub-directory called `failed` in case jobs of the given sample are failed. Inside the corresponding `log` directory you find three log files, that might give you a hint to possible problems.
 
 # Preparations for Running Artus on new Skims
 
