@@ -88,13 +88,19 @@ In many cases, CRAB does a limited number of automatic attempts do resubmit jobs
 
 # Preparations for Running Artus on new Skims
 
-In case not all skims of a MC sample have been skimmed succesfully, you can manually check how many have been processed with [getNumberOfGeneratedEvents.py](https://github.com/artus-analysis/Artus/blob/master/KappaAnalysis/scripts/getNumberOfGeneratedEvents.py).
+## Creating Filelists
 
 File lists for Artus need to be created by [createInputFilelists.py](https://github.com/artus-analysis/Artus/blob/master/Configuration/scripts/createInputFilelists.py):
 
 ```bash
 createInputFilelists.py -s /pnfs/desy.de/cms/tier2/store/user/tmuller/higgs-kit/skimming/<date>_<campaign> -d <date> [-r]
 ```
+
+## Numbers of Generated Events
+
+In case not all skims of a MC sample have been skimmed succesfully, you can manually check how many have been processed with [getNumberOfGeneratedEvents.py](https://github.com/artus-analysis/Artus/blob/master/KappaAnalysis/scripts/getNumberOfGeneratedEvents.py).
+
+## NLO Generator Weights
 
 When using NLO samples, the proper normalization has to be applied. This can be done with [getGeneratorWeight.py](https://github.com/artus-analysis/Artus/blob/Kappa_2_1/KappaAnalysis/scripts/getGeneratorWeight.py). Do e.g.
 
@@ -106,6 +112,7 @@ done
 ```
 to update all entries in the Kappa database. Remember to commit your changes afterwards.
 
+## Jet Energy Correction Paramters
 
 JEC parameters can be downloaded using [getJecParameters.py](https://github.com/artus-analysis/Artus/blob/master/KappaAnalysis/scripts/getJecParameters.py):
 
@@ -115,8 +122,13 @@ getJecParameters.py
 
 The retrieved files have to be configured in Artus.
 
+## Pile-up Weights
+
 Pile-up weights are determined using [puWeightCalc.py](https://github.com/artus-analysis/Artus/blob/master/KappaAnalysis/scripts/puWeightCalc.py):
 
 ```bash
 puWeightCalc.py -h
 ```
+
+## Cross Sections
+
