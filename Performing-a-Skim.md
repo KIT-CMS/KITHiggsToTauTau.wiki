@@ -80,8 +80,13 @@ mc
 ```
 The directories containing the ROOT outputs also contain a sub-directory called `failed` in case jobs of the given sample are failed. Inside the corresponding `log` directory you find three log files, that might give you a hint to possible problems.
 
-# Preparations for Running Artus on new Skims
+In cases just few of many similar jobs fail or the log files indicate a reason, that is most probably due to a problem at the site, where the job has been processed, e.g. input file could not be read, problems with finding the CMSSW software or problems with writing out the results, the failed jobs can simply be resubmitted.
+```bash
+crab resubmit </nfs/dust/cms/user/$USER/kappa/crab_kappa_skim-<date>/<subdir>> [--siteblacklist=...]
+```
+In many cases, CRAB does a limited number of automatic attempts do resubmit jobs. Blacklisting sites is useful in case jobs are constantly sent to sites that are known to have problems.
 
+# Preparations for Running Artus on new Skims
 
 In case not all skims of a MC sample have been skimmed succesfully, you can manually check how many have been processed with [getNumberOfGeneratedEvents.py](https://github.com/artus-analysis/Artus/blob/master/KappaAnalysis/scripts/getNumberOfGeneratedEvents.py).
 
