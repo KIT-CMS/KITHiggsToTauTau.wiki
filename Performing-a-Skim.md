@@ -90,11 +90,11 @@ In many cases, CRAB does a limited number of automatic attempts do resubmit jobs
 
 ## Creating Filelists
 
-File lists for Artus need to be created by [createInputFilelists.py](https://github.com/artus-analysis/Artus/blob/master/Configuration/scripts/createInputFilelists.py):
-
+File lists for Artus need to be created by [createInputFilelists.py](https://github.com/artus-analysis/Artus/blob/master/Configuration/scripts/createInputFilelists.py)
 ```bash
 createInputFilelists.py -s /pnfs/desy.de/cms/tier2/store/user/tmuller/higgs-kit/skimming/<date>_<campaign> -d <date> [-r]
 ```
+These filelists simply running over multiple files with Artus as it is not possible to use paths containing wildcards for dCache filesystems. We keep lists for various skimming compaigns indicated by the date (see option `-d`) in order to be able to compare them. Normally, we use the symlinks ending with `*_recent.txt`, that are created with the `-r` option. These (`*_sample_*.txt`) files we usually put in collections `*_collection_*_recent.txt`, that collect different samples (and collections) that we often process together. In case you are sure that your outputs are the most recent ones to be used by the group, create also these symlinks with the `-r` option. The resulting filelists need to be committed. As soon as they are committed, the skim is accessible to everybody.
 
 ## Numbers of Generated Events
 
