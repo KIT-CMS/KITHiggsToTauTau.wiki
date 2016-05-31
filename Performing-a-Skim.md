@@ -41,6 +41,10 @@ HiggsToTauTauAnalysis.py -i <path/to/kappaTuple.root> --nick <nickname> ...
 ```
 It is essential to specify `--nick` here, as the nickname will not be found, because it is by default parsed from the filename, and a wrong Artus configuration might be picked up. Also note, that the executable `HiggsToTauTauAnalysis.py` is not available in the [skimming setup](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Skimming). Make sure, that you use the same Kappa version in the [analysis setup](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Analysis), that you used for producing the skim `kappaTuple.root` and that it is correctly compiled (using `make -BC $CMSSW_BASE/src/Kappa/Dataformats/test`).
 
+## Trouble-shooting
+
+TODO
+
 # Skimming with CRAB3
 
 The samples to be skimmed are defined in the following line in [Kappa/Skimming/higgsTauTau/crabConfig.py](https://github.com/KappaAnalysis/Kappa/blob/master/Skimming/higgsTauTau/crabConfig.py#L75)
@@ -56,16 +60,20 @@ python crabConfig.py submit
 ```
 The sourcing should be done only when you want to run crab, because after this, some other commands (like some git commands) do not work in the same terminal. The script is prepared for beeing run on the NAF. If you want to run it elsewhere, you should adjust the paths starting with `/nfs/dust/cms/user/` as prepared in [this commit](https://github.com/KappaAnalysis/Kappa/commit/7a2c1a1b06c5fc5cbdeeffe8e63fd49b0648cfa6) for running in Aachen.
 
-The outputs are written in your personal DESY dCache directory
+The outputs should be written in your personal DESY dCache directory
 ```bash
-srm://dcache-se-cms.desy.de:8443/srm/managerv2?SFN=/pnfs/desy.de/cms/tier2/store/user/$USER/higgs-kit/skimming/<date>_<campaign>
+srm://dcache-se-cms.desy.de:8443/srm/managerv2?SFN=/pnfs/desy.de/cms/tier2/store/user/$USER/higgs-kit/skimming/<date>...
 ```
-Normally, there is no reason to change this location.
+Normally, there is no reason to change this location. This location has the advantage, that you can access it easily from the NAF, where `/pnfs` is mounted. Additionally, most Artus jobs to process these outputs here are run on the NAF, which ensures the fastes way to read these files.
 
 After your jobs are created, you can monitor them using `crab status` or use the [Task Monitoring website](http://dashb-cms-job.cern.ch/dashboard/templates/task-analysis), where you need to search for your name.
 
 ## Useful information
 - [CRAB3 Tutorial](https://twiki.cern.ch/twiki/bin/view/CMSPublic/WorkBookCRAB3Tutorial)
+
+## Trouble-shooting
+
+CRAB writes log output to the same place as the ROOT output files (which is different compared to Grid-Control). You should log in to the NAF (see [Getting Started - Accounts](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Getting-Started#accounts) and [Bash and SSH](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Bash-and-SSH)) and change to
 
 # Preparations for Running Artus on new Skims
 
