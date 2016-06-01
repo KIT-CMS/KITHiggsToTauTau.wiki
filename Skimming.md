@@ -37,7 +37,7 @@ eval `scramv1 runtime -sh`
 
 cd ../../
 wget https://raw.githubusercontent.com/KappaAnalysis/Kappa/CMSSW_8_0_X/Skimming/scripts/checkoutCmssw80xPackagesForSkimming.py
-python checkoutCmssw76xPackagesForSkimming.py
+python checkoutCmssw80xPackagesForSkimming.py
 
 scram b [-j 8]
 ```
