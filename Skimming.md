@@ -14,7 +14,9 @@ scramv1 project CMSSW CMSSW_7_6_3
 cd CMSSW_7_6_3/src
 eval `scramv1 runtime -sh`
 
+cd ../../
 wget https://raw.githubusercontent.com/KappaAnalysis/Kappa/master/Skimming/scripts/checkoutCmssw76xPackagesForSkimming.py
+chmod u+x checkoutCmssw76xPackagesForSkimming.py
 ./checkoutCmssw76xPackagesForSkimming.py
 
 scram b [-j 8]
