@@ -16,8 +16,7 @@ eval `scramv1 runtime -sh`
 
 cd ../../
 wget https://raw.githubusercontent.com/KappaAnalysis/Kappa/master/Skimming/scripts/checkoutCmssw76xPackagesForSkimming.py
-chmod u+x checkoutCmssw76xPackagesForSkimming.py
-./checkoutCmssw76xPackagesForSkimming.py
+python checkoutCmssw76xPackagesForSkimming.py
 
 scram b [-j 8]
 ```
