@@ -35,7 +35,7 @@ cmsRun kSkimming_run2_cfg.py [<argument1>=<value1> <argument2>=<value2> ...]
 > 
 > The global tag is different for simulation and data. The most recently used versions can be looked up in [Kappa/Skimming/higgsTauTau/crabConfig.py](https://github.com/KappaAnalysis/Kappa/blob/master/Skimming/higgsTauTau/crabConfig.py#L79). A complete list of global tags is found in the [SWGuideFrontierConditions TWiki](https://twiki.cern.ch/twiki/bin/view/CMSPublic/SWGuideFrontierConditions).
 
-In most cases, the output of this step is a file named `kappaTuple.root` in the current directory. I can be used as an input for the Artus step, e.g.
+In most cases, the output of this step is a file named `kappaTuple.root` in the current directory. It can be used as an input for the Artus step, e.g.
 ```bash
 HiggsToTauTauAnalysis.py -i <path/to/kappaTuple.root> --nick <nickname> ...
 ```
