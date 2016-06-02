@@ -16,15 +16,15 @@ This gives an overview about the tasks to be done for the Standard Model Higgs t
   - mt cut(s) (see also W+Jets)
 
 ### Background Estimation
-- Z->tautau: See Lucia's presentation next week for a method to estimate Z->tautau background using Z->mumu events without embedding
+- Z->tautau: Alex
 - W+Jets: Check in makePlots already implemented sideband region W normalization method, especially with categorization
 - ttbar: Check normalization with provided script
 - QCD
-  - Estimate a method that also works on categories with few events in it
+  - Estimate a method that also works on categories (and with few events in it) Marcus
   - derive OS/SS scale factors, probably category-dependent
 - Dibosons, EWK W+Z samples: Estimate yield in appropriate sideband regions
 
-- H->WW, find cuts that reduce contribution, especially in the emu channel
+- H->WW, find cuts that reduce contribution, ( emu channel )
 
 ### Systematic uncertainties
 
@@ -39,7 +39,7 @@ This gives an overview about the tasks to be done for the Standard Model Higgs t
   - wait for JetMET POG to supply scale corrections and uncertainties [link](https://twiki.cern.ch/twiki/bin/view/CMSPublic/WorkBookJetEnergyCorrections)?
 - MET
   - use the official prescription: https://twiki.cern.ch/twiki/bin/view/CMS/MissingETUncertaintyPrescription
-  - see also the [Working Twiki](https://twiki.cern.ch/twiki/bin/viewaut/CMS/HiggsToTauTauWorking2015#MVA_MET_systematic_uncertainties)
+  - see also the [Working Twiki](https://twiki.cern.ch/twiki/bin/viewaut/CMS/HiggsToTauTauWorking2015#MVA_MET_systematic_uncertainties) (Raphael)
 
 ### Fake rates:
 - jet to tau
@@ -50,13 +50,13 @@ This gives an overview about the tasks to be done for the Standard Model Higgs t
   - validation like [here](https://indico.cern.ch/event/439327/contributions/1092660/attachments/1159799/1669604/HTT_20150924.pdf) on Z->mumu sample
 
 ### Trigger scale factors:
-- use available code
+- use available code, to be derived for 2016
 
 ### Theory uncertainties
-- to be adjusted for 2016 knowledge
+- to be adjusted for 2016 knowledge (category dependent. Macro written to do that.) (Raphael)
 
 ### Technicalities
 - Do plotting of everything produced by CombineHarvester within CombineHarvester
 - Replace nickname matching by corresponding extractor functions based on datasets.json
 - Automatically do significance plots
-- Do transition to CMSSW8 samples
+- Do transition to CMSSW8 samples (Gregor)
