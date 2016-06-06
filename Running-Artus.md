@@ -156,12 +156,12 @@ It is recommended, that everybody uses the same directory structure in order to 
 
 ## Interactive mode
 
-- **Artus is wrongly configured.**
+- ### Artus is wrongly configured
 	Most probably you will get a warning or an error printed out indicating the wrong configuration. In most cases this is due to a wrong JSON syntax (e.g commas after the last item of lists of dictionaries). In case there is a warning/error from Artus itself, you should grep the location in the code and see for the reason of a possible mis-configuration.
 
 	For more complicated problems it is recommended to use the debug log level: `--log-level debug`.
 
-- **There is a bug/segmentation fault in the C++ code.**
+- ### There is a bug/segmentation fault in the C++ code
 	It might help to recompile the C++ with debug flags by
 	```bash
 	cd $CMSSW_BASE/src/Artus && scram b clean
@@ -171,18 +171,16 @@ It is recommended, that everybody uses the same directory structure in order to 
 	 to facilitate more advanced debugging of the code. Find more information (e.g. about GDB) [here](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Cpp).
 
 ## Batch mode
-1. **First assumption: Artus is wrongly configured or there is a bug in Artus code.**
+1. ### First assumption: Artus is wrongly configured or there is a bug in Artus code
 	In case Artus has been successfully launched on a batch node, a log file exists. Check for the existence of the file `<path/to/work directory>/output/*/*_<number>_log.txt` in case job number `<number>` fails and look for possible problems by reading its last lines. In most cases, you will find a direct hint pointing to the problem.
 
        In case you ran your Artus jobs on a remote batch system (e.g. in the Grid), Artus cannot directly write out the log files to local directories. Instead, you will find the Artus log in `<path/to/work directory>/workdir/output/job_<number>/gc.stdout` after the line
        > Starting HiggsToTauTauAnalysis.py $@ with arguments:
 
-2. **Second assumption: Problems with the batch system.**
+2. ### Second assumption: Problems with the batch system.
 	In this case it is useful to check the [error codes of grid-control](https://ekptrac.physik.uni-karlsruhe.de/trac/grid-control/wiki/ErrorCodes). You should have a look at the log outputs of grid-control located in `<path/to/work directory>/workdir/output/job_<number>` in case job number `<number>` fails. Most probably you will find a hint at the end of `gc.stdout` (or in `gc.stderr`).
 
 	When running in the Grid, a common problem is, that libraries are not accessable due to symlinks to absolute paths that do not exist on the Grid nodes. In these cases, grid-control jobs fail with error code 127. The problem is solved by re-running the [ini script](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/blob/master/scripts/ini_KITHiggsToTauTauAnalysis.sh). Make sure, that `${CMSSW_BASE}/external/${SCRAM_ARCH}/lib/libKappa.so` points to a relative path. Unfortunately, the complete GC task is lost, when this problem occurs. You need to start from re-initialising GC again.
-
-**Some useful tools**
 
 In case some jobs fail, they can be collected by [getFailedJobOutputs.py](https://github.com/artus-analysis/Artus/blob/master/Configuration/scripts/getFailedJobOutputs.py) into a single directory to ease digesting the errors:
 ```bash
@@ -192,6 +190,8 @@ If you want do resubmit failed jobs, use the following script:
 ```bash
 go.py <project directory> -d all
 ```
+
+# Some useful tools
 
 JSON configurations (\*.json, \*.root, "{...}") can be compared by [artusConfigDiff.py](https://github.com/artus-analysis/Artus/blob/master/Configuration/scripts/artusConfigDiff.py):
 ```bash
