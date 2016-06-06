@@ -42,7 +42,7 @@ in order to simplify the authentification at this machine. A passwort is then on
 
 If not already existing you create a text file in `~/.ssh/config`. In this file you can then define settings for connections to remote machines. The `Host` defines an alias for your SSH connections, such that you can easily connect to a remote machine via `ssh naf`, for example. Here is a list of settings that is usually needed in our group:
 
-- **NAF@DESY**
+- ## NAF@DESY
 	```
 	Host naf
 		Hostname = naf-cms.desy.de
