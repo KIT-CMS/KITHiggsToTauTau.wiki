@@ -21,7 +21,7 @@ Before submitting large numbers of grid jobs and during development phases, you 
 cd $CMSSW_BASE/src/Kappa/Skimming/higgsTauTau/
 cmsRun kSkimming_run2_cfg.py [<argument1>=<value1> <argument2>=<value2> ...]
 ```
-> **Example: skimming of one file of a di-muon data sample**
+> ## Example: skimming of one file of a di-muon data sample
 > ```bash
 > cd $CMSSW_BASE/src/Kappa/Skimming/higgsTauTau/
 > cmsRun kSkimming_run2_cfg.py \
@@ -35,7 +35,7 @@ cmsRun kSkimming_run2_cfg.py [<argument1>=<value1> <argument2>=<value2> ...]
 > 
 > The global tag is different for simulation and data. The most recently used versions can be looked up in [Kappa/Skimming/higgsTauTau/crabConfig.py](https://github.com/KappaAnalysis/Kappa/blob/master/Skimming/higgsTauTau/crabConfig.py#L79). A complete list of global tags is found in the [SWGuideFrontierConditions TWiki](https://twiki.cern.ch/twiki/bin/view/CMSPublic/SWGuideFrontierConditions).
 
-> **Example: skimming of one file of a DY MC sample**
+> ## Example: skimming of one file of a DY MC sample
 > ```bash
 > cd $CMSSW_BASE/src/Kappa/Skimming/higgsTauTau/
 > cmsRun kSkimming_run2_cfg.py \
