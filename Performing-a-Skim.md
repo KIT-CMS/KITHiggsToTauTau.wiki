@@ -43,8 +43,10 @@ cmsRun kSkimming_run2_cfg.py [<argument1>=<value1> <argument2>=<value2> ...]
 > testfile=root://cms-xrd-global.cern.ch//store/mc/RunIIFall15MiniAODv2/DYJetsToLL_M-50_TuneCUETP8M1_13TeV-madgraphMLM-pythia8/MINIAODSIM/PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext1-v1/10000/004544CB-6DD8-E511-97E4-0026189438F6.root \
 > nickname=DYJetsToLLM50_RunIIFall15MiniAODv2_PU25nsData2015v1_13TeV_MINIAOD_madgraph-pythia8 \
 > globalTag=76X_mcRun2_asymptotic_RunIIFall15DR76_v1
+> ```
 > 
 > ### AOD (currently does not work):
+> ```bash
 > cd $CMSSW_BASE/src/Kappa/Skimming/higgsTauTau/
 > cmsRun kSkimming_run2_cfg.py \
 > testfile=root://cms-xrd-global.cern.ch//store/mc/RunIIFall15DR76/DYJetsToLL_M-50_TuneCUETP8M1_13TeV-> madgraphMLM-pythia8/AODSIM/PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext1-v1/00000/0028065C-C4CE-E511-A94B-0025905A48F2.root \
