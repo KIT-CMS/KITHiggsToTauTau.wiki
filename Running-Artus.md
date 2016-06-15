@@ -172,10 +172,10 @@ It is recommended, that everybody uses the same directory structure in order to 
 
 ## Batch mode
 1. ### First assumption: Artus is wrongly configured or there is a bug in Artus code
-	In case Artus has been successfully launched on a batch node, a log file exists. Check for the existence of the file `<path/to/work directory>/output/*/*_<number>_log.txt` in case job number `<number>` fails and look for possible problems by reading its last lines. In most cases, you will find a direct hint pointing to the problem.
-
-       In case you ran your Artus jobs on a remote batch system (e.g. in the Grid), Artus cannot directly write out the log files to local directories. Instead, you will find the Artus log in `<path/to/work directory>/workdir/output/job_<number>/gc.stdout` after the line
+	In general you will find the Artus log in `<path/to/work directory>/workdir/output/job_<number>/gc.stdout` after the line
        > Starting HiggsToTauTauAnalysis.py $@ with arguments:
+Check for this file in case job number `<number>` fails and look for possible problems by reading its last lines. In most cases, you will find a direct hint pointing to the problem.
+       In case you don't run your Artus jobs on a remote batch system (e.g. in the Grid), Artus can directly write out the log files to local directories. Use the --log-to-se option of your wrapper for that. 
 
 2. ### Second assumption: Problems with the batch system.
 	In this case it is useful to check the [error codes of grid-control](https://ekptrac.physik.uni-karlsruhe.de/trac/grid-control/wiki/ErrorCodes). You should have a look at the log outputs of grid-control located in `<path/to/work directory>/workdir/output/job_<number>` in case job number `<number>` fails. Most probably you will find a hint at the end of `gc.stdout` (or in `gc.stderr`).
