@@ -171,9 +171,11 @@ It is recommended, that everybody uses the same directory structure in order to 
 	 to facilitate more advanced debugging of the code. Find more information (e.g. about GDB) [here](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Cpp).
 
 ## Batch mode
-1. ### First assumption: Artus is wrongly configured or there is a bug in Artus code
+1. ### First assumption: Artus is wrongly configured or there is a bug in Artus code.
 	In general you will find the Artus log in `<path/to/work directory>/workdir/output/job_<number>/gc.stdout` after the line
+
        > Starting HiggsToTauTauAnalysis.py $@ with arguments:
+
 Check for this file in case job number `<number>` fails and look for possible problems by reading its last lines. In most cases, you will find a direct hint pointing to the problem.
        In case you don't run your Artus jobs on a remote batch system (e.g. in the Grid), Artus can directly write out the log files to local directories. Use the --log-to-se option of your wrapper for that. 
 
