@@ -197,7 +197,7 @@ This works for every ROOT file and is not limited to Artus outputs. HarryPlotter
 - **Markers and legends**
 	```bash
 	higgsplot.py -i output.root -f mt/ntuple et/ntuple mt/ntuple -x m_vis -w weight weight "1.5*weight" --stacks mc mc data -m HIST HIST E E --colors kGreen kRed kBlack kBlack --nicks mc1 mc2 data --analysis-modules Ratio --ratio-numerator-nicks data --ratio-denominator-nicks "mc1 mc2" --labels "Bkg. 1" "Bkg. 2" "Data" "" --legend 0.7 0.65 0.9 0.85 --legend-markers F F ELP ""
-	higgsplot.py -i output.root -f mt/ntuple -x m_vis -w 4 3 2 1 -m E LINE LINE HIST --line-styles 1 2 1 1 --line-widths 1 2 3 1 --legend 0.6 0.65 0.9 0.85 --legend-markers ELP L L F --labels points line "dashed line" filled
+	higgsplot.py -i output.root -f mt/ntuple -x m_vis -w 4 3 2 1 -m E LINE LINE HIST --line-styles 1 2 1 1 --line-widths 1 2 3 1 --legend 0.6 0.65 0.9 0.85 --legend-markers ELP L L F --labels points "dashed line" line filled
 	```
 	[![plots/labels_1.png](plots/markers_legend_1.png)](plots/markers_legend_1.json)
 	[![plots/labels_2.png](plots/markers_legend_2.png)](plots/markers_legend_2.json)
