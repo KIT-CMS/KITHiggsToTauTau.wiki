@@ -89,13 +89,13 @@ This works for every ROOT file and is not limited to Artus outputs. HarryPlotter
 
 ## Basic Plots from Trees
 
-- **1D histogram**
+### 1D histogram
 	```bash
 	higgsplot.py -i output.root -f mt/ntuple -x m_vis
 	```
 	[![plots/histogram_from_tree.png](plots/histogram_from_tree.png)](plots/histogram_from_tree.json)
 
-- **1D histogram with weights and selection**
+### 1D histogram with weights and selection
 	```bash
 	higgsplot.py -i output.root -f mt/ntuple -x m_vis -w weight
 	higgsplot.py -i output.root -f mt/ntuple -x m_vis -w "weight*(eta_1>0)"
@@ -103,7 +103,7 @@ This works for every ROOT file and is not limited to Artus outputs. HarryPlotter
 	[![plots/histogram_weight.png](plots/histogram_weight.png)](plots/histogram_weight.json)
 	[![plots/histogram_weight_selection.png](plots/histogram_weight_selection.png)](plots/histogram_weight_selection.json)
 
-- **1D histogram with binning**
+### 1D histogram with binning
 	```bash
 	higgsplot.py -i output.root -f mt/ntuple -x m_vis --x-bins "15,20,170"
 	higgsplot.py -i output.root -f mt/ntuple -x m_vis --x-bins "15 30 45 60 75 90 105 120 170 220 270"
@@ -111,7 +111,7 @@ This works for every ROOT file and is not limited to Artus outputs. HarryPlotter
 	[![plots/histogram_binning_1.png](plots/histogram_binning_1.png)](plots/histogram_binning_1.json)
 	[![plots/histogram_binning_2.png](plots/histogram_binning_2.png)](plots/histogram_binning_2.json)
 
-- **More 1D histograms**
+### More 1D histograms
 	```bash
 	higgsplot.py -i output.root -f mt/ntuple et/ntuple -x m_vis [--labels MT ET --legend 0.5 0.6 0.8 0.8]
 	higgsplot.py -i output.root -f mt/ntuple -x m_vis "m_vis+10" [--labels m "m+10" --legend 0.5 0.6 0.8 0.8]
@@ -119,13 +119,13 @@ This works for every ROOT file and is not limited to Artus outputs. HarryPlotter
 	[![plots/two_histograms_1.png](plots/two_histograms_1.png)](plots/two_histograms_1.json)
 	[![plots/two_histograms_2.png](plots/two_histograms_2.png)](plots/two_histograms_2.json)
 
-- **2D histogram**
+### 2D histogram
 	```bash
 	higgsplot.py -i output.root -f mt/ntuple -x eta_1 -y pt_1 -m COLZ
 	```
 	[![plots/2d_histogram.png](plots/2d_histogram.png)](plots/2d_histogram.json)
 
-- **1D profile histogram**
+### 1D profile histogram
 	```bash
 	higgsplot.py -i output.root -f mt/ntuple -x eta_1 -y pt_1 --tree-draw-options prof -m E
 	```
@@ -133,7 +133,7 @@ This works for every ROOT file and is not limited to Artus outputs. HarryPlotter
 
 ## Basic Plots from (Drawable) ROOT Objects
 
-- **Histogram**
+### Histogram
 	
 	```bash
 	higgsplot.py -i output.root -f mt -x cutFlowWeighted
@@ -142,19 +142,19 @@ This works for every ROOT file and is not limited to Artus outputs. HarryPlotter
 
 ## Using Analysis Modules
 
-- **Modules and their Options**
+### Modules and their Options
 	```bash
 	higgsplot.py --list-available-modules
 	higgsplot.py --analysis-modules <modules> -h
 	```
 
-- **Histogram normalised to unity**
+### Histogram normalised to unity
 	```bash
 	higgsplot.py -i output.root -f mt/ntuple -x m_vis --analysis-modules NormalizeToUnity
 	```
 	[![plots/histogram_normalised.png](plots/histogram_normalised.png)](plots/histogram_normalised.json)
 
-- **Ratio of two histograms**
+### Ratio of two histograms
 	```bash
 	higgsplot.py -i output.root -f mt/ntuple et/ntuple -x m_vis --analysis-modules Ratio
 	higgsplot.py -i output.root -f mt/ntuple et/ntuple -x m_vis --analysis-modules Ratio --nicks mt et --ratio-numerator-nicks mt --ratio-denominator-nicks et --ratio-result-nicks ratio
@@ -165,7 +165,7 @@ This works for every ROOT file and is not limited to Artus outputs. HarryPlotter
 
 ## More Sophisticated Plots
 
-- **Stacked histograms**
+### Stacked histograms
 	```bash
 	higgsplot.py -i output.root -f mt/ntuple et/ntuple mt/ntuple -x m_vis -w weight weight "1.5*weight" --stacks mc mc data -m HIST HIST E --colors kGreen kRed kBlack
 	higgsplot.py -i output.root -f mt/ntuple et/ntuple mt/ntuple -x m_vis -w weight weight "1.5*weight" --stacks mc mc data -m HIST HIST E E --colors kGreen kRed kBlack kBlack --nicks mc1 mc2 data --analysis-modules Ratio --ratio-numerator-nicks data --ratio-denominator-nicks "mc1 mc2"
@@ -173,7 +173,7 @@ This works for every ROOT file and is not limited to Artus outputs. HarryPlotter
 	[![plots/histogram_stack_1.png](plots/histogram_stack_1.png)](plots/histogram_stack_1.json)
 	[![plots/histogram_stack_2.png](plots/histogram_stack_2.png)](plots/histogram_stack_2.json)
 
-- **Sum of inputs**
+### Sum of inputs
 	```bash
 	higgsplot.py -i output.root -f "mt/ntuple et/ntuple" -x m_vis
 	higgsplot.py -i output.root -f mt/ntuple et/ntuple -x m_vis --nicks mc mc
@@ -186,7 +186,7 @@ This works for every ROOT file and is not limited to Artus outputs. HarryPlotter
 
 ## Formatting
 
-- **Labels and titles**
+### Labels and titles
 	```bash
 	higgsplot.py -i output.root -f mt/ntuple -x eta_1 -y pt_1 --tree-draw-options prof -m E --x-label "#eta(#mu)" --y-label "p_{T}(#mu) / GeV" --title Title
 	higgsplot.py -i output.root -f mt/ntuple et/ntuple -x m_vis --analysis-modules Ratio --x-label "m_{vis} / GeV" --y-subplot-label "Data/MC"
@@ -194,7 +194,7 @@ This works for every ROOT file and is not limited to Artus outputs. HarryPlotter
 	[![plots/labels_1.png](plots/labels_1.png)](plots/labels_1.json)
 	[![plots/labels_2.png](plots/labels_2.png)](plots/labels_2.json)
 
-- **Markers and legends**
+### Markers and legends
 	```bash
 	higgsplot.py -i output.root -f mt/ntuple et/ntuple mt/ntuple -x m_vis -w weight weight "1.5*weight" --stacks mc mc data -m HIST HIST E E --colors kGreen kRed kBlack kBlack --nicks mc1 mc2 data --analysis-modules Ratio --ratio-numerator-nicks data --ratio-denominator-nicks "mc1 mc2" --labels "Bkg. 1" "Bkg. 2" "Data" "" --legend 0.7 0.65 0.9 0.85 --legend-markers F F ELP ""
 	higgsplot.py -i output.root -f mt/ntuple -x m_vis -w 4 3 2 1 -m E LINE LINE HIST --line-styles 1 2 1 1 --line-widths 1 2 3 1 --legend 0.6 0.65 0.9 0.85 --legend-markers ELP L L F --labels points "dashed line" line filled
@@ -202,13 +202,13 @@ This works for every ROOT file and is not limited to Artus outputs. HarryPlotter
 	[![plots/labels_1.png](plots/markers_legend_1.png)](plots/markers_legend_1.json)
 	[![plots/labels_2.png](plots/markers_legend_2.png)](plots/markers_legend_2.json)
 
-- **Colors**
+### Colors
 	```bash
 	higgsplot.py -i output.root -f mt/ntuple et/ntuple mt/ntuple -x m_vis -w weight weight "1.5*weight" --stacks mc mc data -m HIST HIST E --colors "#220088" kYellow 1
 	```
 	[![plots/colors.png](plots/colors.png)](plots/colors.json)
 
-- **Axis ranges**
+### Axis ranges
 	```bash
 	higgsplot.py -i output.root -f mt/ntuple -x eta_1 -y pt_1 --tree-draw-options prof -m E --y-lims 40 50
 	higgsplot.py -i output.root -f mt/ntuple et/ntuple -x m_vis --analysis-modules Ratio --y-subplot-lims 0 2 --x-lims 0 750
