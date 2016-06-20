@@ -18,6 +18,7 @@ cd ../../
 wget https://raw.githubusercontent.com/KappaAnalysis/Kappa/master/Skimming/scripts/checkoutCmssw76xPackagesForSkimming.py
 python checkoutCmssw76xPackagesForSkimming.py
 
+cd CMSSW_7_6_3/src
 scram b [-j 8]
 ```
 
