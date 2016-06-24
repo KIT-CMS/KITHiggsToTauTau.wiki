@@ -22,6 +22,23 @@ git push [origin <branch>]
 git fetch --tags upstream <branch>
 git push origin <tag>
 ```
+
+# Get back a dropped stash
+
+In case you dropped a stash (or a commit?) by mistake and want to get it back, first do
+```bash```
+git fsck --no-reflog | awk '/dangling commit/ {print $3}'
+```
+This will print you some hashes most probably including the hash of your stash. Look at them with
+```bash
+git show <hash>
+```
+and apply the stash with
+```bash
+git stash apply <hash>
+```
+Taken from [stackoverflow](http://stackoverflow.com/a/91795).
+
 # Tipps
 
 * Avoid GUI asking for username and password for commits/pulls: `git config --global core.askpass ""`
