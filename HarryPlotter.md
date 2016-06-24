@@ -177,7 +177,7 @@ higgsplot.py -i output.root -f mt/ntuple et/ntuple mt/ntuple -x m_vis -w weight 
 ```bash
 higgsplot.py -i output.root -f "mt/ntuple et/ntuple" -x m_vis
 higgsplot.py -i output.root -f mt/ntuple et/ntuple -x m_vis --nicks mc mc
-higgsplot.py -i output.root -f mt/ntuple et/ntuple -x m_vis --nicks mt_noplot et_noplot --analysis-modules AddHistograms --histogram-nicks "mt_noplot et_noplot" --sum-result-nicks sum
+higgsplot.py -i output.root -f mt/ntuple et/ntuple -x m_vis --nicks mt_noplot et_noplot --analysis-modules AddHistograms --add-nicks "mt_noplot et_noplot" --add-result-nicks sum
 ```
 These three commands are equivalent, although the automatically chosen binning can make them look different. This can be changed specifying `--x-bins`.
 [![plots/sum_inputs_1.png](plots/sum_inputs_1.png)](plots/sum_inputs_1.json)

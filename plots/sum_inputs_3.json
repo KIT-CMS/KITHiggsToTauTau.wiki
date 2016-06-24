@@ -1,4 +1,10 @@
 {
+    "add_nicks": [
+        "mt_noplot et_noplot"
+    ], 
+    "add_result_nicks": [
+        "sum"
+    ], 
     "analysis_modules": [
         "AddHistograms"
     ], 
@@ -10,17 +16,11 @@
         "mt/ntuple", 
         "et/ntuple"
     ], 
-    "histogram_nicks": [
-        "mt_noplot et_noplot"
-    ], 
     "nicks": [
         "mt_noplot", 
         "et_noplot"
     ], 
     "output_dir": "HiggsAnalysis/KITHiggsToTauTau/doc/wiki/plots", 
-    "sum_result_nicks": [
-        "sum"
-    ], 
     "x_expressions": [
         "m_vis"
     ]
