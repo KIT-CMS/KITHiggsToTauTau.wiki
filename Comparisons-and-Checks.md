@@ -44,7 +44,7 @@ The script outputs the differences in a way similar to `diff`, but it might be c
 
 Artus saves the current revisions of all important repositories into the configuration, which is also written to every ROOT output file. This way, it is clear, which code version has been used to result in a given output file (excluding local changes, which is also a motivation to commit changes before running Artus on a batch system).
 
-Based on two Artus output files, you can retrieve the changes in the related code but doing
+Based on two Artus output files, you can retrieve the changes in the related code by doing
 ```bash
 cd $CMSSW_BASE/src/<repository>
 artusRepositoryDiff.py <output1.root> <output2.root>
