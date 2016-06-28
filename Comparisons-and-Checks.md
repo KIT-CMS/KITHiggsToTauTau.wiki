@@ -56,7 +56,7 @@ The output is optimised for git and GitHub and will print both a `git diff` comm
 ## Reproduce HarryPlotter plots
 
 HarryPlotter saves the (full) JSON configuration, which is needed to reproduce a plot, together with the plot (file ending with `.json` in the same directory). The plot can be reproduced with
-```
+```bash
 higgsplot.py -j <json config> [other options]
 ```
 (In case no Higgs-related features have been used, you can also use `harry.py` instead of `higgsplot.py`.)
