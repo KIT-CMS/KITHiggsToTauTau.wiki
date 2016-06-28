@@ -33,6 +33,7 @@
 - [Running Artus](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Running-Artus)
 - [SVFit tools](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/SVFit-tools)
 - [HarryPlotter](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/HarryPlotter)
+- [Comparisons and Checks](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Comparisons-and-Checks)
 - [Git and GitHub](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Git-and-GitHub)
 - [C++](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Cpp)
 - [Python](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Python)
