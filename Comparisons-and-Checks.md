@@ -18,6 +18,12 @@ to list the content of EDM files (e.g. AOD or miniAOD).
 
 ## Comparing skims -- Synchronisation
 
+We regularly synchronize our ntuples with those of other groups in order to make sure we are all talking about the same events and reconstructed objects when performing an analysis. To that end, a common set of variables is defined (e.g., [here](https://twiki.cern.ch/twiki/bin/viewauth/CMS/HiggsToTauTauWorking2016#Synchronisation_Ntuple)) and one particular MC sample is chosen (SUSYGluGluToHToTauTauM160). The ntuples produced from it are compared to those of other groups (stored e.g., [here](https://github.com/CMS-HTT/2016-sync)).
+
+The config [Sync13TeV.cfg](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/blob/master/data/ArtusWrapperConfigs/Sync13TeV.cfg) and the ones included therein are designed to produce these _sync ntuples_ using Artus.
+
+Once the ntuple is produced, you can use the [makePlots_syncPlots2.py](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/blob/master/scripts/makePlots_syncPlots2.py) script to produce the comparison plots. The script expects the path to the two ntuples you want to compare as well as the corresponding tree names. The option `-e` compares each variable on an event-by-event basis and produces entries for events common to both ntuples and for events existing only in either of the two. The synchronization should be performed preferably in all available channels. In case there are discrepancies between the ntuples you need to start investigating to understand the cause and fix any bugs found and/or let other groups know they may have a bug in their code.
+
 # Artus Level
 
 ## Comparing Artus configurations
