@@ -10,6 +10,11 @@ compareRootFiles.py [-a] <file1.root> <file2.root>
 
 # Look into EDM Files
 
+CMSSW provides the tool
+```bash
+edmDumpEventContent <file.root>
+```
+to list the content of EDM files (e.g. AOD or miniAOD).
 
 # Comparing Artus configurations
 
