@@ -42,7 +42,21 @@ The script outputs the differences in a way similar to `diff`, but it might be c
 
 ## Comparing code revisions used for Artus runs
 
+Artus saves the current revisions of all important repositories into the configuration, which is also written to every ROOT output file. This way, it is clear, which code version has been used to result in a given output file (excluding local changes, which is also a motivation to commit changes before running Artus on a batch system).
+
+Based on two Artus output files, you can retrieve the changes in the related code but doing
+```bash
+cd $CMSSW_BASE/src/<repository>
+artusRepositoryDiff.py <output1.root> <output2.root>
+```
+The output is optimised for git and GitHub and will print both a `git diff` command and also a link to a GitHub page showing the differences.
 
 # HarryPlotter Level
 
-## Redo HarryPlotter plots
+## Reproduce HarryPlotter plots
+
+HarryPlotter saves the (full) JSON configuration, which is needed to reproduce a plot, together with the plot (file ending with `.json` in the same directory). The plot can be reproduced with
+```
+higgsplot.py -j <json config> [other options]
+```
+(In case no Higgs-related features have been used, you can also use `harry.py` instead of `higgsplot.py`.)
