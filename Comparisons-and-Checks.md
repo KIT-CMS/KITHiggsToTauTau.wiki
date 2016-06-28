@@ -23,7 +23,7 @@ Artus configurations are JSON dictionaries. The can be either JSON files like th
 Artus Configurations can be compared with the script
 ```bash
 artusConfigDiff.py [-h]
-```bash
+```
 
 To compare just two files, do
 ```bash
