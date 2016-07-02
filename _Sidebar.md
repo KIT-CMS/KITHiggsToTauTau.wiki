@@ -7,23 +7,11 @@
 - [Useful scripts and helpers](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Useful-scripts-and-helpers)
 - [Coding Style Guidelines](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/CodingStyle)
 
-***
-
 # Analysis Setup
 
 1. [Skimming](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Skimming)
 1. [Analysis](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Analysis)
 1. [Post-processing](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Post-processing)
-
-
-***
-
-# Example analyses
-
-- [Tau ES measurement](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Tau-ES-measurement)
-
-
-***
 
 # Tutorials
 
@@ -40,7 +28,7 @@
 - [CMSSW](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/CMSSW)
 - [Batch Systems and the Grid](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Batch-Systems-and-the-Grid)
 
-***
+# Analyses
 
-# Tasks
+- [Tau ES measurement](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Tau-ES-measurement)
 - [SM Higgs to tau tau analysis](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/SMTasks)
