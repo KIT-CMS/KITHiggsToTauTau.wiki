@@ -1,4 +1,4 @@
-**General**
+# General
 
 - About this wiki
 - [Software Packages](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Software-Packages)
@@ -9,7 +9,7 @@
 
 ***
 
-**Analysis Setup**
+# Analysis Setup
 
 1. [Skimming](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Skimming)
 1. [Analysis](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Analysis)
@@ -18,14 +18,14 @@
 
 ***
 
-**Example analyses**
+# Example analyses
 
 - [Tau ES measurement](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Tau-ES-measurement)
 
 
 ***
 
-**Tutorials**
+# Tutorials
 
 - [Getting Started](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Getting-Started)
 - [Bash and SSH](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Bash-and-SSH)
