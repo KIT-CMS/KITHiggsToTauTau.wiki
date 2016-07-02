@@ -40,5 +40,7 @@
 - [CMSSW](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/CMSSW)
 - [Batch Systems and the Grid](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Batch-Systems-and-the-Grid)
 
-**Tasks**
+***
+
+# Tasks
 - [SM Higgs to tau tau analysis](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/SMTasks)
