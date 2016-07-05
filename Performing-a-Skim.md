@@ -86,7 +86,7 @@ Normally, there is no reason to change this location. This location has the adva
 
 After your jobs are created, you can monitor them using `crab status` or use the [Task Monitoring website](http://dashb-cms-job.cern.ch/dashboard/templates/task-analysis), where you need to search for your name.
 
-There is also a script [checkOnCrabJobs.py](https://github.com/KappaAnalysis/Kappa/blob/CMSSW_8_0_X/Skimming/higgsTauTau/checkOnCrabJobs.py) available for ease-of-use when performing a skim of many samples. This script outputs the number of submitted, failed and completed jobs as well as jobs with status codes that the script can currently not understand (other). It can also automatically resubmit failed jobs using specific options (e.g., `--maxmemory 6000`) if desired.
+There is also a script [checkOnCrabJobs.py](https://github.com/KappaAnalysis/Kappa/blob/master/Skimming/scripts/checkOnCrabJobs.py) available for ease-of-use when performing a skim of many samples. This script outputs the number of submitted, failed and completed jobs as well as jobs with status codes that the script can currently not understand (other). It can also automatically resubmit failed jobs using specific options (e.g., `--maxmemory 6000`) if desired.
 
 ## Useful information
 - [CRAB3 Tutorial](https://twiki.cern.ch/twiki/bin/view/CMSPublic/WorkBookCRAB3Tutorial)
