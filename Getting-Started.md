@@ -9,24 +9,55 @@ Ask for/request/create account in the following order:
 
 It makes life easier if you try/insist on getting the same username everywhere.
 
+**Note**: In case you cannot access the KIT twiki (e.g. RWTH Aachen newcomers), see below for instructions.
+
 Further accounts needed:
 
 - [GitHub account](https://github.com/). Try to get a [Student Developer Pack](https://education.github.com/) with additional features for free.
 - You might need a [Skype](http://www.skype.com) account.
 
-## CMS registration
+#### CMS registration
 
-* Fill out registration form at [iCMS](http://cms.cern.ch/iCMS/jsp/secr/reg/reg.jsp)
-* If requested, send a copy of your passport or personal ID
-* Wait for approval by your team leader or your deputy team leader
+* Fill out registration form at [iCMS](http://cms.cern.ch/iCMS/jsp/secr/reg/reg.jsp).
+* If requested, send a copy of your passport or personal ID.
+* Wait for approval by your team leader or your deputy team leader.
 
+#### EKP account 
 
-## VO registration
+Follow the instructions at [EKP Trac server](https://ekptrac.physik.uni-karlsruhe.de/) under the section _Requesting user accounts_.
+
+#### CERN account
+
+* Contact the IT-Service Desk via e-mail (it.servicedesk@cern.ch) and ask for a login-name and a temporary password (you might have to send a copy of your passport or personal ID again).
+* Change password immediately and pass the [Computer Security Course](http://www.cern.ch/account).
+* Contact CMS Computing via e-mail (cms.computing@cern.ch) and ask them to add your account to the _zh_ group as well as the egroup _cms-web-access_ to be able to access certain TWiki/Indico pages.
+
+#### Grid certificate
+
+* Apply for a Grid-Ca certificate [here](https://gridka-ca.kit.edu/).
+* As soon as you receive your certificate, look through the following pages for exporting your certificate as well as converting it:
+** [Export](https://gridka-ca-sec.fzk.de/help/zertifikate_exportieren.php)
+** [Convert](https://gridka-ca-sec.fzk.de/help/zertifikate_und_schluessel_konvertieren.php)
+* Create a directory called `.globus` in your home directory and move the `user-cert.pem` and `userkey.pem` in there and set the rights as follows:
+```bash
+chmod 400 userkey.pem
+chmod 644 usercert.pem
+```
+
+#### VO registration
 
 In order to be able to submit jobs to the grid, you need to become a member of the CMS Virtual Organisation (VO). Following the [TWiki page](https://twiki.cern.ch/twiki/bin/viewauth/CMS/GermanUsersComputingSupportGerman), this should be no problem. For simplicity, you might want to use the same e-mail address you were using for getting your gridka-ca.
 
 If you completed all the steps for converting your certificate, the command `voms-proxy-
 init -voms cms -debug -verify` should work and you are now able to use the grid.
+
+#### NAF@DESY account
+
+* Follow the instruction at [NAF](http://it.desy.de/services/computing_infrastructure/national_analysis_facility___naf/index_eng.html) under the section _Member of another German university or institute?_.
+* Fill the form and submit the request. 
+* Once you receive the email of the activation of your account, change the password (command `passwd`).
+
+
 
 # Mailing Lists and Other Communication
 
