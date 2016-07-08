@@ -14,6 +14,19 @@ Further accounts needed:
 - [GitHub account](https://github.com/). Try to get a [Student Developer Pack](https://education.github.com/) with additional features for free.
 - You might need a [Skype](http://www.skype.com) account.
 
+## CMS registration
+
+* Fill out registration form at [iCMS](http://cms.cern.ch/iCMS/jsp/secr/reg/reg.jsp)
+* If requested, send a copy of your passport or personal ID
+* Wait for approval by your team leader or your deputy team leader
+
+
+## VO registration
+
+In order to be able to submit jobs to the grid, you need to become a member of the CMS Virtual Organisation (VO). Following the [TWiki page](https://twiki.cern.ch/twiki/bin/viewauth/CMS/GermanUsersComputingSupportGerman), this should be no problem. For simplicity, you might want to use the same e-mail address you were using for getting your gridka-ca.
+
+If you completed all the steps for converting your certificate, the command `voms-proxy-
+init -voms cms -debug -verify` should work and you are now able to use the grid.
 
 # Mailing Lists and Other Communication
 
