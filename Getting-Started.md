@@ -64,7 +64,7 @@ If you don't have a DESY account
 * Once you receive the email of the activation of your account, change the password (command `passwd`).
 
 If you have already had a DESY account
-* Send your user name at DESY and your previous group to naf-helpdesk(AT)desy.de by specifying your new group(CMS) and stating that you would like to move your account to afs-cms namespace.
+* Send your user name at DESY and your previous group to naf-helpdesk(AT)desy.de by specifying your new group(CMS) and stating that you would like to move your account to af-cms namespace.
 * You can also keep your access to your previous group, if you need. Explain the situation in your e-mail.
 
 For more information, see [CMS TWiki Page](https://twiki.cern.ch/twiki/bin/viewauth/CMS/HamburgWikiComputingNAF) (you will need to have a CERN account for this).
