@@ -8,7 +8,7 @@ Ask for/request/create account in the following order:
 1. [Grid certificate](http://www-ekp.physik.uni-karlsruhe.de/twiki/bin/view/EkpCms/GridCert) or 
    GridKa [webpage](https://gridka-ca.kit.edu/)  
 1. [NAF@DESY account](http://www-ekp.physik.uni-karlsruhe.de/twiki/bin/view/EkpCms/NAFatDESY) or 
-   NAF offical [webpage](https://naf-wiki.desy.de/GettingANafAccount)  
+   NAF official [webpage](https://naf-wiki.desy.de/GettingANafAccount)  
 
 It makes life easier if you try/insist on getting the same username everywhere.
 
@@ -19,21 +19,23 @@ Further accounts needed:
 - [GitHub account](https://github.com/). Try to get a [Student Developer Pack](https://education.github.com/) with additional features for free.
 - You might need a [Skype](http://www.skype.com) account.
 
-#### CMS registration
-
-* Fill out registration form at [iCMS](http://cms.cern.ch/iCMS/jsp/secr/reg/reg.jsp).
-* If requested, send a copy of your passport or personal ID.
-* Wait for approval by your team leader or your deputy team leader.
-
 #### EKP account 
 
 Follow the instructions at [EKP Trac server](https://ekptrac.physik.uni-karlsruhe.de/) under the section _Requesting user accounts_.
 
 #### CERN account
 
+* Ask an authorized person to initiate the registration process for you.
 * Contact the IT-Service Desk via e-mail (it.servicedesk@cern.ch) and ask for a login-name and a temporary password (you might have to send a copy of your passport or personal ID again).
 * Change password immediately and pass the [Computer Security Course](http://www.cern.ch/account).
 * Contact CMS Computing via e-mail (cms.computing@cern.ch) and ask them to add your account to the _zh_ group as well as the egroup _cms-web-access_ to be able to access certain TWiki/Indico pages.
+
+#### CMS registration
+
+* Fill out registration form at [iCMS](http://cms.cern.ch/iCMS/jsp/secr/reg/reg.jsp).
+* If requested, send a copy of your passport or personal ID.
+* Wait for approval by your team leader or your deputy team leader.
+
 
 #### Grid certificate
 
@@ -62,10 +64,10 @@ If you don't have a DESY account
 * Once you receive the email of the activation of your account, change the password (command `passwd`).
 
 If you have already had a DESY account
-* Send your user name at DESY and your previous group to naf-helpdesk(AT)desy.de by specifying your new group(CMS) and stating that you would like to move your account to af-cms namespace.
+* Send your user name at DESY and your previous group to naf-helpdesk(AT)desy.de by specifying your new group(CMS) and stating that you would like to move your account to afs-cms namespace.
 * You can also keep your access to your previous group, if you need. Explain the situation in your e-mail.
 
-For more information, see [CMS TWiki Page](https://twiki.cern.ch/twiki/bin/viewauth/CMS/HamburgWikiComputingNAF).
+For more information, see [CMS TWiki Page](https://twiki.cern.ch/twiki/bin/viewauth/CMS/HamburgWikiComputingNAF) (you will need to have a CERN account for this).
 
 
 
@@ -82,12 +84,12 @@ Request to be subscribed to the following mailing lists:
 
 Additionally, you might consider subscribing yourself to relevant topics of [CERN Hypernews](https://hypernews.cern.ch/HyperNews/CMS/SECURED/central-subscribe.pl) after you obtained a CERN account and after you created a separate Hypernews account.
 
-Thunderbird is a useful mail client, that also supports filtering/moving mails into dedicated sub-directories according to keywords/adresses.
+Thunderbird is a useful mail client, that also supports filtering/moving mails into dedicated sub-directories according to keywords/addresses.
 
 
 ## Jabber
 
-Your EKP account comes along with a jabber account (`<username>@ekpjabber.physik.uni-karlsruhe.de`). The same is true for your CERN account (`<username>@jabber.cern.ch`). Connect to them with existing jabber clients (e.g. Pidgin). The EKP jabber provides a contact list of all EKP memebers and therefore makes communication between colleagues very easy. For the CERN jabber there is also a [web interface](https://jabber.cern.ch/).
+Your EKP account comes along with a jabber account (`<username>@ekpjabber.physik.uni-karlsruhe.de`). The same is true for your CERN account (`<username>@jabber.cern.ch`). Connect to them with existing jabber clients (e.g. Pidgin). The EKP jabber provides a contact list of all EKP members and therefore makes communication between colleagues very easy. For the CERN jabber there is also a [web interface](https://jabber.cern.ch/).
 
 
 # Commit Rights
