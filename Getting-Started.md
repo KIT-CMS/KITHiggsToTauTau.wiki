@@ -2,7 +2,6 @@
 
 Ask for/request/create account in the following order:
 
-For KIT:
 1. EKP account: ask EKP admins. The [EKP Twiki](http://www-ekp.physik.uni-karlsruhe.de/twiki/bin/view/Main/WebHome) provides useful information about many many topics new students are confronted with in their first days at the EKP (ask colleagues for common username/password).  
 1. [CERN registration](http://www-ekp.physik.uni-karlsruhe.de/twiki/bin/view/EkpCms/FirstCERNVisit) or
    CERN official [webpage](http://usersoffice.web.cern.ch/new-registration)  
