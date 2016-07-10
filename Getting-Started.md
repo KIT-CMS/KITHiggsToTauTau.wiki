@@ -9,7 +9,7 @@ For KIT:
 1. [Grid certificate](http://www-ekp.physik.uni-karlsruhe.de/twiki/bin/view/EkpCms/GridCert) or 
    GridKa [webpage](https://gridka-ca.kit.edu/)  
 1. [NAF@DESY account](http://www-ekp.physik.uni-karlsruhe.de/twiki/bin/view/EkpCms/NAFatDESY) or 
-   General information can be found in NAF offical [webpage](https://naf-wiki.desy.de/GettingANafAccount)  
+   NAF offical [webpage](https://naf-wiki.desy.de/GettingANafAccount)  
 
 It makes life easier if you try/insist on getting the same username everywhere.
 
