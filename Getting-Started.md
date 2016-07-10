@@ -5,11 +5,11 @@ Ask for/request/create account in the following order:
 For KIT:
 1. EKP account: ask EKP admins. The [EKP Twiki](http://www-ekp.physik.uni-karlsruhe.de/twiki/bin/view/Main/WebHome) provides useful information about many many topics new students are confronted with in their first days at the EKP (ask colleagues for common username/password).
 1. [CERN registration](http://www-ekp.physik.uni-karlsruhe.de/twiki/bin/view/EkpCms/FirstCERNVisit)
-   CERN official webpage(http://usersoffice.web.cern.ch/new-registration)
+   CERN official [webpage](http://usersoffice.web.cern.ch/new-registration)
 1. [Grid certificate](http://www-ekp.physik.uni-karlsruhe.de/twiki/bin/view/EkpCms/GridCert)
-   GridKa webpage(https://gridka-ca.kit.edu/)
+   GridKa [webpage](https://gridka-ca.kit.edu/)
 1. [NAF@DESY account](http://www-ekp.physik.uni-karlsruhe.de/twiki/bin/view/EkpCms/NAFatDESY)
-   General information can be found in NAF offical webpage(https://naf-wiki.desy.de/GettingANafAccount)
+   General information can be found in NAF offical [webpage](https://naf-wiki.desy.de/GettingANafAccount)
 
 It makes life easier if you try/insist on getting the same username everywhere.
 
@@ -66,7 +66,7 @@ If you have already a DESY account
 * Send your user name at DESY and your previous group to naf-helpdesk(AT)desy.de by specifying your new group(CMS) and stating that you would like to move your account to af-cms namespace.
 * You can also keep your access to your previous group, if you need. Explain the situation in your e-mail.
 
-For more information, see CMS-TWiki-Page(https://twiki.cern.ch/twiki/bin/viewauth/CMS/HamburgWikiComputingNAF).
+For more information, see [CMS TWiki Page](https://twiki.cern.ch/twiki/bin/viewauth/CMS/HamburgWikiComputingNAF).
 
 
 
