@@ -6,8 +6,10 @@ For KIT:
 1. EKP account: ask EKP admins. The [EKP Twiki](http://www-ekp.physik.uni-karlsruhe.de/twiki/bin/view/Main/WebHome) provides useful information about many many topics new students are confronted with in their first days at the EKP (ask colleagues for common username/password).
 1. [CERN registration](http://www-ekp.physik.uni-karlsruhe.de/twiki/bin/view/EkpCms/FirstCERNVisit)
    CERN official [webpage](http://usersoffice.web.cern.ch/new-registration)
+
 1. [Grid certificate](http://www-ekp.physik.uni-karlsruhe.de/twiki/bin/view/EkpCms/GridCert)
    GridKa [webpage](https://gridka-ca.kit.edu/)
+
 1. [NAF@DESY account](http://www-ekp.physik.uni-karlsruhe.de/twiki/bin/view/EkpCms/NAFatDESY)
    General information can be found in NAF offical [webpage](https://naf-wiki.desy.de/GettingANafAccount)
 
