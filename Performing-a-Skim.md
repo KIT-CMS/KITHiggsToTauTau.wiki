@@ -15,7 +15,7 @@ Because this can not be fetched automatically from a database, run addXSec.py ma
 ./addXSec.py -s /DYJetsToLL_M-50_TuneCUETP8M1_13TeV-madgraphMLM-pythia8/RunIISpring16MiniAODv1-PUSpring16_80X_mcRun2_asymptotic_2016_v3-v1/MINIAODSIM -x 1234.5
 ```
 
-*Please commit datasets.json afterwards*
+*Please check datasets.json carefully afterwards and commit it.*
 
 Sample lists are automatically produced by [Kappa/Skimming/scripts/createHiggsFilelists.py](https://github.com/KappaAnalysis/Kappa/blob/master/Skimming/scripts/createHiggsFilelists.py). This macro is set up using a set of queries defined in the datasets files like [Skimming/python/datasets2016_Spring16.py](https://github.com/KappaAnalysis/Kappa/blob/master/Skimming/python/datasets2016_Spring16.py) that serve as queries with regex-funcionality. Each dictionary entry is a query that results in a file lists.
 
