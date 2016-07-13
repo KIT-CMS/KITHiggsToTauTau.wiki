@@ -4,11 +4,26 @@ The following code fragments are meant as examples. All scripts offer meaningful
 
 If you want to skim a new dataset, use [registerDataset.py](https://github.com/KappaAnalysis/Kappa/blob/master/Skimming/scripts/registerDataset.py) from the Kappa repository. This script requires a valid VOMS proxy. It autmatically retrieves meta information of each sample, e.g. the number of generated events.
 
-The output of the corresponding dict entry in [Kappa/Skimming/data/datasets.json](https://github.com/KappaAnalysis/Kappa/blob/master/Skimming/data/datasets.json) is followed by a proposal for a nickname, which should be able to serve as a unique idenfier for each sample later. For each sample, a line should be added in an appropriate file in [Kappa/Skimming/higgsTauTau/samples/13TeV](https://github.com/KappaAnalysis/Kappa/tree/master/Skimming/higgsTauTau/samples/13TeV) based on this proposed nickname. **Do not change the proposed nickname but rather adjust the code such that it gives the desired nickname.** The file is then later read in by
+```bash
+registerDataset.py -s /DYJetsToLL_M-50_TuneCUETP8M1_13TeV-madgraphMLM-pythia8/RunIISpring16MiniAODv1-PUSpring16_80X_mcRun2_asymptotic_2016_v3-v1/MINIAODSIM
+```
+The output of the corresponding dict entry in [Kappa/Skimming/data/datasets.json](https://github.com/KappaAnalysis/Kappa/blob/master/Skimming/data/datasets.json) is followed by the nickname.
+
+Because this can not be fetched automatically from a database, run addXSec.py manually:
+
+```bash
+./addXSec.py -s /DYJetsToLL_M-50_TuneCUETP8M1_13TeV-madgraphMLM-pythia8/RunIISpring16MiniAODv1-PUSpring16_80X_mcRun2_asymptotic_2016_v3-v1/MINIAODSIM -x 1234.5
+```
+
+*Please commit datasets.json afterwards*
+
+Sample lists are automatically produced by [Kappa/Skimming/scripts/createHiggsFilelists.py](https://github.com/KappaAnalysis/Kappa/blob/master/Skimming/scripts/createHiggsFilelists.py). This macro is set up using a set of queries defined in the datasets files like [Skimming/python/datasets2016_Spring16.py](https://github.com/KappaAnalysis/Kappa/blob/master/Skimming/python/datasets2016_Spring16.py) that serve as queries with regex-funcionality. Each dictionary entry is a query that results in a file lists.
+
+in [crabConfig.py](https://github.com/KappaAnalysis/Kappa/blob/master/Skimming/higgsTauTau/crabConfig.py#L73) collections of sample lists are read in. You do net have to use the read_grid_control_includes function but can also specify any nick name by hand.
 ```python
 nicknames = read_grid_control_includes(["samples/13TeV/..."])
 ```
-in [crabConfig.py](https://github.com/KappaAnalysis/Kappa/blob/master/Skimming/higgsTauTau/crabConfig.py#L73).
+
 
 The resulting changes in all files should be committed.
 
