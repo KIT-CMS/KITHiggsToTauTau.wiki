@@ -4,7 +4,7 @@ There are several possibilities to access the reconstructed di-tau mass in the K
 
 The most easy, but computing intensive way is to run Svfit within the `producer:SvfitProducer` and directly use the results in the output.
 
-The behaviour is configured in [data/ArtusConfigs/Includes/settingsSvfit.json](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/blob/Kappa_2_1/data/ArtusConfigs/Includes/settingsSvfit.json). 
+The behaviour is configured in [data/ArtusConfigs/Includes/settingsSvfit.json](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/blob/master/data/ArtusConfigs/Includes/settingsSvfit.json). 
 ##### Reading in Cache files with pre-calculated Svfit values
 
 By specifying a "SvfitCacheFile", usually sample-dependent, the SvfitProducer first tries to retrieve the result of the Svfit calculation from this cache file. In case of cache misses, there are three options
