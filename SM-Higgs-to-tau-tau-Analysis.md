@@ -1,5 +1,14 @@
 # Artus
 
+## Artus configuration
+
+* ### Wrapper configuration
+
+	[$CMSSW_BASE/src/HiggsAnalysis/KITHiggsToTauTau/data/ArtusWrapperConfigs/Run2Analysis.cfg](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/blob/master/data/ArtusWrapperConfigs/Run2Analysis.cfg)
+
+* ### JSON files
+	[HiggsAnalysis/KITHiggsToTauTau/data/ArtusConfigs/Run2Analysis](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/blob/master/data/ArtusConfigs/Run2Analysis)
+
 ## Samples and filelists
 
 ### 2015
@@ -16,15 +25,6 @@
 ### 2016
 
 TODO
-
-## Artus configuration
-
-* ### Wrapper configuration
-
-	[$CMSSW_BASE/src/HiggsAnalysis/KITHiggsToTauTau/data/ArtusWrapperConfigs/Run2Analysis.cfg](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/blob/master/data/ArtusWrapperConfigs/Run2Analysis.cfg)
-
-* ### JSON files
-	[HiggsAnalysis/KITHiggsToTauTau/data/ArtusConfigs/Run2Analysis](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/blob/master/data/ArtusConfigs/Run2Analysis)
 
 ## Execute the complete analysis
 
