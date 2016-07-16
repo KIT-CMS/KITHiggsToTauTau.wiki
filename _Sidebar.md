@@ -1,6 +1,5 @@
 # General
 
-- About this wiki
 - [Software Packages](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Software-Packages)
 - [Email lists](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Email-lists)
 - [Location of files](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Location-of-files)
