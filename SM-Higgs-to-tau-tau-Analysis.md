@@ -12,7 +12,6 @@
 
 * #### Complete (data, background, signal)
 	[HiggsAnalysis/KITHiggsToTauTau/data/Samples/DCAP_collection_SM_Run2Analysis_Fall15_plusHToTauTauM120-130.txt](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/blob/master/data/Samples/DCAP_collection_SM_Run2Analysis_Fall15_plusHToTauTauM120-130.txt)
-	```
 
 ### 2016
 
