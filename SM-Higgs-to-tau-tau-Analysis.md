@@ -19,10 +19,25 @@ TODO
 
 ## Artus configuration
 
-
 * ### Wrapper configuration
 
 	[$CMSSW_BASE/src/HiggsAnalysis/KITHiggsToTauTau/data/ArtusWrapperConfigs/Run2Analysis.cfg](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/blob/master/data/ArtusWrapperConfigs/Run2Analysis.cfg)
 
 * ### JSON files
 	[HiggsAnalysis/KITHiggsToTauTau/data/ArtusConfigs/Run2Analysis](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/blob/master/data/ArtusConfigs/Run2Analysis)
+
+## Execute the complete analysis
+
+* ### NAF
+	```
+	HiggsToTauTauAnalysis.py -b naf \
+	@$CMSSW_BASE/src/HiggsAnalysis/KITHiggsToTauTau/data/ArtusWrapperConfigs/Run2Analysis.cfg \
+	-i $CMSSW_BASE/src/HiggsAnalysis/KITHiggsToTauTau/data/Samples/DCAP_collection_SM_Run2Analysis_Fall15_plusHToTauTauM120-130.txt
+	```
+
+* ### RWTH
+	```
+	HiggsToTauTauAnalysis.py -b rwthtier2 @$CMSSW_BASE/src/Artus/Configuration/data/ArtusWrapperConfigs/rwth_dcache.cfg  \
+	@$CMSSW_BASE/src/HiggsAnalysis/KITHiggsToTauTau/data/ArtusWrapperConfigs/Run2Analysis.cfg \
+	-i $CMSSW_BASE/src/HiggsAnalysis/KITHiggsToTauTau/data/Samples/DCAP_collection_SM_Run2Analysis_Fall15_plusHToTauTauM120-130.txt
+	```
