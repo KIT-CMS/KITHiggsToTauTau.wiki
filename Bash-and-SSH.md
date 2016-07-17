@@ -24,6 +24,19 @@ Ctrl-a p # change to previous window
 Ctrl-a d # detach session, which continues running in the background
 ```
 
+# sed
+
+Replace all strings matching `search` in file `file` with `replace`:
+```bash
+sed -i -e "s/search/replace/g" file
+```
+The delimiter (here `/`) can be (almost) freely choosen, but must not be part of `search` or `replace`.
+
+Delete lines matching `search` in file `file`:
+```bash
+sed -i -e "/search/d" file
+```
+
 # SSH Keys
 
 You can generate your own key for SSH authentification using one of the two commands
@@ -148,16 +161,3 @@ ssh://<user>@<remote machine>:/<path>
 ssh://<host alias from SSH config>
 ```
 Then create a bookmark and you can easily edit your files with your favourite local and graphical editor.
-
-# Stream editor sed
-
-Replace all strings matching `search` in file `file` with `replace`:
-```bash
-sed -i -e "s/search/replace/g" file
-```
-The delimiter (here `/`) can be (almost) freely choosen, but must not be part of `search` or `replace`.
-
-Delete lines matching `search` in file `file`:
-```bash
-sed -i -e "/search/d" file
-```
