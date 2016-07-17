@@ -149,7 +149,7 @@ ssh://<host alias from SSH config>
 ```
 Then create a bookmark and you can easily edit your files with your favourite local and graphical editor.
 
-# Stream editor: sed
+# Stream editor sed
 
 Replace all strings matching `search` in file `file` with `replace`:
 ```bash
