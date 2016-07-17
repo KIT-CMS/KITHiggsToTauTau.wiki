@@ -153,10 +153,11 @@ Then create a bookmark and you can easily edit your files with your favourite lo
 
 Replace all strings matching `search` in file `file` with `replace`:
 ```bash
-sed -i -e "s@search@replace@g" file
+sed -i -e "s/search/replace/g" file
 ```
+The delimiter can be (almost) freely choosen, but must not be part of `search` or `replace`.
 
 Delete lines matching `search` in file `file`:
 ```bash
-sed -i -e "@search@d" file
+sed -i -e "/search/d" file
 ```
