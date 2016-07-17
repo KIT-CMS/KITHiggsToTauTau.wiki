@@ -151,12 +151,12 @@ Then create a bookmark and you can easily edit your files with your favourite lo
 
 # Stream editor: sed
 
-Replace all strings matching `a` in file `file` with `b`:
+Replace all strings matching `search` in file `file` with `replace`:
 ```bash
-sed -i -e "s@a@b@g" file
+sed -i -e "s@search@replace@g" file
 ```
 
-Delete lines matching `a` in file `file`:
+Delete lines matching `search` in file `file`:
 ```bash
-sed -i -e "@a@d" file
+sed -i -e "@search@d" file
 ```
