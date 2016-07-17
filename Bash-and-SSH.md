@@ -148,3 +148,15 @@ ssh://<user>@<remote machine>:/<path>
 ssh://<host alias from SSH config>
 ```
 Then create a bookmark and you can easily edit your files with your favourite local and graphical editor.
+
+# Stream editor: sed
+
+Replace all strings matching `a` in file `file` with `b`:
+```bash
+sed -i -e "s@a@b@g" file
+```
+
+Delete lines matching `a` in file `file`:
+```bash
+sed -i -e "@a@d" file
+```
