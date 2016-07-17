@@ -155,7 +155,7 @@ Replace all strings matching `search` in file `file` with `replace`:
 ```bash
 sed -i -e "s/search/replace/g" file
 ```
-The delimiter can be (almost) freely choosen, but must not be part of `search` or `replace`.
+The delimiter (here `/`) can be (almost) freely choosen, but must not be part of `search` or `replace`.
 
 Delete lines matching `search` in file `file`:
 ```bash
