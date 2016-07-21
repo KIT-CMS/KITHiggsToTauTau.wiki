@@ -133,7 +133,13 @@ These filelists simply running over multiple files with Artus as it is not possi
 
 ## Numbers of Generated Events
 
-In case not all skims of a MC sample have been skimmed succesfully, you can manually check how many have been processed with [getNumberOfGeneratedEvents.py](https://github.com/artus-analysis/Artus/blob/master/KappaAnalysis/scripts/getNumberOfGeneratedEvents.py).
+In case not all skims of a MC sample have been skimmed succesfully, you can manually check how many have been processed with [getNumberOfGeneratedEvents.py](https://github.com/artus-analysis/Artus/blob/master/KappaAnalysis/scripts/getNumberOfGeneratedEvents.py). Example usage:
+
+```bash
+getNumberOfGeneratedEvents.py /pnfs/desy.de/cms/tier2/store/user/<USERNAME>/higgs-kit/skimming/<CAMPAIGN>/<SAMPLE-YOU-ARE-INTERESTED-IN>/*/*/*/*.root
+```
+
+Depending on the amount of files this may take a while.
 
 ## NLO Generator Weights
 
