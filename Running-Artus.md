@@ -135,12 +135,15 @@ In this case, you need to specify the dcache output path, because the outputs ca
 ```bash
 HiggsToTauTauAnalysis.py <your-usual-arguments> -b rwthtier2 @Artus/Configuration/data/ArtusWrapperConfigs/rwth_dcache.cfg
 ```
-Just appending `rwth_dcache.cfg` works properly only if your CERN username is the same as your local one because of `$USER` in the path in [`rwth_dcache.cfg`](https://github.com/artus-analysis/Artus/blob/master/Configuration/
-data/ArtusWrapperConfigs/rwth_dcache.cfg#L2). If this is not the case, you can either create your special version of this file, or do the following:
+Just appending `rwth_dcache.cfg` works properly only if your CERN username is the same as your local one because of `$USER` in the path in [`rwth_dcache.cfg`](https://github.com/artus-analysis/Artus/blob/master/Configuration/data/ArtusWrapperConfigs/rwth_dcache.cfg#L2). If this is not the case, you can either create your special version of this file, or do the following:
 ```bash
 HiggsToTauTauAnalysis.py <your-usual-arguments> -b rwthtier2 -w srm://grid-srm.physik.rwth-aachen.de:8443/srm/managerv2?SFN=/pnfs/physik.rwth-aachen.de/cms/store/user/<your-cern-user>/artus
 ```
-where you manually set you CERN username.
+where you manually set you CERN username. Merging of the ouputs can be done in two ways. The way proposed by the Artus wrapper using `artusMergeOutputsWithGC.py` is straightforward. In this case, `hadd` takes reads its inputs directly from dCache, which can be very slow. Therefore, one can first download the files and then merge them locally. This is in many cases much faster.
+```bash
+downloadFromSE.py -s -o <path/to/work directory>/output/ <path/to/work directory>/grid-control_config.config
+artusMergeOutputs.py <path/to/work directory> [-n 8]
+```
 
 In order to add read access for your colleagues to the Artus outputs, do
 ```bash
