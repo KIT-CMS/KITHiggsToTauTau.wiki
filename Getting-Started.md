@@ -82,7 +82,7 @@ Request to be subscribed to the following mailing lists:
 - ekp-hh-l@lists.kit.edu/ekp-hh@lists.kit.edu: ask PhD students if not automatically subscribed. General EKP discussions
 - ekp-quastis@lists.kit.edu: ask PhD students. Read by group of Prof. Quast.
 
-To get subscribed to the mailing lists hosted at KIT send a mail with either the subject `subscribe LISTNAME YOUR NAME` to sympa@lists.kit.edu. The listname in always the first part of the corresponding email address (before the `@`). Sending these emails will notify the list-admins of your request and they will act accordingly. You will get a confirmation of you subscription as soon as it is accepted.
+To get subscribed to the mailing lists hosted at KIT send a mail with the subject `subscribe LISTNAME YOUR NAME` to sympa@lists.kit.edu. The listname in always the first part of the corresponding email address (before the `@`). Sending these emails will notify the list-admins of your request and they will act accordingly. You will get a confirmation of you subscription as soon as it is accepted.
 
 Additionally, you might consider subscribing yourself to relevant topics of [CERN Hypernews](https://hypernews.cern.ch/HyperNews/CMS/SECURED/central-subscribe.pl) after you obtained a CERN account and after you created a separate Hypernews account.
 
