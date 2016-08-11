@@ -121,6 +121,16 @@ crab resubmit </nfs/dust/cms/user/$USER/kappa/crab_kappa_skim-<date>/<subdir>> [
 ```
 In many cases, CRAB does a limited number of automatic attempts do resubmit jobs. Blacklisting sites is useful in case jobs are constantly sent to sites that are known to have problems.
 
+### Jobs keep failing after resubmission
+
+One of the reasons can be due to Error 50660: 'Not retrying job due to excessive memory use (job automatically killed on the worker node)'.
+
+If this is the case, try to resubmit your jobs with the option `--maxmeory 4500` if you use crab command, or
+```bash
+checkOnCrabJob.py --dir <path-to-dir> --resubmit --resubmit-args "--maxmemory 4500"
+```
+
+
 # Preparations for Running Artus on new Skims
 
 ## Creating Filelists
