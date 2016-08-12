@@ -25,7 +25,7 @@ To achieve this, use
 
 These results can be collected by [svfitCacheTreeMerge.py](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/blob/master/scripts/svfitCacheTreeMerge.py):
 ```bash
-for dir in <Artus project directory>/[output|merged]/*; do echo $dir; svfitCacheTreeMerge.py -i $dir/*.root -o `echo "HiggsAnalysis/KITHiggsToTauTau/auxiliaries/svfit/svfitCache_${dir}.root" | sed -e 's@<Artus project directory>/[output|merged]/@@g'`; done
+svfitCacheTreeMerge.py -i /nfs/dust/cms/user/$USER/htautau/artus/2016-08-12_artus/merged/ -o /pnfs/desy.de/cms/tier2/store/user/$USER/higgs-kit/MergedCaches2016v4/ [--previous-cache /pnfs/desy.de/cms/tier2/store/user/$USER/higgs-kit/MergedCaches2016v3/]
 ```
 
 If you only have to update a few cached values, this approach is fine and does not affect runtime too much. For a complete calculation of a full dataset, use the following settings.
@@ -73,7 +73,7 @@ This script creates for each Sample an executable that is sent with the jobs. Th
 
 Once the jobs are all done, you can merge the outputs for each sample and upload them again to dCache by e.g.
 ```bash
-python HiggsAnalysis/KITHiggsToTauTau/scripts/svfitCacheTreeMerge.py --dcache True --input /pnfs/desy.de/cms/tier2/store/user/$USER/higgs-kit/Svfit/2016-04-12/Svfit/*/*/* -o srm://dcache-se-cms.desy.de:8443/srm/managerv2?SFN=//pnfs/desy.de/cms/tier2/store/user/$USER/higgs-kit/MergedCaches/
+python HiggsAnalysis/KITHiggsToTauTau/scripts/svfitCacheTreeMerge.py --dcache True --input /pnfs/desy.de/cms/tier2/store/user/$USER/higgs-kit/Svfit/2016-04-12/Svfit/ -o /pnfs/desy.de/cms/tier2/store/user/$USER/higgs-kit/MergedCaches/
 ```
 
 Make sure not to miss the '\*' in the path or specify a single directory by hand. The macro prints out the new configuration settings you can copy&paste to settingsSvfit.json.
