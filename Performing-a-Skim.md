@@ -113,6 +113,9 @@ CRAB writes log output to the same place as the ROOT output files (which is diff
 cd /pnfs/desy.de/cms/tier2/store/user/$USER/higgs-kit/skimming/<date>...
 mc
 ```
+
+Note: Since for submitting the crab jobs you may have set the CERN username, here `$USER` should be again your CERN username. If your NAF username and CERN username are different, you have to manually substitute $USER (= NAF username) with your CERN username in the line above.
+
 The directories containing the ROOT outputs also contain a sub-directory called `failed` in case jobs of the given sample are failed. Inside the corresponding `log` directory you find three log files, that might give you a hint to possible problems.
 
 In cases just few of many similar jobs fail or the log files indicate a reason, that is most probably due to a problem at the site, where the job has been processed, e.g. input file could not be read, problems with finding the CMSSW software or problems with writing out the results, the failed jobs can simply be resubmitted.
