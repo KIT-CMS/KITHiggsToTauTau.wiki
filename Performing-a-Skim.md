@@ -133,6 +133,12 @@ If this is the case, try to resubmit your jobs with the option `--maxmeory 4500`
 checkOnCrabJob.py --dir <path-to-dir> --resubmit --resubmit-args "--maxmemory 4500"
 ```
 
+If after N resubmissions, your jobs continue anyway to fail, then the best solution is to restart from scratch for the failed tasks. This means run again
+```bash
+python crabConfig.py submit
+```
+where in `crabConfig.py` you have to change the line `nicknames`, in order to run only on the failed tasks.
+
 
 # Preparations for Running Artus on new Skims
 
