@@ -25,7 +25,7 @@ makePlots_syncPlots.py [--event-matching] [-h]
 - ### MT channel only
 	
 	```bash
-	makePlots_syncPlots.py
+	makePlots_syncPlots.py \
 	--input-1 /afs/cern.ch/user/f/fcolombo/public/Sync13TeV/20160330-fall15/SUSYGluGluToHToTauTauM160_mt_RunIIFall15MiniAODv2_13TeV_MINIAOD.root \
 	--input-2 /afs/cern.ch/user/f/fcolombo/public/Sync13TeV/20160403-fall15/SUSYGluGluToHToTauTauM160_mt_RunIIFall15MiniAODv2_13TeV_MINIAOD.root \
 	--folder-1 mt/ntuple \
@@ -37,7 +37,7 @@ makePlots_syncPlots.py [--event-matching] [-h]
 	
 	```bash
 	for channel in mt et em tt; do \
-		makePlots_syncPlots.py
+		makePlots_syncPlots.py \
 		--input-1 /afs/cern.ch/user/f/fcolombo/public/Sync13TeV/20160330-fall15/SUSYGluGluToHToTauTauM160_${channel}_RunIIFall15MiniAODv2_13TeV_MINIAOD.root \
 		--input-2 /afs/cern.ch/user/f/fcolombo/public/Sync13TeV/20160403-fall15/SUSYGluGluToHToTauTauM160_${channel}_RunIIFall15MiniAODv2_13TeV_MINIAOD.root \
 		--folder-1 ${channel}/ntuple \
