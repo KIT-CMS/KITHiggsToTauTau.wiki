@@ -12,4 +12,5 @@
 The synchronisation ntuples of all participating groups are collected in the following repositories:
 - [CMS-HTT/2015-sync](https://github.com/CMS-HTT/2015-sync)
 - [CMS-HTT/2016-sync](https://github.com/CMS-HTT/2016-sync)
+
 Please do not upload the ROOT files itself there but only paths to publicly available files.
