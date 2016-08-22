@@ -23,6 +23,7 @@ makePlots_syncPlots.py [--event-matching] [-h]
 ## Example
 
 - ### MT channel only
+	
 	```bash
 	makePlots_syncPlots.py
 	--input-1 /afs/cern.ch/user/f/fcolombo/public/Sync13TeV/20160403-fall15/SUSYGluGluToHToTauTauM160_mt_RunIIFall15MiniAODv2_13TeV_MINIAOD.root \
