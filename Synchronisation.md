@@ -42,7 +42,7 @@ makePlots_syncPlots.py [--event-matching] [-h]
 	--input-2 /afs/cern.ch/user/f/fcolombo/public/Sync13TeV/20160403-fall15/SUSYGluGluToHToTauTauM160_${channel}_RunIIFall15MiniAODv2_13TeV_MINIAOD.root \
 	--folder-1 ${channel}/ntuple \
 	--folder-1 ${channel}/ntuple \
-	-a " --www sync_plots/${channel} \
+	-a " --www sync_plots/${channel}" \
 	[--event-matching]; \
 	done
 	```
