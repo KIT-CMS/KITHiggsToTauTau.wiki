@@ -17,6 +17,7 @@
 - [Bash and SSH](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Bash-and-SSH)
 - [Performing a Skim](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Performing-a-Skim)
 - [Running Artus](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Running-Artus)
+- [Synchronisation](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Synchronisation)
 - [SVFit tools](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/SVFit-tools)
 - [HarryPlotter](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/HarryPlotter)
 - [Comparisons and Checks](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Comparisons-and-Checks)
