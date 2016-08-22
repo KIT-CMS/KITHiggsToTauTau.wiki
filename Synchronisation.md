@@ -7,6 +7,22 @@
 
 # Step 2: Running Artus
 
+- # 2015
+
+	```bash
+	HiggsToTauTauAnalysis.py \
+	@HiggsAnalysis/KITHiggsToTauTau/data/ArtusWrapperConfigs/Sync13TeV.cfg \
+	-i HiggsAnalysis/KITHiggsToTauTau/data/Samples/DCAP_sample_SUSYGluGluToHToTauTauM160_RunIIFall15MiniAODv2_PU25nsData2015v1_13TeV_MINIAOD_pythia8_recent.txt
+	```
+
+- # 2016
+
+	```bash
+	HiggsToTauTauAnalysis.py \
+	@HiggsAnalysis/KITHiggsToTauTau/data/ArtusWrapperConfigs/Sync13TeV.cfg \
+	-i HiggsAnalysis/KITHiggsToTauTau/data/Samples/DCAP_sample_SUSYGluGluToHToTauTauM160_RunIISpring16MiniAODv2reHLT_PUSpring16RAWAODSIM_13TeV_MINIAOD_pythia8_recent.txt
+	```
+
 # Step 3: Comparing the results
 
 The synchronisation ntuples of all participating groups are collected in the following repositories:
