@@ -114,6 +114,7 @@ There is also a script [checkOnCrabJobs.py](https://github.com/KappaAnalysis/Kap
 
 ## Useful information
 - [CRAB3 Tutorial](https://twiki.cern.ch/twiki/bin/view/CMSPublic/WorkBookCRAB3Tutorial)
+- [JobExitCodes](https://twiki.cern.ch/twiki/bin/view/CMSPublic/JobExitCodes)
 
 ## Trouble-shooting
 
