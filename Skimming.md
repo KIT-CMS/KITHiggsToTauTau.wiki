@@ -24,7 +24,7 @@ scram b [-j 8]
 
 In some cases the script `./checkoutCmssw76xPackagesForSkimming.py` fails, when it is called for the first time. Then just call it once again. Choose the defauls provided when you are asked for input.
 
-## CMSSW_8_0_14
+## CMSSW_8_0_20
 
 ```bash
 export SCRAM_ARCH=slc6_amd64_gcc530
