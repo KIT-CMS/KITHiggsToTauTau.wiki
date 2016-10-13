@@ -100,7 +100,7 @@ source /cvmfs/cms.cern.ch/crab3/crab.sh
 cd $CMSSW_BASE/src/Kappa/Skimming/higgsTauTau/
 python crabConfig.py submit
 ```
- If you want to run it elsewhere, you should adjust the paths starting with `/nfs/dust/cms/user/` as prepared in [this commit](https://github.com/KappaAnalysis/Kappa/commit/7a2c1a1b06c5fc5cbdeeffe8e63fd49b0648cfa6) for running in Aachen.
+ If you want to run it elsewhere, you should adjust the paths in crabConfig.py starting with `/nfs/dust/cms/user/` as prepared in [this commit](https://github.com/KappaAnalysis/Kappa/commit/7a2c1a1b06c5fc5cbdeeffe8e63fd49b0648cfa6) for running in Aachen.
 
 The outputs should be written in your personal DESY dCache directory
 ```bash
