@@ -39,6 +39,20 @@ git stash apply <hash>
 ```
 Taken from [stackoverflow](http://stackoverflow.com/a/91795).
 
+# Partially revert a commit
+
+```bash
+git stash
+git revert <commit> --no-commit
+git reset HEAD
+git add <files/patches to be reverted>
+git commit -m <message>
+git stash && git stash drop
+git stash pop
+```
+
+Taken from [stackoverflow](http://stackoverflow.com/a/5669428).
+
 # Tipps
 
 * Avoid GUI asking for username and password for commits/pulls: `git config --global core.askpass ""`
