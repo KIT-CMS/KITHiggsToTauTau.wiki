@@ -94,13 +94,13 @@ The samples to be skimmed are defined in the following line in [Kappa/Skimming/h
 nicknames = read_grid_control_includes(["samples/13TeV/..."])
 ```
 
-To submit your jobs, do the following:
+To submit your jobs, do the commands listed in the block below. Be aware that sourcing should be done only when you want to run crab, because after this, some other commands (like some git commands) do not work in the same terminal. The script is prepared for being run on the NAF.
 ```bash
 source /cvmfs/cms.cern.ch/crab3/crab.sh
 cd $CMSSW_BASE/src/Kappa/Skimming/higgsTauTau/
 python crabConfig.py submit
 ```
-The sourcing should be done only when you want to run crab, because after this, some other commands (like some git commands) do not work in the same terminal. The script is prepared for beeing run on the NAF. If you want to run it elsewhere, you should adjust the paths starting with `/nfs/dust/cms/user/` as prepared in [this commit](https://github.com/KappaAnalysis/Kappa/commit/7a2c1a1b06c5fc5cbdeeffe8e63fd49b0648cfa6) for running in Aachen.
+ If you want to run it elsewhere, you should adjust the paths starting with `/nfs/dust/cms/user/` as prepared in [this commit](https://github.com/KappaAnalysis/Kappa/commit/7a2c1a1b06c5fc5cbdeeffe8e63fd49b0648cfa6) for running in Aachen.
 
 The outputs should be written in your personal DESY dCache directory
 ```bash
