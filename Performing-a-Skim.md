@@ -1,4 +1,4 @@
-The following code fragments are meant as examples. All scripts offer meaningfull help via `-h/--help` (or sometimes without arguments). Checkout recipe for skimming can be found [here](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Skimming). 
+The following code fragments are meant as examples. All scripts offer meaningfull help via `-h/--help` (or sometimes without arguments). Checkout recipe for skimming can be found under [Skimming](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Skimming) section. 
 
 # New Datasets
 
