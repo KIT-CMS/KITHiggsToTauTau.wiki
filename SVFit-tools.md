@@ -51,7 +51,7 @@ Depending on if you want to fill only events from cache misses, set "UpdateSvfit
 
 To minimize the runtime spread and unnecessary overhead, run Artus with as man files per job as reasonable. Also, do the stageout directly to dCache to make it accessible from anywhere.
 ```bash
-HiggsToTauTauAnalysis.py -b --files-per-job 40 --wall-time 12:00:00 --se-path srm://dcache-se-cms.desy.de:8443/srm/managerv2?SFN=//pnfs/desy.de/cms/tier2/store/user/$USER/higgs-kit/svfitinputs/
+HiggsToTauTauAnalysis.py -i your-input-file(s) @your-artus-wrapper-config -b --files-per-job 40 --wall-time 12:00:00 --se-path srm://dcache-se-cms.desy.de:8443/srm/managerv2?SFN=//pnfs/desy.de/cms/tier2/store/user/$USER/higgs-kit/svfitinputs/
 ```
 
 Once the Artus run is finished, you can submit the jobs to the grid with
