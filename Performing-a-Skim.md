@@ -9,7 +9,7 @@ registerDataset.py -s /DYJetsToLL_M-50_TuneCUETP8M1_13TeV-madgraphMLM-pythia8/Ru
 ```
 The output of the corresponding dict entry in [Kappa/Skimming/data/datasets.json](https://github.com/KappaAnalysis/Kappa/blob/master/Skimming/data/datasets.json) is followed by the nickname.
 
-Because this can not be fetched automatically from a database, run addXSec.py manually:
+Because this can not be fetched automatically from a database, in case of adding the MC dataset run addXSec.py manually:
 
 ```bash
 ./addXSec.py -s /DYJetsToLL_M-50_TuneCUETP8M1_13TeV-madgraphMLM-pythia8/RunIISpring16MiniAODv1-PUSpring16_80X_mcRun2_asymptotic_2016_v3-v1/MINIAODSIM -x 1234.5
