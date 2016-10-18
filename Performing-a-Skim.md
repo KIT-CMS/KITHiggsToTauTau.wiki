@@ -7,7 +7,7 @@ If you want to skim a new dataset, use [registerDataset.py](https://github.com/K
 ```bash
 registerDataset.py -s /DYJetsToLL_M-50_TuneCUETP8M1_13TeV-madgraphMLM-pythia8/RunIISpring16MiniAODv1-PUSpring16_80X_mcRun2_asymptotic_2016_v3-v1/MINIAODSIM
 ```
-The output of the corresponding dict entry in [Kappa/Skimming/data/datasets.json](https://github.com/KappaAnalysis/Kappa/blob/master/Skimming/data/datasets.json) is followed by the nickname.
+This way a new dict instance will be added to [Kappa/Skimming/data/datasets.json](https://github.com/KappaAnalysis/Kappa/blob/master/Skimming/data/datasets.json). This instance will be printed on the screen followed by the nickname.
 
 Because this can not be fetched automatically from a database, in case of adding the MC dataset run addXSec.py manually under Kappa/Skimming/scripts:
 ```bash
