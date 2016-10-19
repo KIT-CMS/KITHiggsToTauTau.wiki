@@ -18,6 +18,8 @@ Because this can not be fetched automatically from a database, in case of adding
 
 Sample lists are automatically produced by [Kappa/Skimming/scripts/createHiggsFilelists.py](https://github.com/KappaAnalysis/Kappa/blob/master/Skimming/scripts/createHiggsFilelists.py). This macro is set up using a set of queries defined in the datasets files like [Skimming/python/datasets2016_Spring16.py](https://github.com/KappaAnalysis/Kappa/blob/master/Skimming/python/datasets2016_Spring16.py) that serve as queries with regex-funcionality. Each dictionary entry is a query that results in a file lists.
 
+*Please check carefully afterwards that modified are only the .conf files you've had intend to modify.*
+
 in [crabConfig.py](https://github.com/KappaAnalysis/Kappa/blob/master/Skimming/higgsTauTau/crabConfig.py#L75) collections of sample lists are read in. You do not have to use the read_grid_control_includes function but can also specify any nick name by hand.
 ```python
 nicknames = read_grid_control_includes(["samples/13TeV/..."])
