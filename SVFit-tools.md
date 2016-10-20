@@ -68,9 +68,6 @@ This script creates for each Sample an executable that is sent with the jobs. Th
 
 **Note #1**: the CRAB submission script does not seem to like broken or not-working symlinks which you might have in your folders (for example, in the sample filelists). Simply delete them.
 
-**Note #2**: before launching the script, change the process source defined in  _CombineHarvester/CombineTools/scripts/do_nothing_cfg.py_ with:
-"process.source = cms.Source("EmptySource")"
-
 Once the jobs are all done, you can merge the outputs for each sample and upload them again to dCache by e.g.
 ```bash
 python HiggsAnalysis/KITHiggsToTauTau/scripts/svfitCacheTreeMerge.py --dcache True --input /pnfs/desy.de/cms/tier2/store/user/$USER/higgs-kit/Svfit/2016-04-12/Svfit/ -o /pnfs/desy.de/cms/tier2/store/user/$USER/higgs-kit/MergedCaches/
