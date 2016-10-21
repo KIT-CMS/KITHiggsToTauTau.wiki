@@ -63,7 +63,7 @@ makePlots_syncPlots.py [--event-matching] [-h]
 	done
 	```
 ## Extraction of N-tuple for comparison with outher groups
-e.g. using [[https://github.com/artus-analysis/Artus/blob/master/Utility/bin/shrink.C][shrink]], producing always an output called "slimmed.root"
+e.g. using [shrink](https://github.com/artus-analysis/Artus/blob/master/Utility/bin/shrink.C), producing always an output called "slimmed.root"
 ```bash
 shrink output.root "1" mt/ntuple
 ```
