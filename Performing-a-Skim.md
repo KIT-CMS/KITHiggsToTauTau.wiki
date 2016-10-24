@@ -20,7 +20,7 @@ Sample lists are automatically produced by [Kappa/Skimming/scripts/createHiggsFi
 
 *Please check carefully afterwards that modified are only the .conf files you've had intend to modify.*
 
-in [crabConfig.py](https://github.com/KappaAnalysis/Kappa/blob/master/Skimming/higgsTauTau/crabConfig.py#L75) collections of sample lists are read in. You do not have to use the read_grid_control_includes function but can also specify any nick name by hand.
+in [crabConfig.py](https://github.com/KappaAnalysis/Kappa/blob/master/Skimming/higgsTauTau/crabConfig.py#L77) collections of sample lists are read in. You do not have to use the read_grid_control_includes function but can also specify any nick name by hand.
 ```python
 nicknames = read_grid_control_includes(["samples/13TeV/..."])
 ```
