@@ -131,17 +131,17 @@ Since the default batch system for grid-control is NAF, in order to run in Aache
 This works without additional settings.
 
 1. `-b rwthtier2` for running on the Tier2.
-In this case, you need to specify the dcache output path, because the outputs cannot be written to the default argument of the `-w` parameter (which is a local path). Then, if you want to write on the RWTH dcache, you do:
+In this case, you need to specify the dcache output path, because the outputs cannot be written to the default argument of the `-w` parameter (which is a local path). Then, if you want to write on the DESY dCache, you do:
 ```bash
-HiggsToTauTauAnalysis.py <your-usual-arguments> -b rwthtier2 @Artus/Configuration/data/ArtusWrapperConfigs/rwth_dcache.cfg
+HiggsToTauTauAnalysis.py <your-usual-arguments> -b rwthtier2 @Artus/Configuration/data/ArtusWrapperConfigs/desy_dcache.cfg
 ```
-Just appending `rwth_dcache.cfg` works properly only if your CERN username is the same as your local one because of `$USER` in the path in [`rwth_dcache.cfg`](https://github.com/artus-analysis/Artus/blob/master/Configuration/data/ArtusWrapperConfigs/rwth_dcache.cfg#L2). If this is not the case, you can either create your special version of this file, or do the following:
+It is recommended to use the DESY dCache rather than the RWTH dCache, because it works more reliable. For accessing dCache you need a valid grid proxy. Just appending `desy_dcache.cfg` works properly only if your CERN username is the same as your local one because of `$USER` in the path in [`desy_dcache.cfg`](https://github.com/artus-analysis/Artus/blob/master/Configuration/data/ArtusWrapperConfigs/desy_dcache.cfg#L2). If this is not the case, you can either create your special version of this file, or do the following:
 ```bash
-HiggsToTauTauAnalysis.py <your-usual-arguments> -b rwthtier2 -w srm://grid-srm.physik.rwth-aachen.de:8443/srm/managerv2?SFN=/pnfs/physik.rwth-aachen.de/cms/store/user/<your-cern-user>/artus
+HiggsToTauTauAnalysis.py <your-usual-arguments> -b rwthtier2 -w srm://dcache-se-cms.desy.de:8443/srm/managerv2?SFN=/pnfs/desy.de/cms/tier2/store/user/<your-cern-user>/artus
 ```
 where you manually set you CERN username. Merging of the ouputs can be done in two ways. The way proposed by the Artus wrapper using `artusMergeOutputsWithGC.py` is straightforward. In this case, `hadd` takes reads its inputs directly from dCache, which can be very slow. Therefore, one can first download the files and then merge them locally. This is in many cases much faster.
 ```bash
-downloadFromSE.py -s -o <path/to/work directory>/output/ <path/to/work directory>/grid-control_config.config
+downloadFromSE.py -m -o <path/to/work directory>/output/ <path/to/work directory>/grid-control_config.config
 artusMergeOutputs.py <path/to/work directory> [-n 8]
 ```
 
