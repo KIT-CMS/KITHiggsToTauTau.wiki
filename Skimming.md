@@ -24,21 +24,21 @@ scram b [-j 8]
 
 In some cases the script `./checkoutCmssw76xPackagesForSkimming.py` fails, when it is called for the first time. Then just call it once again. Choose the defauls provided when you are asked for input.
 
-## CMSSW_8_0_20
+## CMSSW_8_0_21
 
 ```bash
 export SCRAM_ARCH=slc6_amd64_gcc530
 export VO_CMS_SW_DIR=/cvmfs/cms.cern.ch
 source $VO_CMS_SW_DIR/cmsset_default.sh
 
-scramv1 project CMSSW CMSSW_8_0_20
-cd CMSSW_8_0_20/src
+scramv1 project CMSSW CMSSW_8_0_21
+cd CMSSW_8_0_21/src
 eval `scramv1 runtime -sh`
 
 cd ../../
 wget https://raw.githubusercontent.com/KappaAnalysis/Kappa/master/Skimming/scripts/checkoutCmssw80xPackagesForSkimming.py
 python checkoutCmssw80xPackagesForSkimming.py
 
-cd CMSSW_8_0_20/
+cd CMSSW_8_0_21/
 scram b [-j 8]
 ```
