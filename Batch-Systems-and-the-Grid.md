@@ -10,7 +10,7 @@ You can check that `go.py` is in the `$PATH` with `which go.py`.
 
 - [Error Codes](https://ekptrac.physik.uni-karlsruhe.de/trac/grid-control/wiki/ErrorCodes)
 
-# gfal-tools
+# GFAL Tools
 Since data on dcache is at most mounted read-only, one needs special tools to do so. Available are srm-tools, lcg tools and gfal-tools. Only the latter one support recursive commands
 
 To use them, just add "gfal-" before usual POSIX commands:
@@ -21,3 +21,7 @@ To use them, just add "gfal-" before usual POSIX commands:
 - gfal-rename
 
 using the usual prefix before the directory in question, e.g. srm://dcache-se-cms.desy.de:8443/srm/managerv2?SFN=/ for desy dcache or file://// for local files
+
+# LCG Utilities
+
+- [LCG Utilities Documentation](https://twiki.opensciencegrid.org/bin/view/ReleaseDocumentation/LcgUtilities#Using_LCG_Utils_commands)
