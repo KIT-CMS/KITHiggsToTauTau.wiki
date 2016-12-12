@@ -160,6 +160,58 @@ Sometimes it happens that one or more files of a given dataset are somehow _miss
 Then, in such a case, if the number of jobs that keep failing is M-N, then those jobs don't find the file that they are supposed to open (in this case, indeed, no cmsRun_X.log is created).
 
 
+### Long tasks
+
+For very long tasks (high number of jobs), the probability that some Grid nodes have problems in the time all the jobs complete is very high (unscheduled downtime, for example). If you are very unlucky, the Grid scheduler can mess up with the status of your jobs. One symptom is given by running `crab status -d path-to/crab_taskX --long` and you get `Error in retrieving task status`. This can sometimes happen and, if there are no serious problems, this command should work after few minutes. If it doesn't, a good option is to create a Recovery task (see next section).
+
+
+
+### Recovery task
+
+Let's say you have a task, e.g. `taskA`, in which out of 478 total number of jobs, 436 finished and 42 keep failing (or are stuck in idle state). If `crab resubmit` (or `crab kill` and then `crab resubmit`, in case of idle state) does not work anymore, the best solution is creating a recovery task ([Twiki:Recovery_task](https://twiki.cern.ch/twiki/bin/view/CMSPublic/CRAB3FAQ#Recovery_task)). In this way, you create a new task, in which you run only the unfinished jobs of `taskA`.
+
+In order to create the recovery task, do the following:
+
+* First of all, you need to get the list of lumi sections of the dataset (`inputDatasetLumis.json`) and the list of lumi sections already processed (`processedLumis.json`). These two files are created by `crab report`:
+
+```bash
+crab report -d path-to/crab_taskA
+```
+
+and they are saved in the folder `path-to/crab_taskA/results/`.
+
+* Then, you need to create the list of missing lumi sections (`missingLumis.json`), that is basically the diff between `inputDatasetLumis.json` and `processedLumis.json`. In principle, `crab report` should provide you a `lumiToProcess.json` (or `notFinished.json` if you use the option `--recovery notFinished`), but sometimes this doesn't work. In this case, you can just use the script `findMissingLumis.py` (in `Kappa/Skimming/scripts`):
+
+```bash
+findMissingLumis.json -d path-to/crab_taskA
+```
+
+The script creates the `missingLumis.json` and saves it in `path-to/crab_taskA/results`.
+
+* Next step is to modify `crabConfig.py` in order to run over the missing lumi sections of `taskA`: you need to set the nickname of `taskA` (in order to run only over this dataset):
+
+```bash
+nicknames = ['nickname_of_taskA']
+```
+
+and uncomment (and set the correct path) the following line:
+
+```bash
+config.Data.lumiMask = 'path-to/crab_taskA/results/missingLumis.json'
+```
+
+in order to run only over the missing lumi sections.
+
+* The last step is run `python crabConfig.py submit`.
+
+When you will check the status of `taskA`, you will see that the number of jobs created is the number of unfinished jobs from `taskA` (42, in the beginning example).
+
+When later you will create the dataset lists for Artus (using `createInputFilelists.py`), you need to remember to run it with the option `--no-strict-checking`, since your `taskA` is now split in two folders.
+
+**Note**: it's better to have the `taskA` and its corresponding recovery task in two different crab folders, to avoid any unwanted overwriting (the job id is reset in the recovery task: this means that `jobid=1` in the recovery task could not correspond to `jobid=1` in the original `taskA`). If you create the recovery task in a different day from the first crab submission, you don't have to worry about (the crab folder is in the form `80X_crab_YYYY_MM_DD`, and therefore the recovery task will automatically be in a new crab folder). Otherwise, you can either rename the crab folder (in order to have `80X_crab_YYYY_MM_DD_old` and `80X_crab_YYYY_MM_DD`), or modify `config.General.requestName` in `crabConfig.py` (in order to have `nickname_taskA` and `nickname_taskA_recovery`, but this could create problems in running `createInputFilelists.py`).
+
+
+
 
 
 
