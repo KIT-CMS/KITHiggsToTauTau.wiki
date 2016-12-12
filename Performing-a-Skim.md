@@ -144,11 +144,26 @@ If this is the case, try to resubmit your jobs with the option `--maxmemory 4500
 checkOnCrabJob.py --dir <path-to-dir> --resubmit --resubmit-args "--maxmemory 4500"
 ```
 
-If after N resubmissions, your jobs continue anyway to fail, then the best solution is to restart from scratch for the failed tasks. This means run again
-```bash
-python crabConfig.py submit
-```
-where in `crabConfig.py` you have to change the line `nicknames`, in order to run only on the failed tasks.
+If after N resubmissions, your jobs continue anyway to fail, try to check one of the following cases (see sections belows), before restart the task completely from scratch (i.e. submit all the jobs, failed and finished).
+
+
+### Jobs keep failing: number of jobs greater than number of files on DAS
+
+Sometimes it happens that one or more files of a given dataset are somehow _missing_ from DAS (not clear why this happens) and you will notice something like:
+
+> number of files on DAS for a specific dataset = N
+
+> number of jobs in the corresponding crab task = M
+
+> with M > N (assuming 1 job/file, otherwise it's just algebra...)
+
+Then, in such a case, if the number of jobs that keep failing is M-N, then those jobs don't find the file that they are supposed to open (in this case, indeed, no cmsRun_X.log is created).
+
+
+
+
+
+
 
 
 # Preparations for Running Artus on new Skims
