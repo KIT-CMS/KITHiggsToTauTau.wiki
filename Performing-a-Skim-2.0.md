@@ -10,6 +10,10 @@ The aim of the new workflow for the skimming is to reduce the amount of code and
 
 The main [database](https://github.com/KappaAnalysis/Kappa/blob/dictchanges/Skimming/data/datasets_conv.json) contains the information on datasets which we want to use in our analysis. For each dataset, we store the information that can be derived from [DAS](https://cmsweb.cern.ch/das/) and the dataset name itself to distinguish each dataset. This information is used to create unique nicknames for each dataset, which are used later in the analysis to apply dataset-dependent analysis steps.
 
-Additional information can also be added to each dataset, for example the cross-section of a process simulated in a MC dataset, the global tag which should be used to process the dataset or additional skim-specific tags, e.g. a tag for the "Moriond17" skim.
+Additional information can also be added to each dataset, for example the cross-section of a process simulated in a MC dataset, the global tag which should be used to process the dataset with Kappa or additional skim-specific tags, e.g. a tag for the "Moriond17" skim.
 
-The [DatasetManager](https://github.com/KappaAnalysis/Kappa/blob/dictchanges/Skimming/scripts/DatasetManager.py) 
+In the [dataset helper](https://github.com/KappaAnalysis/Kappa/blob/dictchanges/Skimming/python/datasetsHelperTwopz.py) all functionalities are implemented to manipulate the database, to query specific properties of the datasets, that must fulfil desired constraints or to obtain the values of the asked properties for one or more datasets. 
+
+The [dataset manager](https://github.com/KappaAnalysis/Kappa/blob/dictchanges/Skimming/scripts/DatasetManager.py) uses 
+
+The [skim manager]()
