@@ -8,12 +8,14 @@ The aim of the new workflow for the skimming is to reduce the amount of code and
 
 3 python files and one .json database are the starting point for the skimming.
 
-The main [database](https://github.com/KappaAnalysis/Kappa/blob/dictchanges/Skimming/data/datasets_conv.json) contains the information on datasets which we want to use in our analysis. For each dataset, we store the information that can be derived from [DAS](https://cmsweb.cern.ch/das/) and the dataset name itself to distinguish each dataset. This information is used to create unique nicknames for each dataset, which are used later in the analysis to apply dataset-dependent analysis steps.
+The main [**database**](https://github.com/KappaAnalysis/Kappa/blob/dictchanges/Skimming/data/datasets_conv.json) contains the information on datasets which we want to use in our analysis. For each dataset, we store the information that can be derived from [DAS](https://cmsweb.cern.ch/das/) and the dataset name itself to distinguish each dataset. This information is used to create unique nicknames for each dataset, which are used later in the analysis to apply dataset-dependent analysis steps.
 
 Additional information can also be added to each dataset, for example the cross-section of a process simulated in a MC dataset, the global tag which should be used to process the dataset with Kappa or additional skim-specific tags, e.g. a tag for the "Moriond17" skim.
 
-In the [dataset helper](https://github.com/KappaAnalysis/Kappa/blob/dictchanges/Skimming/python/datasetsHelperTwopz.py) all functionalities are implemented to manipulate the database, to query specific properties of the datasets, that must fulfil desired constraints or to obtain the values of the asked properties for one or more datasets. 
+In the [**dataset helper**](https://github.com/KappaAnalysis/Kappa/blob/dictchanges/Skimming/python/datasetsHelperTwopz.py) all functionalities are implemented to manipulate the database, to query specific properties of the datasets, that must fulfil desired constraints or to obtain the values of the asked properties for one or more datasets. 
 
-The [dataset manager](https://github.com/KappaAnalysis/Kappa/blob/dictchanges/Skimming/scripts/DatasetManager.py) uses 
+The [**dataset manager**](https://github.com/KappaAnalysis/Kappa/blob/dictchanges/Skimming/scripts/DatasetManager.py) to perform these database manipulations and to extend the database with new datasets. 
 
-The [skim manager]()
+The [**skim manager**](https://github.com/KappaAnalysis/Kappa/blob/dictchanges/Skimming/higgsTauTau/SkimManager.py) is the main tool to perform a skim, starting with the definition of a skim database which is derived from the main database mentioned above, continuing with the submission of tasks to the grid and their maintenance by frequent status determination and resubmission requests and finishing by creating the file lists for the finished grid tasks which can by used in the further analysis steps.
+
+In the following chapters, these tools are explained in more detail.
