@@ -12,7 +12,7 @@ The main [**database**](https://github.com/KappaAnalysis/Kappa/blob/dictchanges/
 
 Additional information can also be added to each dataset, for example the cross-section of a process simulated in a MC dataset, the global tag which should be used to process the dataset with Kappa or additional skim-specific tags, e.g. a tag for the "Moriond17" skim.
 
-In the [**dataset helper**](https://github.com/KappaAnalysis/Kappa/blob/dictchanges/Skimming/python/datasetsHelperTwopz.py) all functionalities are implemented to manipulate the database, to query specific properties of the datasets, that must fulfil desired constraints or to obtain the values of the asked properties for one or more datasets. 
+In the [**dataset helper**](https://github.com/KappaAnalysis/Kappa/blob/dictchanges/Skimming/python/datasetsHelperTwopz.py) all functionalities are implemented to manipulate the database, to query specific properties of the datasets that must fulfil desired constraints or to obtain the values of the asked properties for one or more datasets. 
 
 The [**dataset manager**](https://github.com/KappaAnalysis/Kappa/blob/dictchanges/Skimming/scripts/DatasetManager.py) is used to perform these database manipulations and to extend the database with new datasets. 
 
