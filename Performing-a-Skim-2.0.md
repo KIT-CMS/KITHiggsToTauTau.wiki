@@ -14,8 +14,8 @@ Additional information can also be added to each dataset, for example the cross-
 
 In the [**dataset helper**](https://github.com/KappaAnalysis/Kappa/blob/dictchanges/Skimming/python/datasetsHelperTwopz.py) all functionalities are implemented to manipulate the database, to query specific properties of the datasets, that must fulfil desired constraints or to obtain the values of the asked properties for one or more datasets. 
 
-The [**dataset manager**](https://github.com/KappaAnalysis/Kappa/blob/dictchanges/Skimming/scripts/DatasetManager.py) to perform these database manipulations and to extend the database with new datasets. 
+The [**dataset manager**](https://github.com/KappaAnalysis/Kappa/blob/dictchanges/Skimming/scripts/DatasetManager.py) is used to perform these database manipulations and to extend the database with new datasets. 
 
-The [**skim manager**](https://github.com/KappaAnalysis/Kappa/blob/dictchanges/Skimming/higgsTauTau/SkimManager.py) is the main tool to perform a skim, starting with the definition of a skim database which is derived from the main database mentioned above, continuing with the submission of tasks to the grid and their maintenance by frequent status determination and resubmission requests and finishing by creating the file lists for the finished grid tasks which can by used in the further analysis steps.
+The [**skim manager**](https://github.com/KappaAnalysis/Kappa/blob/dictchanges/Skimming/higgsTauTau/SkimManager.py) is the main tool to perform a skim, starting with the definition of a skim database which is derived from the main database mentioned above, continuing with the submission of tasks to the grid and their maintenance (job status determination and resubmission requests) and finishing with creating the file lists for the successfully finished tasks which can by used in the further analysis steps.
 
 In the following chapters, these tools are explained in more detail.
