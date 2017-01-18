@@ -18,4 +18,4 @@ The [**dataset manager**](https://github.com/KappaAnalysis/Kappa/blob/dictchange
 
 The [**skim manager**](https://github.com/KappaAnalysis/Kappa/blob/dictchanges/Skimming/higgsTauTau/SkimManager.py) is the main tool to perform a skim, starting with the definition of a skim database which is derived from the main database mentioned above, continuing with the submission of tasks to the grid and their maintenance (job status determination and resubmission requests) and finishing with creating the file lists for the successfully finished tasks which can by used in the further analysis steps.
 
-In the following chapters, usage of these tools is explained in more detail.
+In the following chapters, the usage of these tools is explained in more detail.
