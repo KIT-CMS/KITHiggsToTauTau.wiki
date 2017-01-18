@@ -6,7 +6,7 @@ The aim of the new workflow for the skimming is to reduce the amount of code and
 
 #Scripts and Code to use
 
-3 python files and one .json database are the starting point for the skimming.
+Three python files and one .json database are the starting point for the skimming.
 
 The main [**database**](https://github.com/KappaAnalysis/Kappa/blob/dictchanges/Skimming/data/datasets_conv.json) contains the information on datasets which we want to use in our analysis. For each dataset, we store the information that can be derived from [DAS](https://cmsweb.cern.ch/das/) queries and from the dataset name itself to distinguish each dataset. This information is used to create unique nicknames for each dataset, which are used later in the analysis to apply dataset-dependent analysis steps.
 
