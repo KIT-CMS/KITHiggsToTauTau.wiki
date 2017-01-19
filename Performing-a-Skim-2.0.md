@@ -24,8 +24,6 @@ In the following chapters, the usage of these tools is explained in more detail.
 
 # Starting a Skim using Crab3
 
-# Resubmission Strategies (also with grid-control)
-
 # Creation Filelists
 
 # Status Summary for the Skim Manager
