@@ -27,7 +27,46 @@ Before starting the actual skim, you should be sure, that the information on all
 ```bash
 python Kappa/Skimming/scripts/DatasetManager.py -i datasets.json --addDatasets "/DYJetsToLL_M-50_TuneCUETP8M1_13TeV-madgraphMLM-pythia8/RunIISummer16MiniAODv2-PUMoriond17_80X_mcRun2_asymptotic_2016_TrancheIV_v6_ext1-v2/MINIAODSIM" --globaltag "80X_mcRun2_asymptotic_2016_TrancheIV_v7" --xsec 5765.4 --overwrite
 ```
-In this example, the inclusive Drell-Yan MC dataset from the RunII Summer16 campaign is added to the database. Since this is only one sample with a known cross-section (--xsec) and the global tag (--globaltag) with which it should be processed is also known, both quantities are also added to the database in one go. With the option --overwrite you explicitly demand, that the database used as input (-i) is overwritten by the version updated with the added dataset. If you first only want to look at the information, which is added to the database by this command, you can omit this option.
+In this example, the inclusive Drell-Yan MC dataset from the RunII Summer16 campaign is added to the database. Since this is only one sample with a known cross-section (`--xsec`) and the global tag (`--globaltag`) with which it should be processed is also known, both quantities are also added to the database in one go. With the option `--overwrite` you explicitly demand, that the database used as input (`-i`) is overwritten by the version updated with the added dataset. If you first only want to look at the information, which is about to be added to the database by this command, you can omit this option.
+
+In case the dataset is new, the corresponding output (without `--overwrite`) reads then similarly to:
+```bash
+Using input database at /portal/ekpbms1/home/akhmet/workdir/CMSSW_8_0_25/src/datasets.json
+/DYJetsToLL_M-50_TuneCUETP8M1_13TeV-madgraphMLM-pythia8/RunIISummer16MiniAODv2-PUMoriond17_80X_mcRun2_asymptotic_2016_TrancheIV_v6_ext1-v2/MINIAODSIM
+https://cmsweb.cern.ch/dbs/prod/global/DBSReader/datasets?dataset=%2FDYJetsToLL_M-50_TuneCUETP8M1_13TeV-madgraphMLM-pythia8%2FRunIISummer16MiniAODv2-PUMoriond17_80X_mcRun2_asymptotic_2016_TrancheIV_v6_ext1-v2%2FMINIAODSIM
+Adding missing datasets queried from the pattern: 
+/DYJetsToLL_M-50_TuneCUETP8M1_13TeV-madgraphMLM-pythia8/RunIISummer16MiniAODv2-PUMoriond17_80X_mcRun2_asymptotic_2016_TrancheIV_v6_ext1-v2/MINIAODSIM
+---------------------------------------------
+https://cmsweb.cern.ch/dbs/prod/global/DBSReader/blocksummaries?dataset=%2FDYJetsToLL_M-50_TuneCUETP8M1_13TeV-madgraphMLM-pythia8%2FRunIISummer16MiniAODv2-PUMoriond17_80X_mcRun2_asymptotic_2016_TrancheIV_v6_ext1-v2%2FMINIAODSIM
+only NEW:
+{
+  "null": {
+    "DYJetsToLLM50_RunIISummer16MiniAODv2_PUMoriond17_13TeV_MINIAOD_madgraph-pythia8_ext1": {
+      "campaign": "RunIISummer16MiniAODv2", 
+      "data": false, 
+      "dbs": "/DYJetsToLL_M-50_TuneCUETP8M1_13TeV-madgraphMLM-pythia8/RunIISummer16MiniAODv2-PUMoriond17_80X_mcRun2_asymptotic_2016_TrancheIV_v6_ext1-v2/MINIAODSIM", 
+      "energy": "13", 
+      "extension": "ext1", 
+      "format": "MINIAOD", 
+      "generator": "madgraph-pythia8", 
+      "globalTag": "80X_mcRun2_asymptotic_2016_TrancheIV_v7", 
+      "inputDBS": "global", 
+      "n_events_generated": "49144274", 
+      "n_files": "477", 
+      "process": "DYJetsToLL_M50", 
+      "scenario": "PUMoriond17", 
+      "xsec": 5765.4
+    }
+  }
+}
+------------------
+only OLD:
+{}
+I do not overwrite  /portal/ekpbms1/home/akhmet/workdir/CMSSW_8_0_25/src/Kappa/Skimming/data/datasets.json
+```
+Otherwise, a warning is given, that the dataset is already in the database and nothing is added to the database in any case.
+
+Information like `"n_events_generated"` and `"n_files"` are directly queried from [DAS](https://cmsweb.cern.ch/das/). In some rare cases, the information delivered by the underlying DAS tool is different from the one shown on the web page. So you are strongly advised to check, whether the information in the output matches to the DAS query on the web page before you add the dataset to the database.
 
 # Starting a Skim using Crab3
 
