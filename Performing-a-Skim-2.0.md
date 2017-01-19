@@ -68,6 +68,8 @@ Otherwise, a warning is given, that the dataset is already in the database and n
 
 Information like `"n_events_generated"` and `"n_files"` are directly queried from [DAS](https://cmsweb.cern.ch/das/). In some rare cases, the information delivered by the underlying DAS tool is different from the one shown on the web page. So you are strongly advised to check, whether the information in the output matches to the DAS query on the web page before you add the dataset to the database.
 
+# Obtaining and Extending Database Information 
+
 # Starting a Skim using Crab3
 
 # Resubmission Strategies
