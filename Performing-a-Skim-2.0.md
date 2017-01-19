@@ -68,7 +68,13 @@ Otherwise, a warning is given, that the dataset is already in the database and n
 
 Information like `"n_events_generated"` and `"n_files"` are directly queried from [DAS](https://cmsweb.cern.ch/das/). In some rare cases, the information delivered by the underlying DAS tool is different from the one shown on the web page. So you are strongly advised to check, whether the information in the output matches to the DAS query on the web page before you add the dataset to the database.
 
-# Obtaining and Extending Database Information 
+You can also add multiple datasets matching a DAS pattern:
+```bash
+python Kappa/Skimming/scripts/DatasetManager.py -i datasets.json --addDatasets "/SUSYGluGluToHToTauTau_M-*_TuneCUETP8M1_13TeV-pythia8/RunIISummer16MiniAODv2-PUMoriond17_80X_mcRun2_asymptotic_2016_TrancheIV_v6-v1/MINIAODSIM" --globaltag "80X_mcRun2_asymptotic_2016_TrancheIV_v7" --xsec 1.0 --overwrite
+```
+In this example, several SUSY Higgs datasets are added to the database with different masses. The cross-section is set to the default value 1.0.
+
+# Query and Extend Database Information 
 
 # Starting a Skim using Crab3
 
