@@ -79,9 +79,19 @@ You may also want to extend already existing information in the database or to q
 
 There are the following functionalities to extend or to change the existing information on one or more datasets:
 
-`--addentry`: With this option, you can add a new entry like `"xsec"` or `"globalTag"` to an existing dataset with the corresponding value or change the value of an already existing entry.
+`--addentry`: With this option you can add a new entry like `"xsec"` or `"globalTag"` to an existing dataset with the corresponding value or change the value of an already existing entry.
+`--addtag`:
+`--addtagvalues`: 
 
 There are three possibilities to query the information on datasets:
+`--nicks`:
+`--query`:
+`--tag`:
+'--tagvalues':
+
+In ordner to print the desired information on the queried datasets, you can use the following options:
+`--print`:
+`--printkeys`:
 
 # Starting a Skim using Crab3
 
