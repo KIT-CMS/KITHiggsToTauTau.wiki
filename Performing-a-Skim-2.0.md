@@ -8,7 +8,7 @@ The aim of the new workflow for the skimming is to reduce the amount of code and
 
 Three python files and one .json database are the starting point for the skimming.
 
-The main [**database**](https://github.com/KappaAnalysis/Kappa/blob/dictchanges/Skimming/data/datasets_conv.json) contains the information on datasets which we want to use in our analysis. For each dataset, we store the information that can be derived from [DAS](https://cmsweb.cern.ch/das/) queries and from the dataset name itself to distinguish each dataset. This information is used to create unique nicknames for each dataset, which are used later in the analysis to apply dataset-dependent analysis steps.
+The main [**database**](https://github.com/KappaAnalysis/Kappa/blob/dictchanges/Skimming/data/datasets.json) contains the information on datasets which we want to use in our analysis. For each dataset, we store the information that can be derived from [DAS](https://cmsweb.cern.ch/das/) queries and from the dataset name itself to distinguish each dataset. This information is used to create unique nicknames for each dataset, which are used later in the analysis to apply dataset-dependent analysis steps.
 
 Additional information can also be added to each dataset, for example the cross-section of a process simulated in a MC dataset, the global tag which should be used to process the dataset with Kappa or additional skim-specific tags, e.g. a tag for the "Moriond17" skim.
 
@@ -72,9 +72,16 @@ You can also add multiple datasets matching a DAS pattern:
 ```bash
 python Kappa/Skimming/scripts/DatasetManager.py -i datasets.json --addDatasets "/SUSYGluGluToHToTauTau_M-*_TuneCUETP8M1_13TeV-pythia8/RunIISummer16MiniAODv2-PUMoriond17_80X_mcRun2_asymptotic_2016_TrancheIV_v6-v1/MINIAODSIM" --globaltag "80X_mcRun2_asymptotic_2016_TrancheIV_v7" --xsec 1.0 --overwrite
 ```
-In this example, several SUSY Higgs datasets are added to the database with different masses. The cross-section is set to the default value 1.0.
+In this example, several SUSY Higgs datasets with different masses are added to the database. The cross-section is set to the default value 1.0.
 
 # Query and Extend Database Information 
+You may also want to extend already existing information in the database or to query datasets with specific properties before you start a skim. The information is stored in form of a .json dictionary for each dataset. So the database is nothing else than one big dictionary containing dataset dictionaries, allowing the usual dictionary manipulations used very often in python.
+
+There are the following functionalities to extend or to change the existing information on one or more datasets:
+
+`--addentry`: With this option, you can add a new entry like "xsec" or "globalTag" to an existing dataset with the corresponding value or change the value of an already existing entry.
+
+There are three possibilities to query the information on datasets:
 
 # Starting a Skim using Crab3
 
