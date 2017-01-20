@@ -201,7 +201,7 @@ xsec    :       61526.7
 I do not overwrite  /portal/ekpbms1/home/akhmet/workdir/CMSSW_8_0_25/src/Kappa/Skimming/data/datasets.json
 ```
 
-# Starting a Skim using Crab3
+# Starting a Skim
 Now you are familiar enough with the dataset management, so you are finally able to start a skim. Following preparations should be done:
 
 At first, the tools needed for grid submissions must be prepared. For crab3, source the following working version:
@@ -209,7 +209,16 @@ At first, the tools needed for grid submissions must be prepared. For crab3, sou
 ```bash
 source /cvmfs/cms.cern.ch/crab3/slc6_amd64_gcc493/cms/crabclient/3.3.1611-comp3/etc/init-light.sh
 ```
+Make sure, that you use a grid-control version, that works for your set-up of the allowed batch-systems. The following grid-control version was tested at KIT and was found to have all needed features:
 
+```bash
+git clone https://github.com/janekbechtel/grid-control.git
+```
+Be sure also to set up the grid-control paths accordingly. The following command assumes, that grid-control is installed in `$CMSSW_BASE/src/`
+
+```bash
+export PATH=$PATH:$CMSSW_BASE/src/grid-control:$CMSSW_BASE/src/grid-control/scripts
+```
 
 Secondly, you should create a skimming working directory with `mkdir <path-to-your-skimming-workdir>`. Please choose a meaningful name for this directory to be able to find it later easily, e.g. "MC_Summer16_version_10-01-2017". This directory is used to save all information relevant for the skim (crab3 task folders, grid-control configs, grid-control workdirs, skim database, ...) and should be passed to the skim manager via the option `-w`.
 
