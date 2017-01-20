@@ -219,6 +219,7 @@ Be sure also to set up the grid-control paths accordingly. The following command
 ```bash
 export PATH=$PATH:$CMSSW_BASE/src/grid-control:$CMSSW_BASE/src/grid-control/scripts
 ```
+Make sure, that your VOMS proxy is valid (check with `voms-proxy-info`) and initialize it with `voms-proxy-init` if needed. The variable `$X509_USER_PROXY` should be set to the right path.
 
 Secondly, you should create a skimming working directory with `mkdir <path-to-your-skimming-workdir>`. Please choose a meaningful name for this directory to be able to find it later easily, e.g. "MC_Summer16_version_10-01-2017". This directory is used to save all information relevant for the skim (crab3 task folders, grid-control configs, grid-control workdirs, skim database, ...) and should be passed to the skim manager via the option `-w`.
 
