@@ -225,7 +225,7 @@ Secondly, you should create a skimming working directory with `mkdir <path-to-yo
 Since you want to skim only a subset of the datasets stored in the main database (used as input database via `-i`), you are strongly advised to choose the appropriate subset with a corresponding query, e.g. a certain tag and a certain tagvalue. As soon as you are sure about your query (test it with the dataset manager first), you can initialize a skim with a command similar to the following:
 
 ```bash
- python Kappa/Skimming/higgsTauTau/SkimManager.py -i /portal/ekpbms1/home/akhmet/workdir/CMSSW_8_0_25/src/Kappa/Skimming/data/datasets.json --tag "Moriond17" --tagvalues "MC_Summer16" -w "/portal/ekpbms1/home/akhmet/kappa_skim_workdir/MC_Summer16_version_10-01-2017/" --init
+ python Kappa/Skimming/higgsTauTau/SkimManager.py -i /portal/ekpbms1/home/akhmet/workdir/CMSSW_8_0_25/src/Kappa/Skimming/data/datasets.json --tag "Moriond17" --tagvalues "MC_Summer16" -w /portal/ekpbms1/home/akhmet/kappa_skim_workdir/MC_Summer16_version_10-01-2017/ --init
 ```
 During the skim initialization, crab tasks are created for each dataset with the folder syntax `crab_<dataset_nickname>` in the skimming directory. Additionally, grid-control configs are created in case you want to resubmit some of the tasks in parallel with grid-control (see next chapter). They are put into the `gc_cfg` folder in your skimming directory. After the initialization, the skim status for both crab3 and grid-control is set to `"INIT"`.
 
