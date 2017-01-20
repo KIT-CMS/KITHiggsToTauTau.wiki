@@ -91,9 +91,9 @@ There are three possibilities to query the information on datasets:
 
 `--nicks`: This option can be used to query the dataset nicknames in the database that match the regular expression given to this option, e.g.`"DY.*JetsToLL.*RunIISummer16"` would deliver all Drell-Yan + jets samples from the RunIISummer16 campaign.
 
-`--query`: This option can be used to query the several properties of a dataset, e.g. a query with `'{"scenario" : "PUMoriond17", "process" : "W.*JetsToLNu"}'` as argument would deliver all W + jets datasets with the Moriond17 pile-up scenario.
+`--query`: This option can be used to query the several properties of datasets, e.g. a query with `'{"scenario" : "PUMoriond17", "process" : "W.*JetsToLNu"}'` as argument would deliver all W + jets datasets with the Moriond17 pile-up scenario.
 
-`--tag` and `--tagvalues`:
+`--tag` and `--tagvalues`: These two options can be used to search for user defined tags and tagvalues. For now, if you define a list of tagvalues, e.g. `"MC_Summer16,Skim_Base"`, only one of the list elements must be fulfilled. So a list is actually interpreted with logical OR's. This can be upgraded to combinations of OR's and AND's if desired. 
 
 In order to print the desired information on the queried datasets, you can use the following options:
 `--print`:
