@@ -79,15 +79,18 @@ You may also want to extend already existing information in the database or to q
 
 There are the following functionalities to extend or to change the existing information on one or more datasets:
 
-`--addentry`: With this option you can add a new entry like `"xsec"` or `"globalTag"` to an existing dataset with the corresponding value or change the value of an already existing entry.
-`--addtag`:
-`--addtagvalues`: 
+`--addentry`: With this option you can add a new entry like `"xsec"` or `"globalTag"` with the corresponding value to existing datasets or change the value of an already existing entry of one or more datasets.
+
+`--addtag`: This option can be used to add additional information on the datasets that is analysis dependent, e.g. a `"Moriond17"` tag. 
+
+`--addtagvalues`: If a tag is already there, e.g. `"Moriond17"`, then a list of tag values can be added to it to add even more specific information: A skim for which analysis is this (e.g. `"Skim_MSSM"` or `"Skim_Base"`)? What kind of dataset is this (e.g. `"MC_Summer16"` or `"MC_Spring16"`)? And so on. The definition of the tag and the corresponding tagvalues is free. One side-remark: this option should be used together with `"--addtag"`.
+
+These user defined tags and tagvalues can help later to query the right datasets for a skim.
 
 There are three possibilities to query the information on datasets:
 `--nicks`:
 `--query`:
-`--tag`:
-`--tagvalues`:
+`--tag` and `--tagvalues`:
 
 In ordner to print the desired information on the queried datasets, you can use the following options:
 `--print`:
