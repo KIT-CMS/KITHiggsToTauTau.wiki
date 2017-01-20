@@ -248,7 +248,7 @@ For grid-control, it is helpful to look into its documentation file:
 
 https://github.com/janekbechtel/grid-control/blob/master/docs/documentation.conf
 
-After the initialization step started with the command above the skim manager checks the status of crab tasks to update it for the individual datasets from `"INIT"` to `"SUBMITTED"`,`"QUEUED"`,`"FAILED"`,`"COMPLETED"` and so on. To check and update the status of the still running tasks, just execute the command above with `--init` omitted. As soon as the `"COMPLETED"` status is reached by a dataset task, its status won't be checked any more to speed up the check for the remaining tasks.
+After the initialization step started with the command above the skim manager checks the status of crab tasks to update it for the individual datasets from `"INIT"` to `"SUBMITTED"`, `"QUEUED"`, `"FAILED"`, `"COMPLETED"` and so on. To check and update the status of the still running tasks, just execute the command above with `--init` omitted. As soon as the `"COMPLETED"` status is reached by a dataset task, its status won't be checked any more to speed up the check for the remaining tasks.
 
 # Resubmission Strategies
 
