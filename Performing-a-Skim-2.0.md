@@ -230,6 +230,24 @@ Since you want to skim only a subset of the datasets stored in the main database
 ```
 During the skim initialization, crab tasks are created for each dataset with the folder syntax `crab_<dataset_nickname>` in the skimming directory. Additionally, grid-control configs are created in case you want to resubmit some of the tasks in parallel with grid-control (see next chapter). They are put into the `gc_cfg` folder in your skimming directory. After the initialization, the skim status for both crab3 and grid-control is set to `"INIT"`.
 
+The templates for the crab3 and grid-control configs are created by functions defined directly in the skim manager. This decision was made to have everything relevant for skim in one place. Feel free to adapt the following functions in order to have grid submission configs suitable for your system:
+
+https://github.com/KappaAnalysis/Kappa/blob/dictchanges/Skimming/higgsTauTau/SkimManager.py#L75
+
+https://github.com/KappaAnalysis/Kappa/blob/dictchanges/Skimming/higgsTauTau/SkimManager.py#L233
+
+https://github.com/KappaAnalysis/Kappa/blob/dictchanges/Skimming/higgsTauTau/SkimManager.py#L277
+
+https://github.com/KappaAnalysis/Kappa/blob/dictchanges/Skimming/higgsTauTau/SkimManager.py#L296
+
+As a guideline for crab3 configs, you can read the following twiki:
+
+https://twiki.cern.ch/twiki/bin/view/CMSPublic/CRAB3ConfigurationFile
+
+For grid-control, it is helpful to look into the documentation file:
+
+https://github.com/janekbechtel/grid-control/blob/master/docs/documentation.conf
+
 
 
 # Resubmission Strategies
