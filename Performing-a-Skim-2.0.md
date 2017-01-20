@@ -162,7 +162,7 @@ only OLD:
 }
 I do not overwrite  /portal/ekpbms1/home/akhmet/workdir/CMSSW_8_0_25/src/Kappa/Skimming/data/datasets.json
 ```
-You are warned, that the globalTag already exists and will be overwritten and the difference between the old and the new datasets are shown at the end. If you intend to keep the changes and add the to the input dataset, don't forget to use `--overwrite`.
+You are warned, that the globalTag already exists and will be overwritten and the difference between the old and the new datasets are shown at the end. If you intend to keep the changes and add them to the input dataset, don't forget to use `--overwrite`.
 
 ##Example 2##
 ```bash
