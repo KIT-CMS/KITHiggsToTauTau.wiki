@@ -81,18 +81,21 @@ There are the following functionalities to extend or to change the existing info
 
 `--addentry`: With this option you can add a new entry like `"xsec"` or `"globalTag"` with the corresponding value to existing datasets or change the value of an already existing entry of one or more datasets.
 
-`--addtag`: This option can be used to add additional information on the datasets that is analysis dependent, e.g. a `"Moriond17"` tag. 
+`--addtag`: This option can be used to add additional information on the datasets that is analysis dependent, e.g. a `"Moriond17"` tag. It's up to the user to define a meaningful tag.
 
-`--addtagvalues`: If a tag is already there, e.g. `"Moriond17"`, then a list of tag values can be added to it to add even more specific information: A skim for which analysis is this (e.g. `"Skim_MSSM"` or `"Skim_Base"`)? What kind of dataset is this (e.g. `"MC_Summer16"` or `"MC_Spring16"`)? And so on. The definition of the tag and the corresponding tagvalues is free. One side-remark: this option should be used together with `"--addtag"`.
+`--addtagvalues`: If a tag is already there, e.g. `"Moriond17"`, then a list of tag values can be added to it to add even more specific information: A skim for which analysis is this (e.g. `"Skim_MSSM"` or `"Skim_Base"`)? What kind of dataset is this (e.g. `"MC_Summer16"` or `"MC_Spring16"`)? And so on. The definition of the tag and the corresponding tagvalues is free, so it can also be used to specify who from the analysis group skims the sample, if more than one person should do this. One side-remark: this option should be used together with `"--addtag"`.
 
 These user defined tags and tagvalues can help later to query the right datasets for a skim.
 
 There are three possibilities to query the information on datasets:
-`--nicks`:
-`--query`:
+
+`--nicks`: This option can be used to query the dataset nicknames in the database that match the regular expression given to this option, e.g.`"DY.*JetsToLL.*RunIISummer16"` would deliver all Drell-Yan + jets samples from the RunIISummer16 campaign.
+
+`--query`: This option can be used to query the several properties of a dataset, e.g. a query with `'{"scenario" : "PUMoriond17", "process" : "W.*JetsToLNu"}'` as argument would deliver all W + jets datasets with the Moriond17 pile-up scenario.
+
 `--tag` and `--tagvalues`:
 
-In ordner to print the desired information on the queried datasets, you can use the following options:
+In order to print the desired information on the queried datasets, you can use the following options:
 `--print`:
 `--printkeys`:
 
