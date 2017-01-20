@@ -103,7 +103,106 @@ Up to now you know how to query the desired datasets. In order to print the desi
 
 In the following, some examples are provided which combine the usage of the presented options of the dataset manager.
 
+##Example 1##
+```bash
+python Kappa/Skimming/scripts/DatasetManager.py -i datasets.json --nicks "WJetsToLNu.*RunIISummer16" --addentry '{"globalTag" : "80X_mcRun2_asymptotic_2016_TrancheIV_v6"}' --addtag "testTag" --addtagvalues "testTagVal_1,testTagVal_2"
+```
+In this example the Summer16 W + Jets datasets are queried by their nicknames, their global tag value is changed and additional tags and tagvalues are added. The output reads similarly to:
+
+```bash
+Using input database at /portal/ekpbms1/home/akhmet/workdir/CMSSW_8_0_25/src/Kappa/Skimming/data/datasets.json
+--------------WARNING--------------
+globalTag is already in Dataset.
+{globalTag : 80X_mcRun2_asymptotic_2016_TrancheIV_v7} will be overwritten by new entry {globalTag : 80X_mcRun2_asymptotic_2016_TrancheIV_v6}
+-----------------------------------
+--------------WARNING--------------
+globalTag is already in Dataset.
+{globalTag : 80X_mcRun2_asymptotic_2016_TrancheIV_v7} will be overwritten by new entry {globalTag : 80X_mcRun2_asymptotic_2016_TrancheIV_v6}
+-----------------------------------
+--------------WARNING--------------
+globalTag is already in Dataset.
+{globalTag : 80X_mcRun2_asymptotic_2016_TrancheIV_v7} will be overwritten by new entry {globalTag : 80X_mcRun2_asymptotic_2016_TrancheIV_v6}
+-----------------------------------
+only NEW:
+{
+  "WJetsToLNu_RunIISummer16MiniAODv2_PUMoriond17_13TeV_MINIAOD_amcatnlo-pythia8": {
+    "globalTag": "80X_mcRun2_asymptotic_2016_TrancheIV_v6", 
+    "testTag": [
+      "testTagVal_1", 
+      "testTagVal_2"
+    ]
+  }, 
+  "WJetsToLNu_RunIISummer16MiniAODv2_PUMoriond17_13TeV_MINIAOD_madgraph-pythia8": {
+    "globalTag": "80X_mcRun2_asymptotic_2016_TrancheIV_v6", 
+    "testTag": [
+      "testTagVal_1", 
+      "testTagVal_2"
+    ]
+  }, 
+  "WJetsToLNu_RunIISummer16MiniAODv2_PUMoriond17_13TeV_MINIAOD_madgraph-pythia8_ext2": {
+    "globalTag": "80X_mcRun2_asymptotic_2016_TrancheIV_v6", 
+    "testTag": [
+      "testTagVal_1", 
+      "testTagVal_2"
+    ]
+  }
+}
+------------------
+only OLD:
+{
+   "WJetsToLNu_RunIISummer16MiniAODv2_PUMoriond17_13TeV_MINIAOD_amcatnlo-pythia8": {
+      "globalTag": "80X_mcRun2_asymptotic_2016_TrancheIV_v7"
+   }, 
+   "WJetsToLNu_RunIISummer16MiniAODv2_PUMoriond17_13TeV_MINIAOD_madgraph-pythia8": {
+      "globalTag": "80X_mcRun2_asymptotic_2016_TrancheIV_v7"
+   }, 
+   "WJetsToLNu_RunIISummer16MiniAODv2_PUMoriond17_13TeV_MINIAOD_madgraph-pythia8_ext2": {
+      "globalTag": "80X_mcRun2_asymptotic_2016_TrancheIV_v7"
+   }
+}
+I do not overwrite  /portal/ekpbms1/home/akhmet/workdir/CMSSW_8_0_25/src/Kappa/Skimming/data/datasets.json
+```
+You are warned, that the globalTag already exists and will be overwritten and the difference between the old and the new datasets are shown at the end. If you intend to keep the changes and add the to the input dataset, don't forget to use `--overwrite`.
+
+##Example 2##
+```bash
+python Kappa/Skimming/scripts/DatasetManager.py -i datasets.json --query '{"scenario" : "PUMoriond17", "process" : "WJetsToLNu"}' --print --printkeys "dbs,globalTag,xsec"
+```
+In this example the inclusive W + Jets datasets with the Moriond17 pile-up scenario are queried and for these datasets, the DAS name, the global Tag and the cross-section are printed out. The output reads similarly to:
+
+```bash
+Using input database at /portal/ekpbms1/home/akhmet/workdir/CMSSW_8_0_25/src/Kappa/Skimming/data/datasets.json
+only NEW:
+{}
+------------------
+only OLD:
+{}
+WJetsToLNu_RunIISummer16MiniAODv2_PUMoriond17_13TeV_MINIAOD_madgraph-pythia8_ext2
+dbs     :       /WJetsToLNu_TuneCUETP8M1_13TeV-madgraphMLM-pythia8/RunIISummer16MiniAODv2-PUMoriond17_80X_mcRun2_asymptotic_2016_TrancheIV_v6_ext2-v1/MINIAODSIM
+---------------------------------------------------------
+globalTag       :       80X_mcRun2_asymptotic_2016_TrancheIV_v7
+---------------------------------------------------------
+xsec    :       61526.7
+---------------------------------------------------------
+WJetsToLNu_RunIISummer16MiniAODv2_PUMoriond17_13TeV_MINIAOD_amcatnlo-pythia8
+dbs     :       /WJetsToLNu_TuneCUETP8M1_13TeV-amcatnloFXFX-pythia8/RunIISummer16MiniAODv2-PUMoriond17_80X_mcRun2_asymptotic_2016_TrancheIV_v6-v1/MINIAODSIM
+---------------------------------------------------------
+globalTag       :       80X_mcRun2_asymptotic_2016_TrancheIV_v7
+---------------------------------------------------------
+xsec    :       61526.7
+---------------------------------------------------------
+WJetsToLNu_RunIISummer16MiniAODv2_PUMoriond17_13TeV_MINIAOD_madgraph-pythia8
+dbs     :       /WJetsToLNu_TuneCUETP8M1_13TeV-madgraphMLM-pythia8/RunIISummer16MiniAODv2-PUMoriond17_80X_mcRun2_asymptotic_2016_TrancheIV_v6-v1/MINIAODSIM
+---------------------------------------------------------
+globalTag       :       80X_mcRun2_asymptotic_2016_TrancheIV_v7
+---------------------------------------------------------
+xsec    :       61526.7
+---------------------------------------------------------
+I do not overwrite  /portal/ekpbms1/home/akhmet/workdir/CMSSW_8_0_25/src/Kappa/Skimming/data/datasets.json
+```
+
 # Starting a Skim using Crab3
+Now you are familiar enough with the dataset management, so you can finally start a skim. 
 
 # Resubmission Strategies
 
