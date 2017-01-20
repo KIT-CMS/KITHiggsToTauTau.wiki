@@ -87,7 +87,7 @@ There are three possibilities to query the information on datasets:
 `--nicks`:
 `--query`:
 `--tag`:
-'--tagvalues':
+`--tagvalues`:
 
 In ordner to print the desired information on the queried datasets, you can use the following options:
 `--print`:
