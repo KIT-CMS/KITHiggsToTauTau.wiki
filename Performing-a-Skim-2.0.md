@@ -252,8 +252,29 @@ After the initialization step started with the command above the skim manager ch
 
 If you want to start a skim for a newly added dataset in the main database within the same skim campaign, make first sure, that the dataset fulfils your skim query (in the example above: `--tag "Moriond17" --tagvalues "MC_Summer16"`) and simply rerun the full command above. The grid-control configs of grid-control tasks in status `"INIT"` will be recreated again. If a grid-control working directory is still found for these tasks, you will be asked, whether you want to remove this directory.
 
-# Resubmission Strategies
+#Resubmission Strategies
+During a skimming campaign you will find out pretty fast, that almost nothing runs ideally and is finished by the first attempt. But don't give up! There are several strategies to restart the failing jobs and tasks depending on the type of the problems.
 
-# Creation of Filelists
+##Requested Memory Exceeded
+Most frequent and perhaps most annoying error is the famous error 50660 for the crab tasks - that's when your job exceeds the memory that is requested for it on the working node. Such errors mostly point to memory leaks in the code of the running software. The long term solution would be to solve such bugs - but you still want to get your skim done with the current set-up, whatever it costs. Therefore, you keep on resubmitting the failing jobs with a higher memory threshold. Within the skim manager, this can be done as follows:
+
+First, get the latest crab status for running tasks: 
+
+```bash
+ python Kappa/Skimming/higgsTauTau/SkimManager.py -i /portal/ekpbms1/home/akhmet/workdir/CMSSW_8_0_25/src/Kappa/Skimming/data/datasets.json --tag "Moriond17" --tagvalues "MC_Summer16" -w /portal/ekpbms1/home/akhmet/kappa_skim_workdir/MC_Summer16_version_10-01-2017/
+```
+After this, you resubmit the crab tasks which have failed jobs, increasing thereby the maximum memory given in MB:
+
+```bash
+ python Kappa/Skimming/higgsTauTau/SkimManager.py -i /portal/ekpbms1/home/akhmet/workdir/CMSSW_8_0_25/src/Kappa/Skimming/data/datasets.json --tag "Moriond17" --tagvalues "MC_Summer16" -w /portal/ekpbms1/home/akhmet/kappa_skim_workdir/MC_Summer16_version_10-01-2017/ --resubmit-with-options '{"maxmemory" : "6000"}'
+```
+Jobs with up to 10000 MB maximum memory still got slots where they can run with crab, so feel free to push the threshold further via trial and error and document the bigger threshold here in case of a success. As you can see, this is far above the guaranteed threshold of 2500 MB, which is taken as default in the skim [configuration](https://github.com/KappaAnalysis/Kappa/blob/dictchanges/Skimming/higgsTauTau/SkimManager.py#L287).
+
+
+
+##Requested Walltime Exceeded
+Th
+
+# Creation of File-lists
 
 # Status Summary for the Skim Manager
