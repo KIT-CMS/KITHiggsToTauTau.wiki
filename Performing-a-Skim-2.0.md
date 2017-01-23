@@ -270,10 +270,12 @@ After this, you resubmit the crab tasks which have failed jobs, increasing there
 ```
 Jobs with up to 10000 MB maximum memory still got slots where they can run with crab, so feel free to push the threshold further via trial and error and document the bigger threshold here in case of a success. As you can see, this is far above the guaranteed threshold of 2500 MB, which is taken as default in the skim [configuration](https://github.com/KappaAnalysis/Kappa/blob/dictchanges/Skimming/higgsTauTau/SkimManager.py#L287).
 
-
-
 ##Requested Walltime Exceeded
-Th
+The next possible standard error is that the processing of a jobs takes too long and the job is then aborted. This can happen if you have big input files and slow worker nodes for such a job. Just proceed a before - first status update, then crab resubmission - with changed options `--resubmit-with-options '{"maxjobruntime" : "1440"}'`. This corresponds to 24 hours, a reasonable walltime which is bigger than the default value.
+
+##Bad sites
+
+
 
 # Creation of File-lists
 
