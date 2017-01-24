@@ -8,15 +8,15 @@ The aim of the new workflow for the skimming is to reduce the amount of code and
 
 Three python files and one .json database are the starting point for the skimming.
 
-The main [**database**](https://github.com/KappaAnalysis/Kappa/blob/dictchanges/Skimming/data/datasets.json) contains the information on datasets which we want to use in our analysis. For each dataset, we store the information that can be derived from [DAS](https://cmsweb.cern.ch/das/) queries and from the dataset name itself to distinguish each dataset. This information is used to create unique nicknames for each dataset, which are used later in the analysis to apply dataset-dependent analysis steps.
+The main [**database**](https://github.com/KappaAnalysis/Kappa/blob/master/Skimming/data/datasets.json) contains the information on datasets which we want to use in our analysis. For each dataset, we store the information that can be derived from [DAS](https://cmsweb.cern.ch/das/) queries and from the dataset name itself to distinguish each dataset. This information is used to create unique nicknames for each dataset, which are used later in the analysis to apply dataset-dependent analysis steps.
 
 Additional information can also be added to each dataset, for example the cross-section of a process simulated in a MC dataset, the global tag which should be used to process the dataset with Kappa or additional skim-specific tags, e.g. a tag for the "Moriond17" skim.
 
-In the [**dataset helper**](https://github.com/KappaAnalysis/Kappa/blob/dictchanges/Skimming/python/datasetsHelperTwopz.py) all functionalities are implemented to manipulate the database, to query specific properties of the datasets that must fulfil desired constraints or to obtain the values of the asked properties for one or more datasets. 
+In the [**dataset helper**](https://github.com/KappaAnalysis/Kappa/blob/master/Skimming/python/datasetsHelperTwopz.py) all functionalities are implemented to manipulate the database, to query specific properties of the datasets that must fulfil desired constraints or to obtain the values of the asked properties for one or more datasets. 
 
-The [**dataset manager**](https://github.com/KappaAnalysis/Kappa/blob/dictchanges/Skimming/scripts/DatasetManager.py) is used to perform these database manipulations and to extend the database with new datasets. 
+The [**dataset manager**](https://github.com/KappaAnalysis/Kappa/blob/master/Skimming/scripts/DatasetManager.py) is used to perform these database manipulations and to extend the database with new datasets. 
 
-The [**skim manager**](https://github.com/KappaAnalysis/Kappa/blob/dictchanges/Skimming/higgsTauTau/SkimManager.py) is the main tool to perform a skim, starting with the definition of a skim database which is derived from the main database mentioned above, continuing with the submission of tasks to the grid and their maintenance (job status determination and resubmission requests) and finishing with creating the file lists for the successfully finished tasks which can by used in the further analysis steps.
+The [**skim manager**](https://github.com/KappaAnalysis/Kappa/blob/master/Skimming/higgsTauTau/SkimManager.py) is the main tool to perform a skim, starting with the definition of a skim database which is derived from the main database mentioned above, continuing with the submission of tasks to the grid and their maintenance (job status determination and resubmission requests) and finishing with creating the file lists for the successfully finished tasks which can by used in the further analysis steps.
 
 In the following chapters, the usage of these tools is explained in more detail.
 
@@ -232,13 +232,13 @@ During the skim initialization, crab tasks are created for each dataset with the
 
 The templates for the crab3 and grid-control configs are created by functions defined directly in the skim manager. This decision was made to have everything relevant for skimming in one place. Feel free to adapt the following functions in order to have grid submission configs suitable for your system:
 
-https://github.com/KappaAnalysis/Kappa/blob/dictchanges/Skimming/higgsTauTau/SkimManager.py#L75
+https://github.com/KappaAnalysis/Kappa/blob/master/Skimming/higgsTauTau/SkimManager.py#L75
 
-https://github.com/KappaAnalysis/Kappa/blob/dictchanges/Skimming/higgsTauTau/SkimManager.py#L233
+https://github.com/KappaAnalysis/Kappa/blob/master/Skimming/higgsTauTau/SkimManager.py#L233
 
-https://github.com/KappaAnalysis/Kappa/blob/dictchanges/Skimming/higgsTauTau/SkimManager.py#L277
+https://github.com/KappaAnalysis/Kappa/blob/master/Skimming/higgsTauTau/SkimManager.py#L277
 
-https://github.com/KappaAnalysis/Kappa/blob/dictchanges/Skimming/higgsTauTau/SkimManager.py#L296
+https://github.com/KappaAnalysis/Kappa/blob/master/Skimming/higgsTauTau/SkimManager.py#L296
 
 As a guideline for crab3 configs, you can read the following twiki:
 
@@ -254,7 +254,11 @@ If you want to start a skim for a newly added dataset in the main database withi
 
 ##Skim Database
 
-All information relevant during the skim is stored in a database derived from the main database, called `skim_dataset.json`. Additionally to the information stored in the main database the current skim status is stored for each dataset corresponding to two dictionary keys `"SKIM_STATUS"` for crab task and `"GCSKIM_STATUS"` for the grid-control task.
+All information relevant during the skim is stored in a database derived from the main database, called `skim_dataset.json`.
+
+Additionally to the information stored in the main database the current skim status is stored for each dataset corresponding to two dictionary keys `"SKIM_STATUS"` for crab task and `"GCSKIM_STATUS"` for the grid-control task.
+
+Further supplementary information is the dictionary output given by the `crab status` command. From this information, 
 
 #Resubmission Strategies
 During a skimming campaign you will find out pretty fast, that almost nothing runs ideally and is finished by the first attempt. But don't give up! There are several strategies to restart the failing jobs and tasks depending on the type of the problems.
@@ -273,13 +277,13 @@ After this, you resubmit the crab tasks which have failed jobs, increasing there
  python Kappa/Skimming/higgsTauTau/SkimManager.py -i /portal/ekpbms1/home/akhmet/workdir/CMSSW_8_0_25/src/Kappa/Skimming/data/datasets.json --tag "Moriond17" --tagvalues "MC_Summer16" -w /portal/ekpbms1/home/akhmet/kappa_skim_workdir/MC_Summer16_version_10-01-2017/ --resubmit-with-options '{"maxmemory" : "6000"}'
 ```
 
-Jobs with up to 10000 MB maximum memory still got slots where they can run with crab, so feel free to push the threshold further via trial and error and document the bigger threshold here in case of a success. As you can see, this is far above the guaranteed threshold of 2500 MB, which is taken as default in the skim [configuration](https://github.com/KappaAnalysis/Kappa/blob/dictchanges/Skimming/higgsTauTau/SkimManager.py#L287).
+Jobs with up to 10000 MB maximum memory still got slots where they can run with crab, so feel free to push the threshold further via trial and error and document the bigger threshold here in case of a success. As you can see, this is far above the guaranteed threshold of 2500 MB, which is taken as default in the skim [configuration](https://github.com/KappaAnalysis/Kappa/blob/master/Skimming/higgsTauTau/SkimManager.py#L287).
 
 ##Requested Walltime Exceeded
 The next possible standard error is that the processing of a jobs takes too long and the job is then aborted. This can happen if you have big input files and slow worker nodes for such a job. Just proceed a before - first status update, then crab resubmission - with changed options `--resubmit-with-options '{"maxjobruntime" : "1440"}'`. This corresponds to 24 hours, a reasonable walltime which is bigger than the default value.
 
 ##Bad Sites
-Sometimes, also the sites you send your jobs to can have a bad day, for example because they're overloaded. You can blacklist these sites for this period of time with a corresponding option for the resubmission, e.g. `--resubmit-with-options '{"siteblacklist" : "T3_FR_IPNL,T3_US_UCR,T2_BR_SPRACE,T1_RU_*,T2_RU_*,T3_US_UMiss"}'`. If you find out, that a site is **permanently** bad, feel free to add it to the default [blacklist](https://github.com/KappaAnalysis/Kappa/blob/dictchanges/Skimming/higgsTauTau/SkimManager.py#L289) in order to profit from this in future skimming campaigns. To have an overview over the failing jobs on such sites, search for your crab tasks on the [task monitoring](http://dashb-cms-job.cern.ch/dashboard/templates/task-analysis/#user=default&refresh=0&table=Mains&p=1&records=25&activemenu=2&pattern=&task=&from=&till=&timerange=lastWeek) website.
+Sometimes, also the sites you send your jobs to can have a bad day, for example because they're overloaded. You can blacklist these sites for this period of time with a corresponding option for the resubmission, e.g. `--resubmit-with-options '{"siteblacklist" : "T3_FR_IPNL,T3_US_UCR,T2_BR_SPRACE,T1_RU_*,T2_RU_*,T3_US_UMiss"}'`. If you find out, that a site is **permanently** bad, feel free to add it to the default [blacklist](https://github.com/KappaAnalysis/Kappa/blob/master/Skimming/higgsTauTau/SkimManager.py#L289) in order to profit from this in future skimming campaigns. To have an overview over the failing jobs on such sites, search for your crab tasks on the [task monitoring](http://dashb-cms-job.cern.ch/dashboard/templates/task-analysis/#user=default&refresh=0&table=Mains&p=1&records=25&activemenu=2&pattern=&task=&from=&till=&timerange=lastWeek) website.
 
 All crab resubmit options discussed so far are processed as a dictionary and therefore you can combine them. For example you want to increase both the memory and the walltime thresholds for the next resubmission. Then use: `--resubmit-with-options '{"maxmemory" : "6000", "maxjobruntime" : "1440"}'`.
 
