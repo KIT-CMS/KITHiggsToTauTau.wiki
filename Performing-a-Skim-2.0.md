@@ -289,7 +289,16 @@ Sometimes you have to resubmit a crab task very often. Then you can think about 
 ```bash
  python Kappa/Skimming/higgsTauTau/SkimManager.py -i /portal/ekpbms1/home/akhmet/workdir/CMSSW_8_0_25/src/Kappa/Skimming/data/datasets.json --tag "Moriond17" --tagvalues "MC_Summer16" -w /portal/ekpbms1/home/akhmet/kappa_skim_workdir/MC_Summer16_version_10-01-2017/ --resubmit-with-gc
 ```
-A shell script named `while.sh` will be created in your current directory, which runs grid-control for all tasks to be submitted in a while loop. This loop can be interrupted by removing `.lock` file from the directory, where `while.sh` is executed. Using this shell script allows you to monitor several grid-control tasks in one bash shell. 
+A shell script named `while.sh` will be created in your current directory, which runs grid-control for all tasks to be submitted in a while loop. This loop can be interrupted by removing `.lock` file from the directory, where `while.sh` is executed. Using this shell script allows you to monitor several grid-control tasks in one bash shell.
+
+If you open the `while.sh` you can see which configs are currently running. It's intended, that the grid-control configs are modified by hand to improve the submission to the batch system you use. You are advised to changed the low default value of the `in flight` option from 50 to a desired value in case your batch system and the storage site you use allow this.
+
+To update the status of the grid-control tasks in the skim database you can perform the following command:
+
+```bash
+ python Kappa/Skimming/higgsTauTau/SkimManager.py -i /portal/ekpbms1/home/akhmet/workdir/CMSSW_8_0_25/src/Kappa/Skimming/data/datasets.json --tag "Moriond17" --tagvalues "MC_Summer16" -w /portal/ekpbms1/home/akhmet/kappa_skim_workdir/MC_Summer16_version_10-01-2017/ --status-gc
+```
+The status 
 
 # Creation of File-lists
 
