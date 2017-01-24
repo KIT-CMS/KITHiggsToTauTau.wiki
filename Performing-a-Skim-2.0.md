@@ -342,4 +342,5 @@ If you wish, you can also create a collection file, where the various file-lists
 
 Now everything is ready for an Artus run. 
 
-# Status Summary for the Skim Manager
+# Summary for the Skim Manager
+At the end of this tutorial a summary diagram is presented for the skim manager. Enjoy it ;)
