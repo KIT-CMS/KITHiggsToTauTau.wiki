@@ -272,6 +272,7 @@ After this, you resubmit the crab tasks which have failed jobs, increasing there
 ```bash
  python Kappa/Skimming/higgsTauTau/SkimManager.py -i /portal/ekpbms1/home/akhmet/workdir/CMSSW_8_0_25/src/Kappa/Skimming/data/datasets.json --tag "Moriond17" --tagvalues "MC_Summer16" -w /portal/ekpbms1/home/akhmet/kappa_skim_workdir/MC_Summer16_version_10-01-2017/ --resubmit-with-options '{"maxmemory" : "6000"}'
 ```
+
 Jobs with up to 10000 MB maximum memory still got slots where they can run with crab, so feel free to push the threshold further via trial and error and document the bigger threshold here in case of a success. As you can see, this is far above the guaranteed threshold of 2500 MB, which is taken as default in the skim [configuration](https://github.com/KappaAnalysis/Kappa/blob/dictchanges/Skimming/higgsTauTau/SkimManager.py#L287).
 
 ##Requested Walltime Exceeded
@@ -283,7 +284,12 @@ Sometimes, also the sites you send your jobs to can have a bad day, for example 
 All crab resubmit options discussed so far are processed as a dictionary and therefore you can combine them. For example you want to increase both the memory and the walltime thresholds for the next resubmission. Then use: `--resubmit-with-options '{"maxmemory" : "6000", "maxjobruntime" : "1440"}'`.
 
 ##Resubmission with grid-control
-Sometimes you have to resubmit a crab task very often. Then you can think about a resubmit of the still running tasks with grid-control, that will run in parallel.
+Sometimes you have to resubmit a crab task very often. Then you can think about a resubmit of the still running tasks with grid-control, that will run in parallel. To prepare the grid-control resubmission, execute the following command:
+
+```bash
+ python Kappa/Skimming/higgsTauTau/SkimManager.py -i /portal/ekpbms1/home/akhmet/workdir/CMSSW_8_0_25/src/Kappa/Skimming/data/datasets.json --tag "Moriond17" --tagvalues "MC_Summer16" -w /portal/ekpbms1/home/akhmet/kappa_skim_workdir/MC_Summer16_version_10-01-2017/ --resubmit-with-gc
+```
+A shell script named `while.sh` will be created in your current directory, which runs grid-control for all tasks to be submitted in a while loop. This loop can be interrupted by removing `.lock` file from the directory, where `while.sh` is executed. Using this shell script allows you to monitor several grid-control tasks in one bash shell. 
 
 # Creation of File-lists
 
