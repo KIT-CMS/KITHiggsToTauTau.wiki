@@ -291,14 +291,14 @@ Sometimes you have to resubmit a crab task very often. Then you can think about 
 ```
 A shell script named `while.sh` will be created in your current directory, which runs grid-control for all tasks to be submitted in a while loop. This loop can be interrupted by removing `.lock` file from the directory, where `while.sh` is executed. Using this shell script allows you to monitor several grid-control tasks in one bash shell.
 
-If you open the `while.sh` you can see which configs are currently running. It's intended, that the individual grid-control configs are modified and maintained manually to improve the submission to the batch system you use. You are advised to changed the low default value of the `in flight` option from 50 to a desired value in case your batch system and the storage site you use allow this. The management of the individual grid-control tasks is left to the user, so please get familiar with useful grid-control commands and configurations. Similarly to the crab tasks, you can change the memory and the wall time in the config and then resubmit the failing jobs for example via the `--reset FAILED` option of the grid-control executable. To be on the safe side, stop right before this the `while.sh` shell script. 
+If you open the `while.sh` script you can see which configs are currently running. It's intended, that the individual grid-control configs are modified and maintained manually to improve the submission to the batch system you use. You are advised to changed the low default value of the `in flight` option from 50 to a desired value in case your batch system and the storage site you use allow this. The management of the individual grid-control tasks is left to the user, so please get familiar with useful grid-control commands and configurations. Similarly to the crab tasks, you can change the memory and the wall time in the config and then resubmit the failing jobs for example via the `--reset FAILED` option of the grid-control executable. To be on the safe side, stop right before this the `while.sh` shell script. 
 
 To update the status of the grid-control tasks in the skim database you can perform the following command:
 
 ```bash
  python Kappa/Skimming/higgsTauTau/SkimManager.py -i /portal/ekpbms1/home/akhmet/workdir/CMSSW_8_0_25/src/Kappa/Skimming/data/datasets.json --tag "Moriond17" --tagvalues "MC_Summer16" -w /portal/ekpbms1/home/akhmet/kappa_skim_workdir/MC_Summer16_version_10-01-2017/ --status-gc
 ```
-The status 
+After a status update you may have some grid-control tasks, which are completed. Then you can stop the `while.sh` script, rerun the grid-control resubmission command and update in that way the `while.sh` script, which then will have a reduced amount of grid-control tasks left. Then restart the script and you will notice, that the successfully finished tasks aren't monitored anymore.
 
 # Creation of File-lists
 
