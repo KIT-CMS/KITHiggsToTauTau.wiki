@@ -254,7 +254,7 @@ If you want to start a skim for a newly added dataset in the main database withi
 
 ##Skim Database
 
-TODO
+All information relevant during the skim is stored in a database derived from the main database, called `skim_dataset.json`. Additionally to the information stored in the main database the current skim status is stored for each dataset corresponding to two dictionary keys `"SKIM_STATUS"` for crab task and `"GCSKIM_STATUS"` for the grid-control task.
 
 #Resubmission Strategies
 During a skimming campaign you will find out pretty fast, that almost nothing runs ideally and is finished by the first attempt. But don't give up! There are several strategies to restart the failing jobs and tasks depending on the type of the problems.
