@@ -283,6 +283,7 @@ Sometimes, also the sites you send your jobs to can have a bad day, for example 
 All crab resubmit options discussed so far are processed as a dictionary and therefore you can combine them. For example you want to increase both the memory and the walltime thresholds for the next resubmission. Then use: `--resubmit-with-options '{"maxmemory" : "6000", "maxjobruntime" : "1440"}'`.
 
 ##Resubmission with grid-control
+Sometimes you have to resubmit a crab task very often. Then you can think about a resubmit of the still running tasks with grid-control, that will run in parallel.
 
 # Creation of File-lists
 
