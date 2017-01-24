@@ -256,7 +256,7 @@ If you want to start a skim for a newly added dataset in the main database withi
 
 All information relevant during the skim is stored in a database derived from the main database, called `skim_dataset.json`.
 
-Additionally to the information stored in the main database the current skim status is stored for each dataset corresponding to two dictionary keys `"SKIM_STATUS"` for crab task and `"GCSKIM_STATUS"` for the grid-control task.
+Additionally to the information stored in the main database the current skim status is stored for each dataset corresponding to two dictionary keys `"SKIM_STATUS"` for the crab task and `"GCSKIM_STATUS"` for the grid-control task.
 
 Further supplementary information is the dictionary output given by the `crab status` command. From this information the tasks that must be resubmitted are determined, the status delivered by crab is read out and the percentage of jobs done within a crab task is calculated.
 
