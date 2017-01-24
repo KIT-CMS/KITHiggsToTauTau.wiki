@@ -321,4 +321,25 @@ For now, you receive always at first the crab file-list and only for the case, t
 
 After a file-list is created for a certain dataset, the status of the task (grid-control or crab) is set to `"LISTED"`. This dataset is then excluded from a repeated file-list creation. In case you want to create a file-list from scratch, just use the option `--reset-filelist` just before executing the command above.
 
+All file-lists are copied to the following folder:
+
+`$CMSSW_BASE/src/Kappa/Skimming/data/<name-of-your-skim-directory>` 
+
+After the skim is completely finished, you can copy the folder with the file-lists into the KITHiggsToTauTau repository with a changed folder name and structure if you wish. Choose there meaningful names! The main folder for the file-lists in this repository reads:
+
+`$CMSSW_BASE/src/HiggsAnalysis/KITHiggsToTauTau/data/Samples/`
+
+Then you can update or add new "recent" symlinks to you file-lists by importing them with the following command:
+
+```bash
+cd $CMSSW_BASE/src/HiggsAnalysis/KITHiggsToTauTau/data/Samples/
+createInputFilelists.py --if 2017/ -s . -d "19.01.2017"
+cd -
+```
+In this example, for all file-lists contained in the folder 2017 symlinks are created or updated in case they already exist. The options `-s` and `-d` are used here only as dummy options, the import option is `--if`.
+
+If you wish, you can also create a collection file, where the various file-lists needed for a certain analysis, e.g. SM HTT, are listed.
+
+Now everything is ready for an Artus run. 
+
 # Status Summary for the Skim Manager
