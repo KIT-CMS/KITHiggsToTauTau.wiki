@@ -344,4 +344,4 @@ Now everything is ready for an Artus run.
 
 # Summary for the Skim Manager
 At the end of this tutorial a summary diagram is presented for the skim manager. Enjoy it ;)
-![Skim Manager Workflow](plots/SkimManagerWorkflow.pdf)
+![Skim Manager Workflow](plots/SkimManagerWorkflow.png)
