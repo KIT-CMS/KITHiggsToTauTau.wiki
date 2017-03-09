@@ -221,12 +221,14 @@ export PATH=$PATH:$CMSSW_BASE/src/grid-control:$CMSSW_BASE/src/grid-control/scri
 ```
 Make sure, that your VOMS proxy is valid (check with `voms-proxy-info`) and initialize it with `voms-proxy-init` if needed. The variable `$X509_USER_PROXY` should be set to the right path.
 
-Secondly, you should create a skimming working directory with `mkdir <path-to-your-skimming-workdir>`. Please choose a meaningful name for this directory to be able to find it later easily, e.g. "MC_Summer16_version_10-01-2017". This directory is used to save all information relevant for the skim (crab3 task folders, grid-control configs, grid-control workdirs, skim database, ...) and should be passed to the skim manager via the option `-w`.
+The path to the basic working directory for all your different skims can be stored in the environment variable `SKIM_WORK_BASE`. If it is not set, the path is chosen depending on the machine you are using. For the ekpbms1 machine at KIT, it's for example `portal/ekpbms1/home/<your-user-name>/kappa_skim_workdir/`. If you wish to have a different basic working directory, specify `SKIM_WORK_BASE` in your .bashrc. 
+
+In this basic directory, you should create a skimming working directory for the certain skim you want to perform with `mkdir <path-to-your-skimming-workdir>` before starting the Skim Manager. Please choose a meaningful name for this directory to be able to find it later easily, e.g. "MC_Summer16_version_10-01-2017". This directory name is used to save all information relevant for the skim (crab3 task folders, grid-control configs, grid-control workdirs, skim database, ...) and should be passed to the skim manager via the option `-w`. You can pass the name of the directory (`MC_Summer16_version_10-01-2017`) or its full path (`portal/ekpbms1/home/<your-user-name>/kappa_skim_workdir/MC_Summer16_version_10-01-2017`).
 
 Since you want to skim only a subset of the datasets stored in the main database (used as input database via `-i`), you are strongly advised to choose the appropriate subset with a corresponding query, e.g. a certain tag and a certain tagvalue. As soon as you are sure about your query (test it with the dataset manager first), you can initialize a skim with a command similar to the following:
 
 ```bash
- python Kappa/Skimming/higgsTauTau/SkimManager.py -i /portal/ekpbms1/home/akhmet/workdir/CMSSW_8_0_25/src/Kappa/Skimming/data/datasets.json --tag "Moriond17" --tagvalues "MC_Summer16" -w /portal/ekpbms1/home/akhmet/kappa_skim_workdir/MC_Summer16_version_10-01-2017/ --init
+ python Kappa/Skimming/higgsTauTau/SkimManager.py -i /portal/ekpbms1/home/akhmet/workdir/CMSSW_8_0_25/src/Kappa/Skimming/data/datasets.json --tag "Moriond17" --tagvalues "MC_Summer16" -w /portal/ekpbms1/home/akhmet/kappa_skim_workdir/MC_Summer16_version_10-01-2017 --init
 ```
 During the skim initialization, crab tasks are created for each dataset with the folder syntax `crab_<dataset_nickname>` in the skimming directory. Additionally, grid-control configs are created in case you want to resubmit some of the tasks in parallel with grid-control (see next chapter). They are put into the `gc_cfg` folder in your skimming directory. After the initialization, the skim status for both crab3 and grid-control is set to `"INIT"`.
 
