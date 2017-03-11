@@ -1,4 +1,7 @@
-The following code fragments are meant as examples. All scripts offer meaningfull help via `-h/--help` (or sometimes without arguments). Checkout recipe for skimming can be found under [Skimming](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Skimming) section. 
+# Introduction
+The following code fragments are meant as examples. All scripts offer meaningfull help via `-h/--help` (or sometimes without arguments). Checkout recipe for skimming can be found under [Skimming](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Skimming) section.
+
+First, examples are given how to test the skimming configuration on single files of data and MC samples. These examples can be run locally in your working directory. This is useful, since you can figure out this way, whether the skim will run properly. After this, you will learn how to manage existing and new datasets needed for your analysis. The relevant information on these datasets is stored in a database. Finally, instructions are given for a large-scale skim, since an analysis might need about 100 different datasets as input. These skims must be performed with grid-submission tools to be able to run the same task on several files in parallel.
 
 # New Datasets
 
