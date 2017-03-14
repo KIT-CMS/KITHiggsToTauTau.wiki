@@ -304,20 +304,20 @@ If you want to start a skim for a newly added dataset in the main database withi
 
 ### CMSSW_7_6_3 Fall15 Data
 ```bash
-mkdir $SKIM_WORKING_BASE/Fall15_Data
+mkdir $SKIM_WORK_BASE/Fall15_Data
 cd $CMSSW_BASE/src
 python Kappa/Skimming/higgsTauTau/SkimManager.py -i Kappa/Skimming/data/datasets.json --tag "Fall15" --tagvalues "Skim_Fall15_Data" -w Fall15_Data --init
 ```
 ### CMSSW_7_6_3 Fall15 MC Background
 ```bash
-mkdir $SKIM_WORKING_BASE/Fall15_MC_BG
+mkdir $SKIM_WORK_BASE/Fall15_MC_BG
 cd $CMSSW_BASE/src
 python Kappa/Skimming/higgsTauTau/SkimManager.py -i Kappa/Skimming/data/datasets.json --tag "Fall15" --tagvalues "Skim_Fall15_MC_BG" -w Fall15_MC_BG --init
 ```
 
 ### CMSSW_7_6_3 Fall15 MC Signal
 ```bash
-mkdir $SKIM_WORKING_BASE/Fall15_MC_Signal
+mkdir $SKIM_WORK_BASE/Fall15_MC_Signal
 cd $CMSSW_BASE/src
 python Kappa/Skimming/higgsTauTau/SkimManager.py -i Kappa/Skimming/data/datasets.json --tag "Fall15" --tagvalues "Skim_Fall15_MC_Signal" -w Fall15_MC_Signal --init
 ```
