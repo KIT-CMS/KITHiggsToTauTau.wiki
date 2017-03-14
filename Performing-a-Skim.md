@@ -50,7 +50,7 @@ HiggsToTauTauAnalysis.py -i <path/to/kappaTuple.root> --nick <nickname> ...
 ```
 It is essential to specify `--nick` here, as the nickname will not be found, because it is by default parsed from the filename, and a wrong Artus configuration might be picked up. Also note, that the executable `HiggsToTauTauAnalysis.py` is not available in the [skimming setup](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Skimming). Make sure, that you use the same Kappa version in the [analysis setup](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Analysis), that you used for producing the skim `kappaTuple.root` and that it is correctly compiled (using `make -BC $CMSSW_BASE/src/Kappa/Dataformats/test`).
 
-#Scripts and Code to Use
+# Scripts and Code to Use
 
 Three python files and one .json database are the starting point for the skimming.
 
@@ -149,7 +149,7 @@ Up to now you know how to query the desired datasets. In order to print the desi
 
 In the following, some examples are provided which combine the usage of the presented options of the dataset manager.
 
-##Example 1##
+## Example 1
 ```bash
 python Kappa/Skimming/scripts/DatasetManager.py -i datasets.json --nicks "WJetsToLNu.*RunIISummer16" --addentry '{"globalTag" : "80X_mcRun2_asymptotic_2016_TrancheIV_v6"}' --addtag "testTag" --addtagvalues "testTagVal_1,testTagVal_2"
 ```
@@ -210,7 +210,7 @@ I do not overwrite  /portal/ekpbms1/home/akhmet/workdir/CMSSW_8_0_25/src/Kappa/S
 ```
 You are warned, that the globalTag already exists and will be overwritten and the difference between the old and the new datasets are shown at the end. If you intend to keep the changes and add them to the input dataset, don't forget to use `--overwrite`.
 
-##Example 2##
+## Example 2
 ```bash
 python Kappa/Skimming/scripts/DatasetManager.py -i datasets.json --query '{"scenario" : "PUMoriond17", "process" : "WJetsToLNu"}' --print --printkeys "dbs,globalTag,xsec"
 ```
@@ -300,15 +300,29 @@ After the initialization step started with the command above the skim manager ch
 
 If you want to start a skim for a newly added dataset in the main database within the same skim campaign, make first sure, that the dataset fulfils your skim query (in the example above: `--tag "Moriond17" --tagvalues "MC_Summer16"`) and simply rerun the full command above. The grid-control configs of grid-control tasks in status `"INIT"` will be recreated again. If a grid-control working directory is still found for these tasks, you will be asked, whether you want to remove this directory.
 
-##Examples for currently supported analyses
-**CMSSW_7_6_3 Fall15 Data**
+## Examples for currently supported analyses
+
+### CMSSW_7_6_3 Fall15 Data
 ```bash
 mkdir $SKIM_WORKING_BASE/Fall15_Data
 cd $CMSSW_BASE/src
 python Kappa/Skimming/higgsTauTau/SkimManager.py -i Kappa/Skimming/data/datasets.json --tag "Fall15" --tagvalues "Skim_Fall15_Data" -w Fall15_Data --init
 ```
+### CMSSW_7_6_3 Fall15 MC Background
+```bash
+mkdir $SKIM_WORKING_BASE/Fall15_MC_BG
+cd $CMSSW_BASE/src
+python Kappa/Skimming/higgsTauTau/SkimManager.py -i Kappa/Skimming/data/datasets.json --tag "Fall15" --tagvalues "Skim_Fall15_MC_BG" -w Fall15_MC_BG --init
+```
 
-##Skim Database
+### CMSSW_7_6_3 Fall15 MC Signal
+```bash
+mkdir $SKIM_WORKING_BASE/Fall15_MC_Signal
+cd $CMSSW_BASE/src
+python Kappa/Skimming/higgsTauTau/SkimManager.py -i Kappa/Skimming/data/datasets.json --tag "Fall15" --tagvalues "Skim_Fall15_MC_Signal" -w Fall15_MC_Signal --init
+```
+
+## Skim Database
 
 All information relevant during the skim is stored in a database derived from the main database, called `skim_dataset.json`.
 
@@ -318,10 +332,10 @@ Further supplementary information is the dictionary output given by the `crab st
 
 You are encouraged to get familiar with the skim database, since you have to make changes in this database by hand in some cases.
 
-#Resubmission Strategies
+# Resubmission Strategies
 During a skimming campaign you will find out pretty fast, that almost nothing runs ideally and is finished by the first attempt. But don't give up! There are several strategies to restart the failing jobs and tasks depending on the type of the problems.
 
-##Requested Memory Exceeded
+## Requested Memory Exceeded
 Most frequent and perhaps most annoying error is the famous error 50660 for the crab tasks - that's when your job exceeds the memory that is requested for it on the working node. Such errors mostly point to memory leaks in the code of the running software. The long term solution would be to solve such bugs - but you still want to get your skim done with the current set-up, whatever it costs. Therefore, you keep on resubmitting the failing jobs with a higher memory threshold. Within the skim manager, this can be done as follows:
 
 First, get the latest crab status for running tasks: 
@@ -337,10 +351,10 @@ After this, you resubmit the crab tasks which have failed jobs, increasing there
 
 Jobs with up to 10000 MB maximum memory still got slots where they can run with crab, so feel free to push the threshold further via trial and error and document the bigger threshold here in case of a success. As you can see, this is far above the guaranteed threshold of 2500 MB, which is taken as default in the skim [configuration](https://github.com/KappaAnalysis/Kappa/blob/master/Skimming/higgsTauTau/SkimManager.py#L287).
 
-##Requested Walltime Exceeded
+## Requested Walltime Exceeded
 The next possible standard error is that the processing of a jobs takes too long and the job is then aborted. This can happen if you have big input files and slow worker nodes for such a job. Just proceed a before - first status update, then crab resubmission - with changed options `--resubmit-with-options '{"maxjobruntime" : "1440"}'`. This corresponds to 24 hours, a reasonable walltime which is bigger than the default value.
 
-##Bad Sites
+## Bad Sites
 Sometimes, also the sites you send your jobs to can have a bad day, for example because they're overloaded. You can blacklist these sites for this period of time with a corresponding option for the resubmission, e.g. `--resubmit-with-options '{"siteblacklist" : "T3_FR_IPNL,T3_US_UCR,T2_BR_SPRACE,T1_RU_*,T2_RU_*,T3_US_UMiss"}'`. If you find out, that a site is **permanently** bad, feel free to add it to the default [blacklist](https://github.com/KappaAnalysis/Kappa/blob/master/Skimming/higgsTauTau/SkimManager.py#L289) in order to profit from this in future skimming campaigns. To have an overview over the failing jobs on such sites, search for your crab tasks on the [task monitoring](http://dashb-cms-job.cern.ch/dashboard/templates/task-analysis/#user=default&refresh=0&table=Mains&p=1&records=25&activemenu=2&pattern=&task=&from=&till=&timerange=lastWeek) website.
 
 All crab resubmit options discussed so far are processed as a dictionary and therefore you can combine them. For example you want to increase both the memory and the walltime thresholds for the next resubmission. Then use: `--resubmit-with-options '{"maxmemory" : "6000", "maxjobruntime" : "1440"}'`.
