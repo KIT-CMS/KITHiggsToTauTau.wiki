@@ -321,6 +321,15 @@ mkdir $SKIM_WORK_BASE/Fall15_MC_Signal
 cd $CMSSW_BASE/src
 python Kappa/Skimming/higgsTauTau/SkimManager.py -i Kappa/Skimming/data/datasets.json --tag "Fall15" --tagvalues "Skim_Fall15_MC_Signal" -w Fall15_MC_Signal --init
 ```
+### CMSSW_8_0_26_patch1 Moriond17 MC SM and MSSM Signal
+```bash
+mkdir $SKIM_WORK_BASE/Moriond17_MC_Signal
+cd $CMSSW_BASE/src
+python Kappa/Skimming/higgsTauTau/SkimManager.py -i Kappa/Skimming/data/datasets.json --tag "Moriond17" --tagvalues "Skim_Moriond17_MC_Signal" -w Moriond17_MC_Signal --init
+```
+### CMSSW_8_0_26_patch1 Moriond17 MC Background
+### CMSSW_8_0_26_patch1 Moriond17 Data re-Reco
+### CMSSW_8_0_26_patch1 Moriond17 Data re-MiniAOD
 
 ## Skim Database
 
