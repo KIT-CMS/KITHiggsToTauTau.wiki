@@ -195,5 +195,9 @@ sudo ~/bin/mount_remote_drive
 ```
 in your terminal.
 Find your remote drive in the Finder and add it to the sidebar. 
- - Please note: When you reboot your Mac, you need to mount the folder again. 
-
+ - Please note: When you reboot your Mac, you need to mount the folder again.
+ - Sometimes it is necessary to unmount the folder to be able to mount it again. For this you can add 
+```
+sudo umount /Volumes/SomeNiceName
+```
+in your script at the beginning. This will unmount and mount your drive each time you call the script.
