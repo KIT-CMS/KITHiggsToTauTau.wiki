@@ -161,3 +161,38 @@ ssh://<user>@<remote machine>:/<path>
 ssh://<host alias from SSH config>
 ```
 Then create a bookmark and you can easily edit your files with your favourite local and graphical editor.
+
+# Access to Remote Directories in Finder
+In order to mount a remote folder on your Mac, you need to install
+OSXFuse and
+sshfs
+at first. Both programmes can be downloaded here: 
+```
+https://osxfuse.github.io/
+```
+Create a small script
+```
+vim ~/bin/mount_remote_drive
+```
+in your ~/bin/ directory on your Mac.
+```
+# give your drive a nice name and location
+mkdir /Volumes/SomeNiceName
+
+#mount it
+sshfs -o volname=SomeNiceName -o follow_symlinks -o allow_other,defer_permissions,IdentityFile=~/.ssh/id_rsa <user>@remotehost.com:/full/path/to/your/home_directory/ /Volumes/SomeNiceName
+```
+After that you need to chmod -x the file to make it an executable.
+```
+-o volname: specifies the name  of the remote drive in your Finder.
+-o follow_symlinks: Enables you to use symlinks created on the remote machine.
+-o IdentityFile identifies you with your public rsa key.  
+```
+In order to mount the remote drive you now simply have to typ
+```
+sudo ~/bin/mount_remote_drive
+```
+in your terminal.
+Find your remote drive in the Finder and add it to the sidebar. 
+Please note: When you reboot your Mac, you need to mount the folder again. 
+
