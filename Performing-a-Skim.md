@@ -247,8 +247,10 @@ xsec    :       61526.7
 I do not overwrite  /portal/ekpbms1/home/akhmet/workdir/CMSSW_8_0_25/src/Kappa/Skimming/data/datasets.json
 ```
 
-# Starting a Skim
-Now you are familiar enough with the dataset management, so you are finally able to start a skim. Following preparations should be done:
+# Doing a Skim
+Now you are familiar enough with the dataset management, so you are finally able to start a skim. Some preparation needs to be done before actually starting.
+
+## Preparations for skim
 
 At first, the tools needed for grid submissions must be prepared. For crab3, source the following working version:
 
@@ -271,11 +273,15 @@ The path to the basic working directory for all your different skims can be stor
 
 In this basic directory, you should create a skimming working directory for the certain skim you want to perform with `mkdir <path-to-your-skimming-workdir>` before starting the Skim Manager. Please choose a meaningful name for this directory to be able to find it later easily, e.g. "MC_Summer16_version_10-01-2017". This directory name is used to save all information relevant for the skim (crab3 task folders, grid-control configs, grid-control workdirs, skim database, ...) and should be passed to the skim manager via the option `-w`. You can pass the name of the directory (`MC_Summer16_version_10-01-2017`) or its full path (`/portal/ekpbms1/home/<your-user-name>/kappa_skim_workdir/MC_Summer16_version_10-01-2017`).
 
-Since you want to skim only a subset of the datasets stored in the main database (used as input database via `-i`), you are strongly advised to choose the appropriate subset with a corresponding query, e.g. a certain tag and a certain tagvalue. As soon as you are sure about your query (test it with the dataset manager first), you can initialize a skim with a command similar to the following:
+## Starting a Skim
+
+Finally you can start! Since you want to skim only a subset of the datasets stored in the main database (used as input database via `-i`), you are strongly advised to choose the appropriate subset with a corresponding query, e.g. a certain tag and a certain tagvalue. As soon as you are sure about your query (test it with the dataset manager first), you can initialize a skim with a command similar to the following:
 
 ```bash
  python Kappa/Skimming/higgsTauTau/SkimManager.py -i /portal/ekpbms1/home/akhmet/workdir/CMSSW_8_0_25/src/Kappa/Skimming/data/datasets.json --tag "Moriond17" --tagvalues "MC_Summer16" -w /portal/ekpbms1/home/akhmet/kappa_skim_workdir/MC_Summer16_version_10-01-2017 --init
 ```
+In case you are working on the NAF, you need to specify the backend you are using, by adding the option `-b naf` at the above command.
+
 During the skim initialization, crab tasks are created for each dataset with the folder syntax `crab_<dataset_nickname>` in the skimming directory. Additionally, grid-control configs are created in case you want to resubmit some of the tasks in parallel with grid-control (see next chapter). They are put into the `gc_cfg` folder in your skimming directory. After the initialization, the skim status for both crab3 and grid-control is set to `"INIT"`.
 
 The templates for the crab3 and grid-control configs are created by functions defined directly in the skim manager. This decision was made to have everything relevant for skimming in one place. Feel free to adapt the following functions in order to have grid submission configs suitable for your system:
@@ -375,7 +381,7 @@ After this, you resubmit the crab tasks which have failed jobs, increasing there
 Jobs with up to 10000 MB maximum memory still got slots where they can run with crab, so feel free to push the threshold further via trial and error and document the bigger threshold here in case of a success. As you can see, this is far above the guaranteed threshold of 2500 MB, which is taken as default in the skim [configuration](https://github.com/KappaAnalysis/Kappa/blob/master/Skimming/higgsTauTau/SkimManager.py#L287).
 
 ## Requested Walltime Exceeded
-The next possible standard error is that the processing of a jobs takes too long and the job is then aborted. This can happen if you have big input files and slow worker nodes for such a job. Just proceed a before - first status update, then crab resubmission - with changed options `--resubmit-with-options '{"maxjobruntime" : "1440"}'`. This corresponds to 24 hours, a reasonable walltime which is bigger than the default value.
+The next possible standard error is that the processing of a jobs takes too long and the job is then aborted. This can happen if you have big input files and slow worker nodes for such a job. Just proceed as before - first status update, then crab resubmission - with changed options `--resubmit-with-options '{"maxjobruntime" : "1440"}'`. This corresponds to 24 hours, a reasonable walltime which is bigger than the default value.
 
 ## Bad Sites
 Sometimes, also the sites you send your jobs to can have a bad day, for example because they're overloaded. You can blacklist these sites for this period of time with a corresponding option for the resubmission, e.g. `--resubmit-with-options '{"siteblacklist" : "T3_FR_IPNL,T3_US_UCR,T2_BR_SPRACE,T1_RU_*,T2_RU_*,T3_US_UMiss"}'`. If you find out, that a site is **permanently** bad, feel free to add it to the default [blacklist](https://github.com/KappaAnalysis/Kappa/blob/master/Skimming/higgsTauTau/SkimManager.py#L289) in order to profit from this in future skimming campaigns. To have an overview over the failing jobs on such sites, search for your crab tasks on the [task monitoring](http://dashb-cms-job.cern.ch/dashboard/templates/task-analysis/#user=default&refresh=0&table=Mains&p=1&records=25&activemenu=2&pattern=&task=&from=&till=&timerange=lastWeek) website.
@@ -388,7 +394,7 @@ Sometimes you have to resubmit a crab task very often. Then you can think about 
 ```bash
  python Kappa/Skimming/higgsTauTau/SkimManager.py -i /portal/ekpbms1/home/akhmet/workdir/CMSSW_8_0_25/src/Kappa/Skimming/data/datasets.json --tag "Moriond17" --tagvalues "MC_Summer16" -w /portal/ekpbms1/home/akhmet/kappa_skim_workdir/MC_Summer16_version_10-01-2017/ --resubmit-with-gc
 ```
-A shell script named `while.sh` will be created in your current directory, which runs grid-control for all tasks to be submitted in a while loop. This loop can be interrupted by removing `.lock` file from the directory, where `while.sh` is executed. Using this shell script allows you to monitor several grid-control tasks in one bash shell.
+A shell script named `while.sh` will be created in your current directory, which runs grid-control for all tasks to be submitted in a while loop. This loop can be interrupted by removing `.lock` file from the directory, where `while.sh` is executed. Using this shell script allows you to monitor several grid-control tasks in one bash shell. You may want to consider to run this script (and therefore the GC monitor interface) in a screen session.
 
 If you open the `while.sh` script you can see which configs are currently running. It's intended, that the individual grid-control configs are modified and maintained manually to improve the submission to the batch system you use. You are advised to changed the low default value of the `in flight` option from 50 to a desired value in case your batch system and the storage site you use allow this. The management of the individual grid-control tasks is left to the user, so please get familiar with useful grid-control commands and configurations. Similarly to the crab tasks, you can change the memory and the wall time in the config and then resubmit the failing jobs for example via the `--reset FAILED` option of the grid-control executable. To be on the safe side, stop right before this the `while.sh` shell script. 
 
@@ -398,6 +404,45 @@ To update the status of the grid-control tasks in the skim database you can perf
  python Kappa/Skimming/higgsTauTau/SkimManager.py -i /portal/ekpbms1/home/akhmet/workdir/CMSSW_8_0_25/src/Kappa/Skimming/data/datasets.json --tag "Moriond17" --tagvalues "MC_Summer16" -w /portal/ekpbms1/home/akhmet/kappa_skim_workdir/MC_Summer16_version_10-01-2017/ --status-gc
 ```
 After a status update you may have some grid-control tasks, which are completed. Then you can stop the `while.sh` script, rerun the grid-control resubmission command and update in that way the `while.sh` script, which then will have a reduced amount of grid-control tasks left. Then restart the script and you will notice, that the successfully finished tasks aren't monitored anymore.
+
+## Trouble-shooting
+
+### Impossible to retrieve proxy from myproxy.cern.ch
+Sometimes CRAB does magic. If you encount this error, try to play around with your proxy until it works (you may want to use only one dataset from the datasets you want to skim, in order to quickly check if CRAB is working properly). One try that worked is:
+* Change L132 in `SkimManager.py` to `submit_dict = {"config": config}
+* Change the path of the var `$X509_USER_PROXY: `export X509_USER_PROXY=path-to-wherever`
+In this way, CRAB should not be able to find a valid proxy, and it should ask you to set it.
+* If it works, discard the changes in `SkimManager.py` and go back to the default instructions.
+
+Told you that CRAB does magic... 
+
+
+### CRAB cache full
+If you encount an error like:
+```bash
+File ''/cvmfs/cms.cern.ch/crab3/slc6\_amd64\_gcc493/cms/crabclient/3.3.1704-comp/lib/python2.7/site-packages/CRABClient/JobType/Analysis.py'', line 180, in run
+configArguments['cachefilename'] = "%s.tar.gz" % uploadResult
+UnboundLocalError: local variable 'uploadResult' referenced before assignment
+```
+this means that the CRAB cache is full (about 80 MB/job, it gets full pretty quickly). When a task is submitted, you can safely clean the corresponding crab cache, as explained in the [twiki](https://twiki.cern.ch/twiki/bin/view/CMSPublic/CRAB3FAQ#How_can_I_clean_my_area_in_the_C). Copy&paste the given script in a file (e.g. `cleancrabcache.py`) and execute it (i.e. `python cleancrabcache.py`). Then, do the following:
+* In `skim_dataset.json` manually substitute the `SKIM_STATUS`: `INIT` with `SUBMITTED`
+* Update the `SKIM_STATUS` by running the usual command with or without the `--summary`
+* Run again the command with `--remake`
+
+### Tasks simultaneously on CRAB and GC
+Let's say you have submitted a subset of tasks (e.g. taskA, taskB, taskC) also on GC, while they are still running on CRAB. And let's say you have:
+* taskA completed in CRAB, running in GC
+* taskB completed in GC
+* taskC running in CRAB and GC
+If you stop the `while.sh` script as explained before, because you want it to do not monitor the taskB anymore (since it's completed), and you follow the instructions given before to update it, you will end up that only taskC appears in the script. This is due to the fact that `SKIM_STATUS` of taskA is `COMPLETED`. You have two possibilities:
+1. Change `SKIM_STATUS` of taskA from `COMPLETED` to `SUBMITTED` in `skim_dataset.json` and run the command to resubmit with gc (`--resubmit-with-gc`)
+or
+2. Add the missing dataset by hand in `while.sh`
+
+Also, next time, if the number of tasks is not huge, you may want to update the `while.sh` by hand (by removing the completed GC tasks), in order to avoid this issue due to CRAB status and GC status _conflict_.
+
+
+
 
 # Creation of File-lists
 If a complete task on a dataset is completed, you may start with the creation of a file-list for this dataset, which contains the paths to the outputs of the jobs which are written to a storage element which you have configured for your tasks. The default storage element is the dCache of `T2_DE_DESY` and the output files are accessed for this site via the dcap protocol. The way a storage element of a certain site should be accessed can be configured [here](https://github.com/KappaAnalysis/Kappa/blob/master/Skimming/higgsTauTau/SkimManager.py#L30-L33).
