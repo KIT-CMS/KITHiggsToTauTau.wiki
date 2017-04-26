@@ -154,7 +154,7 @@ If not already existing you create a text file in `~/.ssh/config`. In this file 
 
 # Access to Remote Directories in File Browser 
 
-- ##Nautilus
+- ## Nautilus
 
 Go to menu `File` and then `Connect to server` and type one of the following lines in the dialog that opens.
 ```
@@ -164,7 +164,7 @@ ssh://<host alias from SSH config>
 ```
 Then create a bookmark and you can easily edit your files with your favourite local and graphical editor.
 
-- ##Finder
+- ## Finder
 In order to mount a remote folder on your Mac, you need to install
 OSXFuse and
 sshfs
