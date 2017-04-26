@@ -185,9 +185,9 @@ mkdir /Volumes/SomeNiceName
 sshfs -o volname=SomeNiceName -o follow_symlinks -o allow_other,defer_permissions,IdentityFile=~/.ssh/id_rsa <user>@remotehost.com:/full/path/to/your/home_directory/ /Volumes/SomeNiceName
 ```
 After that you need to chmod -x the file to make it an executable.
--o volname: specifies the name  of the remote drive in your Finder.
--o follow_symlinks: Enables you to use symlinks created on the remote machine.
--o IdentityFile identifies you with your public rsa key.  
+- -o volname: specifies the name  of the remote drive in your Finder.
+- -o follow_symlinks: Enables you to use symlinks created on the remote machine.
+- -o IdentityFile identifies you with your public rsa key.  
 
 In order to mount the remote drive you now simply have to type
 ```
