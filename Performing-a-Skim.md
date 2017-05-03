@@ -486,6 +486,19 @@ At the end of this tutorial a summary diagram is presented for the skim manager.
 ![Skim Manager Workflow](plots/SkimManagerWorkflow.png)
 
 
+## Trouble-shooting
+
+### Getting output from crab exited with error. Try again later.
+This error is also due to some proxy magic done by CRAB. To work around it, try the following:
+* First, destroy your proxy with the instructions given in the [twiki](https://twiki.cern.ch/twiki/bin/view/CMSPublic/CRAB3FAQ#crab_command_fails_with_Impossib)
+* Then run the command
+```bash
+crab getoutput -d <path-to-crab-task> --xrootd --jobids 1-10
+```
+CRAB will then create your proxy at this stage.
+* After this, the usual command using the `SkimManager` should work.
+
+
 # Skimming with CRAB3
 
 The samples to be skimmed are defined in the following line in [Kappa/Skimming/higgsTauTau/crabConfig.py](https://github.com/KappaAnalysis/Kappa/blob/master/Skimming/higgsTauTau/crabConfig.py#L75)
