@@ -480,12 +480,6 @@ If you wish, you can also create a collection file, where the various file-lists
 
 Now everything is ready for an Artus run. 
 
-# Summary for the Skim Manager
-At the end of this tutorial a summary diagram is presented for the skim manager. Enjoy it ;)
-
-![Skim Manager Workflow](plots/SkimManagerWorkflow.png)
-
-
 ## Trouble-shooting
 
 ### Getting output from crab exited with error. Try again later.
@@ -497,6 +491,16 @@ crab getoutput -d <path-to-crab-task> --xrootd --jobids 1-10
 ```
 CRAB will then create your proxy at this stage.
 * After this, the usual command using the `SkimManager` should work.
+
+
+
+# Summary for the Skim Manager
+At the end of this tutorial a summary diagram is presented for the skim manager. Enjoy it ;)
+
+![Skim Manager Workflow](plots/SkimManagerWorkflow.png)
+
+
+
 
 
 # Skimming with CRAB3
