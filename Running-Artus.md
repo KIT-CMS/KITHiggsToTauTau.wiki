@@ -154,6 +154,10 @@ It is recommended, that everybody uses the same directory structure in order to 
 
 # Trouble-shooting
 
+## General hints
+
+Access to files via xrootd does not work as reliable as via dcap, although dcap access is no longer available for the DESY dCache from outside the NAF. It might help to download remote files first locally and access them from there, which is done with the option `--copy-remote-files`. This is the default for batch jobs anyways.
+
 ## Interactive mode
 
 - ### Artus is wrongly configured
