@@ -44,7 +44,7 @@ The first step is to run the SvfitProducer and fill only dummy values. The Svfit
 	"SvfitCacheMissBehaviour" : "undefined"
 	"SvfitOutFile" : "SvfitCache.root",
 	"GenerateSvFitInput" : true,
-	"SvFitInputCutOff" : 10000,
+	"SvFitInputCutOff" : 2000,
 ```
 
 Depending on if you want to fill only events from cache misses, set "UpdateSvfitCache" to either true or false.
