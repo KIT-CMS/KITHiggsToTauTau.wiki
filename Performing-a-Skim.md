@@ -255,7 +255,7 @@ Now you are familiar enough with the dataset management, so you are finally able
 At first, the tools needed for grid submissions must be prepared. For crab3, source the following working version:
 
 ```bash
-source /cvmfs/cms.cern.ch/crab3/slc6_amd64_gcc493/cms/crabclient/3.3.1611-comp3/etc/init-light.sh
+source /cvmfs/cms.cern.ch/crab3/crab.sh
 ```
 Make sure, that you use a grid-control version, that works for your set-up of the allowed batch-systems. The following grid-control version was tested at KIT and was found to have all needed features:
 
