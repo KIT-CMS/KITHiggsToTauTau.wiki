@@ -267,7 +267,7 @@ Be sure also to set up the grid-control paths accordingly. The following command
 ```bash
 export PATH=$PATH:$CMSSW_BASE/src/grid-control:$CMSSW_BASE/src/grid-control/scripts
 ```
-Make sure, that your VOMS proxy is valid (check with `voms-proxy-info`) and initialize it with `voms-proxy-init` if needed. The variable `$X509_USER_PROXY` should be set to the right path. To set it to a fixed path you may define an alias for this, which you have to execute before you start with submissions. Example:
+Make sure, that your VOMS proxy is valid (check with `voms-proxy-info`) and initialize it with `voms-proxy-init` if needed. The variable `$X509_USER_PROXY` should be set to the right path. To set it to a fixed path you may define an alias for this in your `~/.bashrc`, which you have to execute before you start with submissions. Example:
 ```bash
 alias set_voms='export X509_USER_PROXY=~/k5-ca-proxy.pem'
 ```
