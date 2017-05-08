@@ -267,7 +267,10 @@ Be sure also to set up the grid-control paths accordingly. The following command
 ```bash
 export PATH=$PATH:$CMSSW_BASE/src/grid-control:$CMSSW_BASE/src/grid-control/scripts
 ```
-Make sure, that your VOMS proxy is valid (check with `voms-proxy-info`) and initialize it with `voms-proxy-init` if needed. The variable `$X509_USER_PROXY` should be set to the right path.
+Make sure, that your VOMS proxy is valid (check with `voms-proxy-info`) and initialize it with `voms-proxy-init` if needed. The variable `$X509_USER_PROXY` should be set to the right path. To set it to a fixed path you may define an alias for this, which you have to execute before you start with submissions. Example:
+```bash
+alias set_voms='export X509_USER_PROXY=~/k5-ca-proxy.pem'
+```
 
 The path to the basic working directory for all your different skims can be stored in the environment variable `SKIM_WORK_BASE`. If it is not set, the path is chosen depending on the machine you are using. For the ekpbms1 machine at KIT, it's for example `/portal/ekpbms1/home/<your-user-name>/kappa_skim_workdir/`. If you wish to have a different basic working directory, specify `SKIM_WORK_BASE` in your .bashrc. 
 
