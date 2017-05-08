@@ -272,7 +272,7 @@ Make sure, that your VOMS proxy is valid (check with `voms-proxy-info`) and init
 alias set_voms='export X509_USER_PROXY=~/k5-ca-proxy.pem'
 ```
 
-The path to the basic working directory for all your different skims can be stored in the environment variable `SKIM_WORK_BASE`. If it is not set, the path is chosen depending on the machine you are using. For the ekpbms1 machine at KIT, it's for example `/portal/ekpbms1/home/<your-user-name>/kappa_skim_workdir/`. If you wish to have a different basic working directory, specify `SKIM_WORK_BASE` in your .bashrc. 
+The path to the basic working directory for all your different skims can be stored in the environment variable `SKIM_WORK_BASE`. If it is not set, the path is chosen depending on the machine you are using. For the ekpbms1 machine at KIT, it's for example `/portal/ekpbms1/home/<your-user-name>/kappa_skim_workdir/`. If you wish to have a different basic working directory, specify `SKIM_WORK_BASE` in your `~/.bashrc`. 
 
 In this basic directory, you should create a skimming working directory for the certain skim you want to perform with `mkdir <path-to-your-skimming-workdir>` before starting the Skim Manager. Please choose a meaningful name for this directory to be able to find it later easily, e.g. "MC_Summer16_version_10-01-2017". This directory name is used to save all information relevant for the skim (crab3 task folders, grid-control configs, grid-control workdirs, skim database, ...) and should be passed to the skim manager via the option `-w`. You can pass the name of the directory (`MC_Summer16_version_10-01-2017`) or its full path (`/portal/ekpbms1/home/<your-user-name>/kappa_skim_workdir/MC_Summer16_version_10-01-2017`).
 
