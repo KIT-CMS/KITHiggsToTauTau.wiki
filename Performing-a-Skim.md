@@ -283,7 +283,7 @@ Finally you can start! Since you want to skim only a subset of the datasets stor
 ```bash
  python Kappa/Skimming/higgsTauTau/SkimManager.py -i /portal/ekpbms1/home/akhmet/workdir/CMSSW_8_0_25/src/Kappa/Skimming/data/datasets.json --tag "Moriond17" --tagvalues "MC_Summer16" -w /portal/ekpbms1/home/akhmet/kappa_skim_workdir/MC_Summer16_version_10-01-2017 --init
 ```
-In case you are working on the NAF, you need to specify the backend you are using, by adding the option `-b naf` at the above command.
+**In case you are working on the NAF**, you need to specify the backend you are using, by adding the option `-b naf` at the above command.
 
 During the skim initialization, crab tasks are created for each dataset with the folder syntax `crab_<dataset_nickname>` in the skimming directory. Additionally, grid-control configs are created in case you want to resubmit some of the tasks in parallel with grid-control (see next chapter). They are put into the `gc_cfg` folder in your skimming directory. After the initialization, the skim status for both crab3 and grid-control is set to `"INIT"`.
 
