@@ -408,6 +408,16 @@ To update the status of the grid-control tasks in the skim database you can perf
 ```
 After a status update you may have some grid-control tasks, which are completed. Then you can stop the `while.sh` script, rerun the grid-control resubmission command and update in that way the `while.sh` script, which then will have a reduced amount of grid-control tasks left. Then restart the script and you will notice, that the successfully finished tasks aren't monitored anymore.
 
+To adapt the number of jobs, which are submitted `in flight` by grid-control, the `memory` or the `max retry` number, you can use command line tools provided by the common linux distributions. First move into the folder, where the grid-control configs for your skim are created:
+```bash
+cd  $SKIM_WORK_BASE/<Name-of-your-skim-folder>/gc_cfg/
+```
+To change for example the number of jobs in flight to 500 (default is 50) for all grid-control configs, execute in the `gc_cfg` folder:
+```bash
+find ./ -name "*.conf" -exec "sed" -i "s/in flight =.*/in flight = 500/g" {} \;
+```
+To modify only a subset of these configs, change the shell wildcard expression `*.conf` correspondingly.
+
 ## Trouble-shooting
 
 ### Impossible to retrieve proxy from myproxy.cern.ch
