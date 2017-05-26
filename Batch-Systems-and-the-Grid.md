@@ -22,6 +22,12 @@ To use them, just add "gfal-" before usual POSIX commands:
 
 using the usual prefix before the directory in question, e.g. srm://dcache-se-cms.desy.de:8443/srm/managerv2?SFN=/ for desy dcache or file://// for local files
 
+Or if you are working on RWTH machines and want to access RWTH T2 storage: 
+`gfal-ls dcap://grid-dcap-extern.physik.rwth-aachen.de/pnfs/physik.rwth-aachen.de/cms/store/user/<your path>`
+
+Or if you are working on DESY machines and want to access DESY T2 storage:
+`gfal-ls dcap://dcache-cms-dcap.desy.de/pnfs/desy.de/cms/tier2/store/user/<your path>`
+
 # LCG Utilities
 
 - [LCG Utilities Documentation](https://twiki.opensciencegrid.org/bin/view/ReleaseDocumentation/LcgUtilities#Using_LCG_Utils_commands)
