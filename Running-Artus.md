@@ -150,6 +150,7 @@ In order to add read access for your colleagues to the Artus outputs, do
 setfacl -R -m g:inst3b:rx $ARTUS_WORK_BASE
 setfacl -d -R -m g:inst3b:rx $ARTUS_WORK_BASE
 ```
+Do not forget to set access rights also in the folder above your $ARTUS_WORK_BASE if it is a personal folder, too.
 It is recommended, that everybody uses the same directory structure in order to ease sharing of Artus outputs.
 
 # Trouble-shooting
