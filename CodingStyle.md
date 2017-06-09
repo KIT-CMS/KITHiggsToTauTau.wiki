@@ -40,3 +40,12 @@ The aims of code reviews are the following:
 * Find deviations from the standard, e.g. of naming conventions
 * Discover deviations from the initial requirements
 * Check the interfaces, re-usability and maintainability of the code
+
+## Style
+
+* in C++ use only camel case (CC): Class names with capital letters in the beginning and otherwise with small letter
+* in python use only underscores for everything except class names (CC)
+* use tabs, not spaces
+* use spaces between operators and operands
+* align your code
+
