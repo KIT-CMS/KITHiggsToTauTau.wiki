@@ -49,3 +49,4 @@ The aims of code reviews are the following:
 * use spaces between operators and operands
 * align your code
 
+If still confused use [google](https://google.github.io/styleguide/cppguide.html)
