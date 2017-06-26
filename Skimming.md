@@ -14,7 +14,7 @@ source checkoutCmssw76xPackagesForSkimming.sh
 ```
 
 
-## CMSSW_8_0_26_patch1
+## CMSSW_8_X_Y
 
 ```bash
 wget https://raw.githubusercontent.com/KappaAnalysis/Kappa/master/Skimming/scripts/checkoutCmssw80xPackagesForSkimming.sh
