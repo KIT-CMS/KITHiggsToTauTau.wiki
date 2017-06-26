@@ -141,7 +141,7 @@ HiggsToTauTauAnalysis.py <your-usual-arguments> -b rwthtier2 -w srm://dcache-se-
 ```
 where you manually set you CERN username. Merging of the ouputs can be done in two ways. The way proposed by the Artus wrapper using `artusMergeOutputsWithGC.py` is straightforward. In this case, `hadd` takes reads its inputs directly from dCache, which can be very slow. Therefore, one can first download the files and then merge them locally. This is in many cases much faster.
 ```bash
-downloadFromSE.py -m -o <path/to/work directory>/output/ <path/to/work directory>/grid-control_config.config
+se_output_download.py -m -o <path/to/work directory>/output/ <path/to/work directory>/grid-control_config.config
 artusMergeOutputs.py <path/to/work directory> [-n 8]
 ```
 
@@ -211,4 +211,3 @@ The (committed) status of two different Artus runs can be compared using [artusR
 cd <repository to compare>
 artusRepositoryDiff.py <config 1> <config 2>
 ```
-
