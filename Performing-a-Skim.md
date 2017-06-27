@@ -62,7 +62,7 @@ In the [**dataset helper**](https://github.com/KappaAnalysis/Kappa/blob/master/S
 
 The [**dataset manager**](https://github.com/KappaAnalysis/Kappa/blob/master/Skimming/scripts/DatasetManager.py) is used to perform these database manipulations and to extend the database with new datasets. 
 
-The [**skim manager**](https://github.com/KappaAnalysis/Kappa/blob/master/Skimming/scripts/SkimManagerHTT.py) is the main tool to perform a skim, starting with the definition of a skim database which is derived from the main database mentioned above, continuing with the submission of tasks to the grid and their maintenance (job status determination and resubmission requests) and finishing with creating the file lists for the successfully finished tasks which can by used in the further analysis steps.
+The [**skim manager**](https://github.com/KappaAnalysis/Kappa/blob/master/Skimming/scripts/SkimManager.py) is the main tool to perform a skim, starting with the definition of a skim database which is derived from the main database mentioned above, continuing with the submission of tasks to the grid and their maintenance (job status determination and resubmission requests) and finishing with creating the file lists for the successfully finished tasks which can by used in the further analysis steps.
 
 In the following chapters, the usage of these tools is explained in more detail.
 
@@ -281,7 +281,7 @@ In this basic directory, you should create a skimming working directory for the 
 Finally you can start! Since you want to skim only a subset of the datasets stored in the main database (used as input database via `-i`), you are strongly advised to choose the appropriate subset with a corresponding query, e.g. a certain tag and a certain tagvalue. As soon as you are sure about your query (test it with the dataset manager first), you can initialize a skim with a command similar to the following:
 
 ```bash
- SkimManagerHTT.py -i /portal/ekpbms1/home/akhmet/workdir/CMSSW_8_0_25/src/Kappa/Skimming/data/datasets.json --tag "Moriond17" --tagvalues "MC_Summer16" -w /portal/ekpbms1/home/akhmet/kappa_skim_workdir/MC_Summer16_version_10-01-2017 --init
+ SkimManager.py -i /portal/ekpbms1/home/akhmet/workdir/CMSSW_8_0_25/src/Kappa/Skimming/data/datasets.json --tag "Moriond17" --tagvalues "MC_Summer16" -w /portal/ekpbms1/home/akhmet/kappa_skim_workdir/MC_Summer16_version_10-01-2017 --init
 ```
 **In case you are working on the NAF**, you need to specify the backend you are using, by adding the option `-b naf` at the above command.
 
@@ -289,13 +289,13 @@ During the skim initialization, crab tasks are created for each dataset with the
 
 The templates for the crab3 and grid-control configs are created by functions defined directly in the skim manager. This decision was made to have everything relevant for skimming in one place. Feel free to adapt the following functions in order to have grid submission configs suitable for your system:
 
-https://github.com/KappaAnalysis/Kappa/blob/master/Skimming/scripts/SkimManagerHTT.py#L75
+https://github.com/KappaAnalysis/Kappa/blob/master/Skimming/scripts/SkimManager.py#L75
 
-https://github.com/KappaAnalysis/Kappa/blob/master/Skimming/scripts/SkimManagerHTT.py#L233
+https://github.com/KappaAnalysis/Kappa/blob/master/Skimming/scripts/SkimManager.py#L233
 
-https://github.com/KappaAnalysis/Kappa/blob/master/Skimming/scripts/SkimManagerHTT.py#L277
+https://github.com/KappaAnalysis/Kappa/blob/master/Skimming/scripts/SkimManager.py#L277
 
-https://github.com/KappaAnalysis/Kappa/blob/master/Skimming/scripts/SkimManagerHTT.py#L296
+https://github.com/KappaAnalysis/Kappa/blob/master/Skimming/scripts/SkimManager.py#L296
 
 As a guideline for crab3 configs, you can read the following twiki:
 
@@ -315,43 +315,43 @@ If you want to start a skim for a newly added dataset in the main database withi
 ```bash
 mkdir $SKIM_WORK_BASE/Fall15_Data
 cd $CMSSW_BASE/src
-SkimManagerHTT.py -i Kappa/Skimming/data/datasets.json --tag "Fall15" --tagvalues "Skim_Fall15_Data" -w Fall15_Data --init
+SkimManager.py -i Kappa/Skimming/data/datasets.json --tag "Fall15" --tagvalues "Skim_Fall15_Data" -w Fall15_Data --init
 ```
 ### CMSSW_7_6_3 Fall15 MC Background
 ```bash
 mkdir $SKIM_WORK_BASE/Fall15_MC_BG
 cd $CMSSW_BASE/src
-SkimManagerHTT.py -i Kappa/Skimming/data/datasets.json --tag "Fall15" --tagvalues "Skim_Fall15_MC_BG" -w Fall15_MC_BG --init
+SkimManager.py -i Kappa/Skimming/data/datasets.json --tag "Fall15" --tagvalues "Skim_Fall15_MC_BG" -w Fall15_MC_BG --init
 ```
 ### CMSSW_7_6_3 Fall15 MC Signal
 ```bash
 mkdir $SKIM_WORK_BASE/Fall15_MC_Signal
 cd $CMSSW_BASE/src
-SkimManagerHTT.py -i Kappa/Skimming/data/datasets.json --tag "Fall15" --tagvalues "Skim_Fall15_MC_Signal" -w Fall15_MC_Signal --init
+SkimManager.py -i Kappa/Skimming/data/datasets.json --tag "Fall15" --tagvalues "Skim_Fall15_MC_Signal" -w Fall15_MC_Signal --init
 ```
 ### CMSSW_8_0_26_patch1 Moriond17 MC SM and MSSM Signal
 ```bash
 mkdir $SKIM_WORK_BASE/Moriond17_MC_Signal
 cd $CMSSW_BASE/src
-SkimManagerHTT.py -i Kappa/Skimming/data/datasets.json --tag "Moriond17" --tagvalues "Skim_Moriond17_MC_Signal" -w Moriond17_MC_Signal --init
+SkimManager.py -i Kappa/Skimming/data/datasets.json --tag "Moriond17" --tagvalues "Skim_Moriond17_MC_Signal" -w Moriond17_MC_Signal --init
 ```
 ### CMSSW_8_0_26_patch1 Moriond17 MC Background
 ```bash
 mkdir $SKIM_WORK_BASE/Moriond17_MC_BG
 cd $CMSSW_BASE/src
-SkimManagerHTT.py -i Kappa/Skimming/data/datasets.json --tag "Moriond17" --tagvalues "Skim_Moriond17_MC_BG" -w Moriond17_MC_BG --init
+SkimManager.py -i Kappa/Skimming/data/datasets.json --tag "Moriond17" --tagvalues "Skim_Moriond17_MC_BG" -w Moriond17_MC_BG --init
 ```
 ### CMSSW_8_0_26_patch1 Moriond17 Data re-Reco
 ```bash
 mkdir $SKIM_WORK_BASE/Moriond17_Data_re-Reco
 cd $CMSSW_BASE/src
-SkimManagerHTT.py -i Kappa/Skimming/data/datasets.json --tag "Moriond17" --tagvalues "Skim_Moriond17_Data_re-Reco" -w Moriond17_Data_re-Reco --init
+SkimManager.py -i Kappa/Skimming/data/datasets.json --tag "Moriond17" --tagvalues "Skim_Moriond17_Data_re-Reco" -w Moriond17_Data_re-Reco --init
 ```
 ### CMSSW_8_0_26_patch1 Moriond17 Data re-MiniAOD
 ```bash
 mkdir $SKIM_WORK_BASE/Moriond17_Data_re-MiniAOD
 cd $CMSSW_BASE/src
-SkimManagerHTT.py -i Kappa/Skimming/data/datasets.json --tag "Moriond17" --tagvalues "Skim_Moriond17_Data_re-MiniAOD" -w Moriond17_Data_re-MiniAOD --init
+SkimManager.py -i Kappa/Skimming/data/datasets.json --tag "Moriond17" --tagvalues "Skim_Moriond17_Data_re-MiniAOD" -w Moriond17_Data_re-MiniAOD --init
 ```
 
 ## Skim Database
@@ -373,21 +373,21 @@ Most frequent and perhaps most annoying error is the famous error 50660 for the 
 First, get the latest crab status for running tasks: 
 
 ```bash
- SkimManagerHTT.py -i /portal/ekpbms1/home/akhmet/workdir/CMSSW_8_0_25/src/Kappa/Skimming/data/datasets.json --tag "Moriond17" --tagvalues "MC_Summer16" -w /portal/ekpbms1/home/akhmet/kappa_skim_workdir/MC_Summer16_version_10-01-2017/
+ SkimManager.py -i /portal/ekpbms1/home/akhmet/workdir/CMSSW_8_0_25/src/Kappa/Skimming/data/datasets.json --tag "Moriond17" --tagvalues "MC_Summer16" -w /portal/ekpbms1/home/akhmet/kappa_skim_workdir/MC_Summer16_version_10-01-2017/
 ```
 After this, you resubmit the crab tasks which have failed jobs, increasing thereby the maximum memory given in MB:
 
 ```bash
- SkimManagerHTT.py -i /portal/ekpbms1/home/akhmet/workdir/CMSSW_8_0_25/src/Kappa/Skimming/data/datasets.json --tag "Moriond17" --tagvalues "MC_Summer16" -w /portal/ekpbms1/home/akhmet/kappa_skim_workdir/MC_Summer16_version_10-01-2017/ --resubmit-with-options '{"maxmemory" : "6000"}'
+ SkimManager.py -i /portal/ekpbms1/home/akhmet/workdir/CMSSW_8_0_25/src/Kappa/Skimming/data/datasets.json --tag "Moriond17" --tagvalues "MC_Summer16" -w /portal/ekpbms1/home/akhmet/kappa_skim_workdir/MC_Summer16_version_10-01-2017/ --resubmit-with-options '{"maxmemory" : "6000"}'
 ```
 
-Jobs with up to 10000 MB maximum memory still got slots where they can run with crab, so feel free to push the threshold further via trial and error and document the bigger threshold here in case of a success. As you can see, this is far above the guaranteed threshold of 2500 MB, which is taken as default in the skim [configuration](https://github.com/KappaAnalysis/Kappa/blob/master/Skimming/scripts/SkimManagerHTT.py#L287).
+Jobs with up to 10000 MB maximum memory still got slots where they can run with crab, so feel free to push the threshold further via trial and error and document the bigger threshold here in case of a success. As you can see, this is far above the guaranteed threshold of 2500 MB, which is taken as default in the skim [configuration](https://github.com/KappaAnalysis/Kappa/blob/master/Skimming/scripts/SkimManager.py#L287).
 
 ## Requested Walltime Exceeded
 The next possible standard error is that the processing of a jobs takes too long and the job is then aborted. This can happen if you have big input files and slow worker nodes for such a job. Just proceed as before - first status update, then crab resubmission - with changed options `--resubmit-with-options '{"maxjobruntime" : "1440"}'`. This corresponds to 24 hours, a reasonable walltime which is bigger than the default value.
 
 ## Bad Sites
-Sometimes, also the sites you send your jobs to can have a bad day, for example because they're overloaded. You can blacklist these sites for this period of time with a corresponding option for the resubmission, e.g. `--resubmit-with-options '{"siteblacklist" : "T3_FR_IPNL,T3_US_UCR,T2_BR_SPRACE,T1_RU_*,T2_RU_*,T3_US_UMiss"}'`. If you find out, that a site is **permanently** bad, feel free to add it to the default [blacklist](https://github.com/KappaAnalysis/Kappa/blob/master/Skimming/scripts/SkimManagerHTT.py#L289) in order to profit from this in future skimming campaigns. To have an overview over the failing jobs on such sites, search for your crab tasks on the [task monitoring](http://dashb-cms-job.cern.ch/dashboard/templates/task-analysis/#user=default&refresh=0&table=Mains&p=1&records=25&activemenu=2&pattern=&task=&from=&till=&timerange=lastWeek) website.
+Sometimes, also the sites you send your jobs to can have a bad day, for example because they're overloaded. You can blacklist these sites for this period of time with a corresponding option for the resubmission, e.g. `--resubmit-with-options '{"siteblacklist" : "T3_FR_IPNL,T3_US_UCR,T2_BR_SPRACE,T1_RU_*,T2_RU_*,T3_US_UMiss"}'`. If you find out, that a site is **permanently** bad, feel free to add it to the default [blacklist](https://github.com/KappaAnalysis/Kappa/blob/master/Skimming/scripts/SkimManager.py#L289) in order to profit from this in future skimming campaigns. To have an overview over the failing jobs on such sites, search for your crab tasks on the [task monitoring](http://dashb-cms-job.cern.ch/dashboard/templates/task-analysis/#user=default&refresh=0&table=Mains&p=1&records=25&activemenu=2&pattern=&task=&from=&till=&timerange=lastWeek) website.
 
 All crab resubmit options discussed so far are processed as a dictionary and therefore you can combine them. For example you want to increase both the memory and the walltime thresholds for the next resubmission. Then use: `--resubmit-with-options '{"maxmemory" : "6000", "maxjobruntime" : "1440"}'`.
 
@@ -395,7 +395,7 @@ All crab resubmit options discussed so far are processed as a dictionary and the
 Sometimes you have to resubmit a crab task very often. Then you can think about a resubmit of the still running tasks with grid-control, that will run in parallel. To prepare the grid-control resubmission, execute the following command:
 
 ```bash
- SkimManagerHTT.py -i /portal/ekpbms1/home/akhmet/workdir/CMSSW_8_0_25/src/Kappa/Skimming/data/datasets.json --tag "Moriond17" --tagvalues "MC_Summer16" -w /portal/ekpbms1/home/akhmet/kappa_skim_workdir/MC_Summer16_version_10-01-2017/ --resubmit-with-gc
+ SkimManager.py -i /portal/ekpbms1/home/akhmet/workdir/CMSSW_8_0_25/src/Kappa/Skimming/data/datasets.json --tag "Moriond17" --tagvalues "MC_Summer16" -w /portal/ekpbms1/home/akhmet/kappa_skim_workdir/MC_Summer16_version_10-01-2017/ --resubmit-with-gc
 ```
 A shell script named `while.sh` will be created in your current directory, which runs grid-control for all tasks to be submitted in a while loop. This loop can be interrupted by removing `.lock` file from the directory, where `while.sh` is executed. Using this shell script allows you to monitor several grid-control tasks in one bash shell. You may want to consider to run this script (and therefore the GC monitor interface) in a screen session.
 
@@ -404,7 +404,7 @@ If you open the `while.sh` script you can see which configs are currently runnin
 To update the status of the grid-control tasks in the skim database you can perform the following command:
 
 ```bash
- SkimManagerHTT.py -i /portal/ekpbms1/home/akhmet/workdir/CMSSW_8_0_25/src/Kappa/Skimming/data/datasets.json --tag "Moriond17" --tagvalues "MC_Summer16" -w /portal/ekpbms1/home/akhmet/kappa_skim_workdir/MC_Summer16_version_10-01-2017/ --status-gc
+ SkimManager.py -i /portal/ekpbms1/home/akhmet/workdir/CMSSW_8_0_25/src/Kappa/Skimming/data/datasets.json --tag "Moriond17" --tagvalues "MC_Summer16" -w /portal/ekpbms1/home/akhmet/kappa_skim_workdir/MC_Summer16_version_10-01-2017/ --status-gc
 ```
 After a status update you may have some grid-control tasks, which are completed. Then you can stop the `while.sh` script, rerun the grid-control resubmission command and update in that way the `while.sh` script, which then will have a reduced amount of grid-control tasks left. Then restart the script and you will notice, that the successfully finished tasks aren't monitored anymore.
 
@@ -457,7 +457,7 @@ Also, next time, if the number of tasks is not huge, you may want to update the 
 
 
 # Creation of File-lists
-If a complete task on a dataset is completed, you may start with the creation of a file-list for this dataset, which contains the paths to the outputs of the jobs which are written to a storage element which you have configured for your tasks. The default storage element is the dCache of `T2_DE_DESY` and the output files are accessed for this site via the dcap protocol. The way a storage element of a certain site should be accessed can be configured [here](https://github.com/KappaAnalysis/Kappa/blob/master/Skimming/scripts/SkimManagerHTT.py#L30-L33).
+If a complete task on a dataset is completed, you may start with the creation of a file-list for this dataset, which contains the paths to the outputs of the jobs which are written to a storage element which you have configured for your tasks. The default storage element is the dCache of `T2_DE_DESY` and the output files are accessed for this site via the dcap protocol. The way a storage element of a certain site should be accessed can be configured [here](https://github.com/KappaAnalysis/Kappa/blob/master/Skimming/scripts/SkimManager.py#L30-L33).
 
 For crab tasks, the paths are obtained from the output of the `crab getoutput` tool. The main advantage is that the retrieval of the file-list is independent of the storage element site and you are not limited to have a working directory on the NAF and to a certain folder structure to create file-lists. The main disadvantage: it lasts quite long for one task to retrieve the information depending how overloaded the crab server is. But since you usually create a file-list for a task only once, this is not a major problem. 
 
@@ -466,7 +466,7 @@ For grid-control tasks, the information on the output files is retrieved from th
 For now, you receive always at first the crab file-list and only for the case, that the corresponding grid-control task was completed before the crab task, a grid-control file-list is created. To perform the list creation, execute the following command:
 
 ```bash
- SkimManagerHTT.py -i /portal/ekpbms1/home/akhmet/workdir/CMSSW_8_0_25/src/Kappa/Skimming/data/datasets.json --tag "Moriond17" --tagvalues "MC_Summer16" -w /portal/ekpbms1/home/akhmet/kappa_skim_workdir/MC_Summer16_version_10-01-2017/ --create-filelist
+ SkimManager.py -i /portal/ekpbms1/home/akhmet/workdir/CMSSW_8_0_25/src/Kappa/Skimming/data/datasets.json --tag "Moriond17" --tagvalues "MC_Summer16" -w /portal/ekpbms1/home/akhmet/kappa_skim_workdir/MC_Summer16_version_10-01-2017/ --create-filelist
 ```
 
 After a file-list is created for a certain dataset, the status of the task (grid-control or crab) is set to `"LISTED"`. This dataset is then excluded from a repeated file-list creation. In case you want to create a file-list from scratch, just use the option `--reset-filelist` just before executing the command above.
