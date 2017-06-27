@@ -35,6 +35,22 @@ Follow the instructions at [EKP Trac server](https://ekptrac.physik.uni-karlsruh
 * IMPORTANT: You can register at CERN only if you have a valid CERN contract
 * Fill out registration form at [iCMS](http://cms.cern.ch/iCMS/jsp/secr/reg/reg.jsp) and send a copy of your passport or personal ID.
 * In case the above link does not work send an e-mail to the cms.people(AT)cern.ch. They will send you new links to fill the registration form and to upload a copy of your personal ID or passport. (Safari does not work properly to fill the registration form!)
+*or follow these steps:
+In order to get registered into CMS:
+STEP 1:
+Upload a copy (scan) of your passport or official identification document, using the link
+(the link is secure as it is using https)
+(use enough scan resolution in order to get it readable by the secretariat)
+https://cms.cern.ch/ident/scanUpload.cgi?scan_key=SOM44Z88XS
+
+STEP 2:
+Fill in the registration form, using the link
+http://cms.cern.ch/iCMS/admin/newregistration?key=SOM44Z88XS
+
+The form will then be forwarded (for acknowledgement) to the team leader of your institute.
+
+(PLEASE NOTE THAT THOSE TWO LINKS SHOULD ONLY BE USED BY THE SAME PERSON.)
+
 * Wait for approval by your team leader or your deputy team leader.
 
 #### Grid certificate
