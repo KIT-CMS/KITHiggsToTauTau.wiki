@@ -37,6 +37,7 @@ Follow the instructions at [EKP Trac server](https://ekptrac.physik.uni-karlsruh
 * In case the above link does not work send an e-mail to the cms.people(AT)cern.ch. They will send you new links to fill the registration form and to upload a copy of your personal ID or passport. (Safari does not work properly to fill the registration form!)
 * or follow these steps:
 In order to get registered into CMS:
+
 STEP 1:
 Upload a copy (scan) of your passport or official identification document, using the link
 (the link is secure as it is using https)
