@@ -184,7 +184,7 @@ mkdir /Volumes/SomeNiceName
 #mount it
 sshfs -o volname=SomeNiceName -o follow_symlinks -o allow_other,defer_permissions,IdentityFile=/full/path/to/your/local/home_directory/.ssh/id_rsa <user>@remotehost.com:/full/path/to/your/home_directory/ /Volumes/SomeNiceName
 ```
-sshfs will find your ssh-keys only if your specify the full path to your homedirectory where your /.ssh folder is located. The usual "~" is not working here! 
+sshfs will find your ssh-keys only if you specify the full path to your homedirectory where your /.ssh folder is located. The usual "~" is not working here! 
 
 After that you need to chmod +x the file to make it executable.
 - -o volname: specifies the name  of the remote drive in your Finder.
