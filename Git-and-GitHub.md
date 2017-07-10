@@ -14,7 +14,7 @@ Replace `<...>` according to your needs. `[...]` indicates optional arguments.
 
 ## Clone (check out) an existing repository
 ```bash
-git clone <URL>
+git clone <URL> [<local path>]
 ```
 
 ## Pull changes from the remote server
