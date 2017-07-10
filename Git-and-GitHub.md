@@ -8,6 +8,48 @@
 - [Markdown Cheatsheet](https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet)
 - [Markdown Live Preview](http://markdownlivepreview.com/)
 
+# Basics
+
+Replace `<...>` according to your needs. `[...]` indicates optional arguments.
+
+## Clone (check out) an existing repository
+```bash
+git clone <URL>
+```
+
+## Pull changes from the remote server
+```
+git pull [origin <branch>] # does not work in several CMSSW releases after cmsenv
+git fetch origin && git merge origin/<branch>
+git pull --rebase [origin <branch>]
+```
+
+## Commit changes to the remote server
+```bash
+git add -p # add changes hunk by hunk to the staging area
+git status && git add <file> # add files that are not yet known to git or not covered by the command above
+git commit -m "<message>" # the message should help to identify the commit and its purpose even after years
+git push [origin <branch>]
+```
+
+## Stashes
+```bash
+git stash [-p] # put local changes aside on a stash
+git stash pop # get back these changes
+git stash drop # drop changes without applying them locally
+```
+## Merge conflicts
+```bash
+git mergetool --tool meld
+(export PATH=/usr/bin/:$PATH && git mergetool --tool meld) # CMSSW version due to problems with meld
+```
+If a merge conflict appears during `git stash pop` you need to do
+```bash
+git reset HEAD
+git stash drop
+```
+after resolving them. Use `gitk --all` to make sure that you do not loose uncommitted code.
+
 # Forked Repositories
 
 - [Pull/push changes from a forked repository](https://help.github.com/articles/fork-a-repo/):
