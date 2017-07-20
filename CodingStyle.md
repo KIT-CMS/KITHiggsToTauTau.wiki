@@ -50,3 +50,6 @@ The aims of code reviews are the following:
 * align your code
 
 If still confused use [google](https://google.github.io/styleguide/cppguide.html)
+
+Interesting links on the topic:
+* [Linus opinion](https://medium.com/@bartobri/applying-the-linus-tarvolds-good-taste-coding-requirement-99749f37684a)
