@@ -43,6 +43,15 @@ cmsRun kSkimming_run2_cfg.py [<argument1>=<value1> <argument2>=<value2> ...]
 > globalTag=80X_mcRun2_asymptotic_2016_miniAODv2_v1
 > ```
 > 
+> ### miniAOD, Summer16:
+> ```bash
+> cd $CMSSW_BASE/src/Kappa/Skimming/higgsTauTau/
+> cmsRun kSkimming_run2_cfg.py \
+> testfile=root://cms-xrd-global.cern.ch//store/mc/RunIISummer16MiniAODv2/DYJetsToLL_M-50_TuneCUETP8M1_13TeV-madgraphMLM-pythia8/MINIAODSIM/PUMoriond17_80X_mcRun2_asymptotic_2016_TrancheIV_v6_ext1-v2/60000/CEAB3688-1CC7-E611-8BC3-C4346BBCB6A8.root \
+> nickname=DYJetsToLLM50_RunIISummer16MiniAODv2_PUMoriond17_13TeV_MINIAOD_madgraph-pythia8_ext1 \
+> globalTag=80X_mcRun2_asymptotic_2016_TrancheIV_v8
+> ```
+> 
 
 In most cases, the output of this step is a file named `kappaTuple.root` in the current directory. It can be used as an input for the Artus step, e.g.
 ```bash
