@@ -61,7 +61,7 @@ The form will then be forwarded (for acknowledgement) to the team leader of your
 * As soon as you receive your certificate, look through the following pages for exporting your certificate as well as converting it:
 ** [Export](https://gridka-ca-sec.fzk.de/help/zertifikate_exportieren.php)
 ** [Convert](https://gridka-ca-sec.fzk.de/help/zertifikate_und_schluessel_konvertieren.php)
-* Create a directory called `.globus` in your home directory and move the `user-cert.pem` and `userkey.pem` in there and set the rights as follows:
+* Create a directory called `.globus` in your home directory and move the `user-cert.pem` and `userkey.pem`(exactly this names!) in there and set the rights as follows:
 ```bash
 chmod 400 userkey.pem
 chmod 644 usercert.pem
