@@ -30,6 +30,8 @@ git add -p # add changes hunk by hunk to the staging area
 git status && git add <file> # add files that are not yet known to git or not covered by the command above
 git commit -m "<message>" # the message should help to identify the commit and its purpose even after years
 git push [origin <branch>]
+----
+git reset <file> # to undo "git add" before commit
 ```
 
 ## Stashes
