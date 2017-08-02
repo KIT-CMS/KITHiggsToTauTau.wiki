@@ -33,3 +33,4 @@
 - [SM Higgs to Tau Tau Analysis](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/SM-Higgs-to-Tau-Tau-Analysis)
 - [SM Higgs to Tau Tau Analysis (Management)](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/SMTasks)
 - [CP and Polarisation Analysis](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/CP-and-Polarisation-Analysis)
+- [Clean up plans](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Clean-up-code-TODOs)
