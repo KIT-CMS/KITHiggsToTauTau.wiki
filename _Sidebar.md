@@ -4,8 +4,6 @@
 - [Location of files](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Location-of-files)
 - [Useful scripts and helpers](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Useful-scripts-and-helpers)
 - [Coding Style Guidelines](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/CodingStyle)
-   * [Coding Style Summary](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/CodingStyle#coding-style-summary)
-   * [Setting Eclipse editor in Aachen](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/CodingStyle#additional-tools)
 
 # Analysis Setup
 
