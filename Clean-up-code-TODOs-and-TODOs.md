@@ -12,3 +12,6 @@
 
 # Tests
 * Add the Artus test to travis. Requires discussion on how we want it. Seems like Raphael already is doing some steps towards this
+
+# Additional tools
+* compareRootFiles.py in Htt with option -a creates error message if the number of leafs is different. It should be possible to compare the branches that match
