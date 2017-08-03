@@ -1,5 +1,9 @@
 # Artus
 
+# HP
+* make the creation of [these](https://indico.cern.ch/event/651842/contributions/2680702/attachments/1502368/2340212/mssm_unblinding_step3_010817.pdf) plots possible
+    * the default root plot module only supports one subplot canvas and Thomas is not sure, whether we should add more canvases here (because this duplicates many settings). He would propose to start with a new plotting modules to be run after the current one
+
 # Htt
 
 # Kappa
