@@ -5,6 +5,8 @@
     * the default root plot module only supports one subplot canvas and Thomas is not sure, whether we should add more canvases here (because this duplicates many settings). He would propose to start with a new plotting modules to be run after the current one
 
 # Htt
+* Remove duplicated quantities from Artus output ntuples
+    * Prefer LV quantities over float components
 
 # Kappa
 
