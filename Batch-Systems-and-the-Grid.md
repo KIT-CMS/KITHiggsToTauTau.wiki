@@ -1,5 +1,10 @@
 # Grid-Control
 
+Most full documentation for beginners with the tool can be found [here](http://www-ekp.physik.uni-karlsruhe.de/~berger/gc/).
+
+In the checkout script [this](https://github.com/grid-control/grid-control) repo is used. It has also a lot of [examples](https://github.com/grid-control/grid-control/tree/master/docs/examples) to look at.
+
+
 The `grid-control` is properly installed by the `checkout_packages.sh` script (see [Checkout Recipe](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Analysis#checkout-recipe)).
 
 Then you run it just by calling the executable `go.py`.
