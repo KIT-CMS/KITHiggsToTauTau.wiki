@@ -1,0 +1,26 @@
+{
+    "filename": "axis_ranges_1", 
+    "files": [
+        "output.root"
+    ], 
+    "folders": [
+        "mt/ntuple"
+    ], 
+    "markers": [
+        "E"
+    ], 
+    "output_dir": "HiggsAnalysis/KITHiggsToTauTau/doc/wiki/plots", 
+    "tree_draw_options": [
+        "prof"
+    ], 
+    "x_expressions": [
+        "eta_1"
+    ], 
+    "y_expressions": [
+        "pt_1"
+    ], 
+    "y_lims": [
+        40.0, 
+        50.0
+    ]
+}

@@ -1,0 +1,24 @@
+{
+    "filename": "two_histograms_2", 
+    "files": [
+        "output.root"
+    ], 
+    "folders": [
+        "mt/ntuple"
+    ], 
+    "labels": [
+        "m", 
+        "m+10"
+    ], 
+    "legend": [
+        0.5, 
+        0.6, 
+        0.8, 
+        0.8
+    ], 
+    "output_dir": "HiggsAnalysis/KITHiggsToTauTau/doc/wiki/plots", 
+    "x_expressions": [
+        "m_vis", 
+        "m_vis+10"
+    ]
+}

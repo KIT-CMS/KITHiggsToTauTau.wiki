@@ -1,0 +1,69 @@
+{
+    "analysis_modules": [
+        "Ratio"
+    ], 
+    "colors": [
+        "kGreen", 
+        "kRed", 
+        "kBlack", 
+        "kBlack"
+    ], 
+    "filename": "markers_legend_1", 
+    "files": [
+        "output.root"
+    ], 
+    "folders": [
+        "mt/ntuple", 
+        "et/ntuple", 
+        "mt/ntuple"
+    ], 
+    "labels": [
+        "Bkg. 1", 
+        "Bkg. 2", 
+        "Data", 
+        ""
+    ], 
+    "legend": [
+        0.7, 
+        0.65, 
+        0.9, 
+        0.85
+    ], 
+    "legend_markers": [
+        "F", 
+        "F", 
+        "ELP", 
+        ""
+    ], 
+    "markers": [
+        "HIST", 
+        "HIST", 
+        "E", 
+        "E"
+    ], 
+    "nicks": [
+        "mc1", 
+        "mc2", 
+        "data"
+    ], 
+    "output_dir": "HiggsAnalysis/KITHiggsToTauTau/doc/wiki/plots", 
+    "ratio_denominator_nicks": [
+        "mc1 mc2"
+    ], 
+    "ratio_numerator_nicks": [
+        "data"
+    ], 
+    "stacks": [
+        "mc", 
+        "mc", 
+        "data"
+    ], 
+    "weights": [
+        "weight", 
+        "weight", 
+        "1.5*weight"
+    ], 
+    "x_expressions": [
+        "m_vis"
+    ]
+}

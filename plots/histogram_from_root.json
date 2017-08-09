@@ -1,0 +1,13 @@
+{
+    "filename": "histogram_from_root", 
+    "files": [
+        "output.root"
+    ], 
+    "folders": [
+        "mt"
+    ], 
+    "output_dir": "HiggsAnalysis/KITHiggsToTauTau/doc/wiki/plots", 
+    "x_expressions": [
+        "cutFlowWeighted"
+    ]
+}

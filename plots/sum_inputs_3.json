@@ -1,0 +1,27 @@
+{
+    "add_nicks": [
+        "mt_noplot et_noplot"
+    ], 
+    "add_result_nicks": [
+        "sum"
+    ], 
+    "analysis_modules": [
+        "AddHistograms"
+    ], 
+    "filename": "sum_inputs_3", 
+    "files": [
+        "output.root"
+    ], 
+    "folders": [
+        "mt/ntuple", 
+        "et/ntuple"
+    ], 
+    "nicks": [
+        "mt_noplot", 
+        "et_noplot"
+    ], 
+    "output_dir": "HiggsAnalysis/KITHiggsToTauTau/doc/wiki/plots", 
+    "x_expressions": [
+        "m_vis"
+    ]
+}

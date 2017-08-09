@@ -1,0 +1,13 @@
+{
+    "filename": "histogram_from_tree", 
+    "files": [
+        "output.root"
+    ], 
+    "folders": [
+        "mt/ntuple"
+    ], 
+    "output_dir": "HiggsAnalysis/KITHiggsToTauTau/doc/wiki/plots", 
+    "x_expressions": [
+        "m_vis"
+    ]
+}
