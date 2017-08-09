@@ -8,6 +8,7 @@
 # Htt
 * Remove duplicated quantities from Artus output ntuples
     * Prefer LV quantities over float components
+* Gen/RecoTauCPProducer: some refactoring is needed (e.g. if statements, naming convention, remove not needed functions)
 
 # Kappa
 
