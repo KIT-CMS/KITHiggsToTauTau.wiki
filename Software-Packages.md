@@ -1,5 +1,5 @@
 This analysis package relies on other frameworks and repositories which are listed below.
-Note that these git operations are already done automatically if you are setting up everything from scratch using the checkout recipe, as documented [here](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Analysis#checkout-recipe). This section is therefore more like a general reference.
+Note that these git operations are already done automatically if you are setting up everything from scratch using the checkout recipe, as documented [here](https://github.com/KIT-CMS/KITHiggsToTauTau/wiki/Analysis#checkout-recipe). This section is therefore more like a general reference.
 
 ### Kappa
 ```bash

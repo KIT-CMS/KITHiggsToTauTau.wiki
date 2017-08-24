@@ -1,4 +1,4 @@
-This tutorial uses the outputs of the synchonisation analysis as described in [Running Artus](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Running-Artus). The ROOT output file is denoted by `output.root`. It can be the output of an individual run, the one of an individual job or the merged output file.
+This tutorial uses the outputs of the synchonisation analysis as described in [Running Artus](https://github.com/KIT-CMS/KITHiggsToTauTau/wiki/Running-Artus). The ROOT output file is denoted by `output.root`. It can be the output of an individual run, the one of an individual job or the merged output file.
 
 # Individual checkout recipe
 
@@ -54,7 +54,7 @@ tt/cutFlowWeighted (TH1F)
 ...
 ```
 
-HarryPlotter provides the executable [harry.py](https://github.com/artus-analysis/Artus/blob/master/HarryPlotter/scripts/harry.py). This script is extended with analysis-specific needs and then called [higgsplot.py](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/blob/master/scripts/higgsplot.py). Basic functionallity is possible with `harry.py [-h]`, but here it is always referred to `higgsplot.py [-h]`.
+HarryPlotter provides the executable [harry.py](https://github.com/artus-analysis/Artus/blob/master/HarryPlotter/scripts/harry.py). This script is extended with analysis-specific needs and then called [higgsplot.py](https://github.com/KIT-CMS/KITHiggsToTauTau/blob/master/scripts/higgsplot.py). Basic functionallity is possible with `harry.py [-h]`, but here it is always referred to `higgsplot.py [-h]`.
 
 HarryPlotter can read in ROOT histograms, graphs and similar objects as well as create histograms or graphs from trees. Possible quantities to plot can be obtained with the following command:
 ```

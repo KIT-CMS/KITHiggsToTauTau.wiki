@@ -1,5 +1,5 @@
 # Introduction
-The following code fragments are meant as examples. All scripts offer meaningful help via `-h/--help` (or sometimes without arguments). Checkout recipe for skimming can be found under [Skimming](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Skimming) section.
+The following code fragments are meant as examples. All scripts offer meaningful help via `-h/--help` (or sometimes without arguments). Checkout recipe for skimming can be found under [Skimming](https://github.com/KIT-CMS/KITHiggsToTauTau/wiki/Skimming) section.
 
 First, examples are given how to test the skimming configuration on single files of data and MC samples. These examples can be run locally in your working directory. This is useful, since you can figure out this way, whether the skim will run properly. After this, you will learn how to manage existing and new datasets needed for your analysis. The relevant information on these datasets is stored in a database. Finally, instructions are given for a large-scale skim, since an analysis might need about 100 different datasets as input. These skims must be performed with grid-submission tools to be able to run the same task on several files in parallel.
 
@@ -20,7 +20,7 @@ cmsRun kSkimming_run2_cfg.py [<argument1>=<value1> <argument2>=<value2> ...]
 > ```
 > A (xrootd) path to a testfile for a given sample you find by [searching the sample in DAS](https://cmsweb.cern.ch/das/request?view=list&limit=50&instance=prod%2Fglobal&input=dataset%3D%2FDoubleMuon%2FRun2015C_25ns-16Dec2015-v1%2FMINIAOD), [clicking on *Files*](https://cmsweb.cern.ch/das/request?input=file%20dataset%3D/DoubleMuon/Run2015C_25ns-16Dec2015-v1/MINIAOD&instance=prod/global&idx=0&limit=10) and then [clicking on *Download*](https://cmsweb.cern.ch/das/download?lfn=/store/data/Run2015C_25ns/DoubleMuon/MINIAOD/16Dec2015-v1/20000/081A3AE2-ABB5-E511-9A0D-7845C4FC368C.root).
 > 
-> The nickname can be looked up in [Kappa/Skimming/higgsTauTau/samples/13TeV](https://github.com/KappaAnalysis/Kappa/tree/master/Skimming/higgsTauTau/samples/13TeV) and is essential for the steering of the skim (see also the section [New Datasets](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Performing-a-Skim#new-datasets)).
+> The nickname can be looked up in [Kappa/Skimming/higgsTauTau/samples/13TeV](https://github.com/KappaAnalysis/Kappa/tree/master/Skimming/higgsTauTau/samples/13TeV) and is essential for the steering of the skim (see also the section [New Datasets](https://github.com/KIT-CMS/KITHiggsToTauTau/wiki/Performing-a-Skim#new-datasets)).
 > 
 > The global tag is different for simulation and data. The most recently used versions can be looked up in [Kappa/Skimming/higgsTauTau/crabConfig.py](https://github.com/KappaAnalysis/Kappa/blob/master/Skimming/higgsTauTau/crabConfig.py#L95). A complete list of global tags is found in the [SWGuideFrontierConditions TWiki](https://twiki.cern.ch/twiki/bin/view/CMSPublic/SWGuideFrontierConditions).
 
@@ -57,7 +57,7 @@ In most cases, the output of this step is a file named `kappaTuple.root` in the 
 ```bash
 HiggsToTauTauAnalysis.py -i <path/to/kappaTuple.root> --nick <nickname> ...
 ```
-It is essential to specify `--nick` here, as the nickname will not be found, because it is by default parsed from the filename, and a wrong Artus configuration might be picked up. Also note, that the executable `HiggsToTauTauAnalysis.py` is not available in the [skimming setup](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Skimming). Make sure, that you use the same Kappa version in the [analysis setup](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Analysis), that you used for producing the skim `kappaTuple.root` and that it is correctly compiled (using `make -BC $CMSSW_BASE/src/Kappa/Dataformats/test`).
+It is essential to specify `--nick` here, as the nickname will not be found, because it is by default parsed from the filename, and a wrong Artus configuration might be picked up. Also note, that the executable `HiggsToTauTauAnalysis.py` is not available in the [skimming setup](https://github.com/KIT-CMS/KITHiggsToTauTau/wiki/Skimming). Make sure, that you use the same Kappa version in the [analysis setup](https://github.com/KIT-CMS/KITHiggsToTauTau/wiki/Analysis), that you used for producing the skim `kappaTuple.root` and that it is correctly compiled (using `make -BC $CMSSW_BASE/src/Kappa/Dataformats/test`).
 
 # Scripts and Code to Use
 
@@ -555,7 +555,7 @@ There is also a script [checkOnCrabJobs.py](https://github.com/KappaAnalysis/Kap
 
 ## Trouble-shooting
 
-CRAB writes log output to the same place as the ROOT output files (which is different compared to Grid-Control). You should log in to the NAF (see [Getting Started - Accounts](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Getting-Started#accounts) and [Bash and SSH](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Bash-and-SSH)) and digest the log files there. The most convenient way might be to use the midnight commander.
+CRAB writes log output to the same place as the ROOT output files (which is different compared to Grid-Control). You should log in to the NAF (see [Getting Started - Accounts](https://github.com/KIT-CMS/KITHiggsToTauTau/wiki/Getting-Started#accounts) and [Bash and SSH](https://github.com/KIT-CMS/KITHiggsToTauTau/wiki/Bash-and-SSH)) and digest the log files there. The most convenient way might be to use the midnight commander.
 ```bash
 cd /pnfs/desy.de/cms/tier2/store/user/$USER/higgs-kit/skimming/<date>...
 mc

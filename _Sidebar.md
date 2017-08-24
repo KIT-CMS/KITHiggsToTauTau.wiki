@@ -1,36 +1,36 @@
 # General
 
-- [Software Packages](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Software-Packages)
-- [Location of files](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Location-of-files)
-- [Useful scripts and helpers](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Useful-scripts-and-helpers)
-- [Coding Style Guidelines](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/CodingStyle)
+- [Software Packages](https://github.com/KIT-CMS/KITHiggsToTauTau/wiki/Software-Packages)
+- [Location of files](https://github.com/KIT-CMS/KITHiggsToTauTau/wiki/Location-of-files)
+- [Useful scripts and helpers](https://github.com/KIT-CMS/KITHiggsToTauTau/wiki/Useful-scripts-and-helpers)
+- [Coding Style Guidelines](https://github.com/KIT-CMS/KITHiggsToTauTau/wiki/CodingStyle)
 
 # Analysis Setup
 
-1. [Skimming checkout recipes](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Skimming)
-1. [Analysis](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Analysis)
-1. [Post-processing](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Post-processing)
+1. [Skimming checkout recipes](https://github.com/KIT-CMS/KITHiggsToTauTau/wiki/Skimming)
+1. [Analysis](https://github.com/KIT-CMS/KITHiggsToTauTau/wiki/Analysis)
+1. [Post-processing](https://github.com/KIT-CMS/KITHiggsToTauTau/wiki/Post-processing)
 
 # Tutorials
 
-- [Getting Started](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Getting-Started)
-- [Bash and SSH](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Bash-and-SSH)
-- [Performing a Skim](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Performing-a-Skim)
-- [Running Artus](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Running-Artus)
-- [Synchronisation](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Synchronisation)
-- [SVFit tools](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/SVFit-tools)
-- [HarryPlotter](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/HarryPlotter)
-- [Comparisons and Checks](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Comparisons-and-Checks)
-- [Git and GitHub](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Git-and-GitHub)
-- [C++](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Cpp)
-- [Python](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Python)
-- [CMSSW](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/CMSSW)
-- [Batch Systems and the Grid](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Batch-Systems-and-the-Grid)
+- [Getting Started](https://github.com/KIT-CMS/KITHiggsToTauTau/wiki/Getting-Started)
+- [Bash and SSH](https://github.com/KIT-CMS/KITHiggsToTauTau/wiki/Bash-and-SSH)
+- [Performing a Skim](https://github.com/KIT-CMS/KITHiggsToTauTau/wiki/Performing-a-Skim)
+- [Running Artus](https://github.com/KIT-CMS/KITHiggsToTauTau/wiki/Running-Artus)
+- [Synchronisation](https://github.com/KIT-CMS/KITHiggsToTauTau/wiki/Synchronisation)
+- [SVFit tools](https://github.com/KIT-CMS/KITHiggsToTauTau/wiki/SVFit-tools)
+- [HarryPlotter](https://github.com/KIT-CMS/KITHiggsToTauTau/wiki/HarryPlotter)
+- [Comparisons and Checks](https://github.com/KIT-CMS/KITHiggsToTauTau/wiki/Comparisons-and-Checks)
+- [Git and GitHub](https://github.com/KIT-CMS/KITHiggsToTauTau/wiki/Git-and-GitHub)
+- [C++](https://github.com/KIT-CMS/KITHiggsToTauTau/wiki/Cpp)
+- [Python](https://github.com/KIT-CMS/KITHiggsToTauTau/wiki/Python)
+- [CMSSW](https://github.com/KIT-CMS/KITHiggsToTauTau/wiki/CMSSW)
+- [Batch Systems and the Grid](https://github.com/KIT-CMS/KITHiggsToTauTau/wiki/Batch-Systems-and-the-Grid)
 
 # Analyses
 
-- [Tau ES measurement](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Tau-ES-measurement)
-- [SM Higgs to Tau Tau Analysis](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/SM-Higgs-to-Tau-Tau-Analysis)
-- [SM Higgs to Tau Tau Analysis (Management)](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/SMTasks)
-- [CP and Polarisation Analysis](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/CP-and-Polarisation-Analysis)
-- [TODOs (cleaning up and more](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/TODOs-(cleaning-up-and-more))
+- [Tau ES measurement](https://github.com/KIT-CMS/KITHiggsToTauTau/wiki/Tau-ES-measurement)
+- [SM Higgs to Tau Tau Analysis](https://github.com/KIT-CMS/KITHiggsToTauTau/wiki/SM-Higgs-to-Tau-Tau-Analysis)
+- [SM Higgs to Tau Tau Analysis (Management)](https://github.com/KIT-CMS/KITHiggsToTauTau/wiki/SMTasks)
+- [CP and Polarisation Analysis](https://github.com/KIT-CMS/KITHiggsToTauTau/wiki/CP-and-Polarisation-Analysis)
+- [TODOs (cleaning up and more](https://github.com/KIT-CMS/KITHiggsToTauTau/wiki/TODOs-(cleaning-up-and-more))

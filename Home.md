@@ -1,6 +1,6 @@
 Welcome to the KITHiggsToTauTau wiki!
 =======
-This wiki contains all documentation related to the analysis performed with the code in the [cms-analysis/HiggsAnalysis-KITHiggsToTauTau](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau) repository.
+This wiki contains all documentation related to the analysis performed with the code in the [KIT-CMS/KITHiggsToTauTau](https://github.com/KIT-CMS/KITHiggsToTauTau) repository.
 
 # Editing
 

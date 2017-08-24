@@ -4,7 +4,7 @@ There are several possibilities to access the reconstructed di-tau mass in the K
 
 The most easy, but computing intensive way is to run Svfit within the `producer:SvfitProducer` and directly use the results in the output.
 
-The behaviour is configured in [data/ArtusConfigs/Includes/settingsSvfit.json](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/blob/master/data/ArtusConfigs/Includes/settingsSvfit.json). 
+The behaviour is configured in [data/ArtusConfigs/Includes/settingsSvfit.json](https://github.com/KIT-CMS/KITHiggsToTauTau/blob/master/data/ArtusConfigs/Includes/settingsSvfit.json). 
 ##### Reading in Cache files with pre-calculated Svfit values
 
 By specifying a "SvfitCacheFile", usually sample-dependent, the SvfitProducer first tries to retrieve the result of the Svfit calculation from this cache file. In case of cache misses, there are three options
@@ -23,7 +23,7 @@ To achieve this, use
 "SvfitCacheMissBehaviour" : "recalculate"
 ```
 
-These results can be collected by [svfitCacheTreeMerge.py](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/blob/master/scripts/svfitCacheTreeMerge.py):
+These results can be collected by [svfitCacheTreeMerge.py](https://github.com/KIT-CMS/KITHiggsToTauTau/blob/master/scripts/svfitCacheTreeMerge.py):
 ```bash
 svfitCacheTreeMerge.py -i /nfs/dust/cms/user/$USER/htautau/artus/2016-08-12_artus/merged/ -o /pnfs/desy.de/cms/tier2/store/user/$USER/higgs-kit/MergedCaches2016v4/ [--previous-cache /pnfs/desy.de/cms/tier2/store/user/$USER/higgs-kit/MergedCaches2016v3/]
 ```

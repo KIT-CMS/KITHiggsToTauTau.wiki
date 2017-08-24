@@ -1,6 +1,6 @@
 # C++ Executable
 
-The Higgs analysis code provides a [single C++ executable](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/blob/master/bin/HiggsToTauTauAnalysis.cc), which takes as options only a JSON configuration and a log level setting.
+The Higgs analysis code provides a [single C++ executable](https://github.com/KIT-CMS/KITHiggsToTauTau/blob/master/bin/HiggsToTauTauAnalysis.cc), which takes as options only a JSON configuration and a log level setting.
 
 ```bash
 HiggsToTauTauAnalysis -h
@@ -12,14 +12,14 @@ The call of this executable is wrapped by a Python script which provides more fu
 gdb --args HiggsToTauTauAnalysis <config.json>
 ```
 
-See [C++ tutorial](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Cpp) for more information.
+See [C++ tutorial](https://github.com/KIT-CMS/KITHiggsToTauTau/wiki/Cpp) for more information.
 
-Only in very rare cases it is needed to implement changes directly for this executable. Developments rather consist of changes to Artus processors, see [Software Packages](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Software-Packages).
+Only in very rare cases it is needed to implement changes directly for this executable. Developments rather consist of changes to Artus processors, see [Software Packages](https://github.com/KIT-CMS/KITHiggsToTauTau/wiki/Software-Packages).
 
 
 # Python wrapper
 
-A [python wrapper](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/blob/master/scripts/HiggsToTauTauAnalysis.py) building on top of a more general [Artus version](https://github.com/artus-analysis/Artus/blob/master/Configuration/python/artusWrapper.py) is provided. Again here, this script only needs changes/developments in very rare cases.
+A [python wrapper](https://github.com/KIT-CMS/KITHiggsToTauTau/blob/master/scripts/HiggsToTauTauAnalysis.py) building on top of a more general [Artus version](https://github.com/artus-analysis/Artus/blob/master/Configuration/python/artusWrapper.py) is provided. Again here, this script only needs changes/developments in very rare cases.
 
 ```bash
 HiggsToTauTauAnalysis.py -h
@@ -33,7 +33,7 @@ HiggsToTauTauAnalysis.py -c <config.json> -i <input>
 
 Here, `<input>` denotes input ROOT files, file lists to ROOT files or paths to a directory of ROOT files (or a mixture of them).
 
-However, in practice, an analysis configuration is constructed from multiple JSON configuration files. The complete settings for `-c` and `-p` is usually collected in [data/ArtusWrapperConfigs](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/tree/master/data/ArtusWrapperConfigs). Filelists for the inputs are collected in [data/Samples](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/tree/master/data/Samples). Thus, a more realistic call could look like the following one:
+However, in practice, an analysis configuration is constructed from multiple JSON configuration files. The complete settings for `-c` and `-p` is usually collected in [data/ArtusWrapperConfigs](https://github.com/KIT-CMS/KITHiggsToTauTau/tree/master/data/ArtusWrapperConfigs). Filelists for the inputs are collected in [data/Samples](https://github.com/KIT-CMS/KITHiggsToTauTau/tree/master/data/Samples). Thus, a more realistic call could look like the following one:
 
 ```bash
 HiggsToTauTauAnalysis.py @HiggsAnalysis/KITHiggsToTauTau/data/ArtusWrapperConfigs/<config.cfg> -i HiggsAnalysis/KITHiggsToTauTau/data/Samples/<list.txt>
@@ -77,7 +77,7 @@ Make sure, the grid-control executable `go.py` is in the `$PATH`
 ```bash
 which go.py
 ```
-and that you use the [correct version of grid-control](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/search?q=grid-control). This should normally be ensured by using the default [checkout recipe](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Analysis#checkout-recipe) and by [sourcing the ini script](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Analysis#regular-analysis-setups).
+and that you use the [correct version of grid-control](https://github.com/KIT-CMS/KITHiggsToTauTau/search?q=grid-control). This should normally be ensured by using the default [checkout recipe](https://github.com/KIT-CMS/KITHiggsToTauTau/wiki/Analysis#checkout-recipe) and by [sourcing the ini script](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Analysis#regular-analysis-setups).
 
 The artus wrapper is able to set of grid-control configurations for various batch systems. The most commonly used system is the [NAF batch system, called BIRD](http://it.desy.de/services/computing_infrastructure/bird_cluster_general_purpose_batch_farm/index_eng.html). When you are logged in to a NAF portal, you can access this system by simply specifying
 ```batch
@@ -173,7 +173,7 @@ Access to files via xrootd does not work as reliable as via dcap, although dcap 
 	cd $CMSSW_BASE/src/HiggsAnalysis/KITHiggsToTauTau && scram b clean
 	cd $CMSSW_BASE/src && scram b -j 4 USER_CXXFLAGS="-g"
 	```
-	 to facilitate more advanced debugging of the code. Find more information (e.g. about GDB) [here](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/wiki/Cpp).
+	 to facilitate more advanced debugging of the code. Find more information (e.g. about GDB) [here](https://github.com/KIT-CMS/KITHiggsToTauTau/wiki/Cpp).
 
 ## Batch mode
 1. ### First assumption: Artus is wrongly configured or there is a bug in Artus code.
@@ -188,7 +188,7 @@ Access to files via xrootd does not work as reliable as via dcap, although dcap 
 2. ### Second assumption: Problems with the batch system.
 	In this case it is useful to check the [error codes of grid-control](https://ekptrac.physik.uni-karlsruhe.de/trac/grid-control/wiki/ErrorCodes). You should have a look at the log outputs of grid-control located in `<path/to/work directory>/workdir/output/job_<number>` in case job number `<number>` fails. Most probably you will find a hint at the end of `gc.stdout` (or in `gc.stderr`).
 
-	When running in the Grid, a common problem is, that libraries are not accessable due to symlinks to absolute paths that do not exist on the Grid nodes. In these cases, grid-control jobs fail with error code 127. The problem is solved by re-running the [ini script](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau/blob/master/scripts/ini_KITHiggsToTauTauAnalysis.sh). Make sure, that `${CMSSW_BASE}/external/${SCRAM_ARCH}/lib/libKappa.so` points to a relative path. Unfortunately, the complete GC task is lost, when this problem occurs. You need to start from re-initialising GC again.
+	When running in the Grid, a common problem is, that libraries are not accessable due to symlinks to absolute paths that do not exist on the Grid nodes. In these cases, grid-control jobs fail with error code 127. The problem is solved by re-running the [ini script](https://github.com/KIT-CMS/KITHiggsToTauTau/blob/master/scripts/ini_KITHiggsToTauTauAnalysis.sh). Make sure, that `${CMSSW_BASE}/external/${SCRAM_ARCH}/lib/libKappa.so` points to a relative path. Unfortunately, the complete GC task is lost, when this problem occurs. You need to start from re-initialising GC again.
 
 In case some jobs fail, they can be collected by [getFailedJobOutputs.py](https://github.com/artus-analysis/Artus/blob/master/Configuration/scripts/getFailedJobOutputs.py) into a single directory to ease digesting the errors:
 ```bash

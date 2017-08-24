@@ -120,7 +120,7 @@ Since the CERN jabber is discontinued, the main communication channel is a Skype
 Ask PhD students for commit rights in the following repositories by telling them your GitHub username.
 
 - [Artus](https://github.com/artus-analysis/Artus)
-- [KITHiggsToTauTau](https://github.com/cms-analysis/HiggsAnalysis-KITHiggsToTauTau)
+- [KITHiggsToTauTau](https://github.com/KIT-CMS/KITHiggsToTauTau)
 - [Kappa](https://github.com/KappaAnalysis/Kappa)
 - [KappaTools](https://github.com/KappaAnalysis/KappaTools)
 
