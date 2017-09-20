@@ -19,32 +19,28 @@ Only in very rare cases it is needed to implement changes directly for this exec
 
 # Python wrapper
 
-A [python wrapper](https://github.com/KIT-CMS/KITHiggsToTauTau/blob/master/scripts/HiggsToTauTauAnalysis.py) building on top of a more general [Artus version](https://github.com/artus-analysis/Artus/blob/master/Configuration/python/artusWrapper.py) is provided. Again here, this script only needs changes/developments in very rare cases.
+A [python wrapper](https://github.com/KIT-CMS/KITHiggsToTauTau/blob/master/scripts/HiggsToTauTauAnalysis.py) is provided. Again here, this script only needs changes/developments in very rare cases.
 
 ```bash
 HiggsToTauTauAnalysis.py -h
 ```
 
-The c++ call `HiggsToTauTauAnalysis <config.json>` is equivalent to
+It is called with at least two arguments:
 
 ```bash
-HiggsToTauTauAnalysis.py -c <config.json> -i <input>
+HiggsToTauTauAnalysis.py -i <input> -a <analysis>
 ```
 
-Here, `<input>` denotes input ROOT files, file lists to ROOT files or paths to a directory of ROOT files (or a mixture of them).
+Here, `<input>` denotes input ROOT files, file lists to ROOT files or paths to a directory of ROOT files (or a mixture of them). Filelists for the inputs are collected in [data/Samples](https://github.com/KIT-CMS/KITHiggsToTauTau/tree/master/data/Samples).
 
-However, in practice, an analysis configuration is constructed from multiple JSON configuration files. The complete settings for `-c` and `-p` is usually collected in [data/ArtusWrapperConfigs](https://github.com/KIT-CMS/KITHiggsToTauTau/tree/master/data/ArtusWrapperConfigs). Filelists for the inputs are collected in [data/Samples](https://github.com/KIT-CMS/KITHiggsToTauTau/tree/master/data/Samples). Thus, a more realistic call could look like the following one:
-
-```bash
-HiggsToTauTauAnalysis.py @HiggsAnalysis/KITHiggsToTauTau/data/ArtusWrapperConfigs/<config.cfg> -i HiggsAnalysis/KITHiggsToTauTau/data/Samples/<list.txt>
-```
+`<analysis>` is used to provide a python module which returns the configuration dictionary depending on the intended analysis. Those modules are commonly stored in [python/data/ArtusConfigs](https://github.com/KIT-CMS/KITHiggsToTauTau/tree/master/python/data/ArtusConfigs). `<analysis>` takes either the path to the base file of the config, the corresponding Python import string or the analysis nickname if [registered in the wrapper](https://github.com/KIT-CMS/KITHiggsToTauTau/blob/master/python/higgstotautauanalysiswrapper.py#L261-L266).
 
 > **A specific example**
 > 
-> The 2015 synchonisation analysis is performed using the following command:
+> The Run II MSSM analysis is performed using the following command:
 > ```bash
 >
-> HiggsToTauTauAnalysis.py @HiggsAnalysis/KITHiggsToTauTau/data/ArtusWrapperConfigs/Sync13TeV.cfg -i HiggsAnalysis/KITHiggsToTauTau/data/Samples/DCAP_sample_SUSYGluGluToHToTauTauM160_RunIISpring15MiniAODv2_74X_13TeV_MINIAOD_pythia8_recent.txt [-f 1]
+> HiggsToTauTauAnalysis.py -a mssm -i HiggsAnalysis/KITHiggsToTauTau/data/Samples/XROOTD_collection_MSSM_Run2Analysis_Summer16.txt [-f 1]
 > ```
 >
 > When you specify `-f 1`, Artus processes only one file from the file list.
@@ -108,12 +104,11 @@ The directory `<path/to/work directory>/output` contains both the ROOT output fi
 
 > **A specific example**
 > 
-> The 2015 baseline analysis can be run with:
+> The Run II MSSM analysis can be run with:
 > ```bash
 >
-> HiggsToTauTauAnalysis.py [-b --work <project name>] @HiggsAnalysis/KITHiggsToTauTau/data/ArtusWrapperConfigs/Run2Analysis.cfg -i HiggsAnalysis/KITHiggsToTauTau/data/Samples/DCAP_collection_SM_Run2Analysis_Fall15.txt
+> HiggsToTauTauAnalysis.py [-b --work <project name>] -a mssm -i HiggsAnalysis/KITHiggsToTauTau/data/Samples/XROOTD_collection_MSSM_Run2Analysis_Summer16.txt
 > ```
-> Beware that the above example runs on a (very!) large number of input files and has a complicated structure, which is driven by the complexity of the analysis.
 
 Commands are proposed for merging the outputs into single files per processed sample.
 ```
@@ -122,6 +117,13 @@ artusMergeOutputs.py [-n <number of parallel processes>] <path/to/work directory
 The this creates a new directory `<path/to/work directory>/merged`. Although, both the outputs in `<path/to/work directory>/output` and the ones in `<path/to/work directory>/merged` and be used in the same way for the following post-processing/plotting steps. It is recommended to use the merged files, as they allow for a faster processing later on.
 
 The batch mode of the artus wrapper allows the simultaneous processing of different samples, which is forbidden in the interactive mode. Each batch job then processes only inputs of one sample. A sample is defined by a nickname.
+
+If running on the Freiburg batch system [NEMO](https://www.bwhpc-c5.de/wiki/index.php/Category:BwForCluster_NEMO), set the wall time to less than 24h, e.g.
+```bash
+HiggsToTauTauAnalysis.py -b freiburg --wall-time 20:00 -a mssm -i HiggsAnalysis/KITHiggsToTauTau/data/Samples/XROOTD_collection_MSSM_Run2Analysis_Summer16.txt
+```
+The virtual machines on this cluster are restarted every 24 hours and therefore jobs with this wall time or more won't be schedulded.
+
 
 ### Running jobs in Aachen
 
