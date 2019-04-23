@@ -25,3 +25,39 @@ Manipulation of all sorts of JSON configurations can be done using the Artus wra
 
 - Print JSON configs: [`jsonTools.py <JSON configs>`](https://github.com/artus-analysis/Artus/blob/master/Utility/scripts/jsonTools.py)
 - Compare JSON configs: [`artusConfigDiff.py -h`](https://github.com/artus-analysis/Artus/blob/master/Configuration/scripts/artusConfigDiff.py)
+
+### Renewable Kerberos Tickets and AFS Tokens
+
+By default, on the NAF(2) and on lxplus, you get a kerberos ticket and AFS token, which is only valid for one day. By putting the following code into your .bashrc/.bash_profile file, your ticket will automatically be renewed each 6 hours. This works at the NAF for two weeks.
+
+``` 
+    renewablekinit() {  
+	while true; 
+	do  
+		kinit -R
+		aklog
+		sleep 21600
+	done
+    }
+    kinit -l 48h -r 100d
+    renewablekinit &
+```
+
+### Kerberos Tickets + Screen issues on NAF2
+
+For security reasons, NAF2 deletes the kerberos credentials from the /tmp/ directory after some time, if all active sessions are closed. This breaks e.g. grid-control running in an detached session. You can copy the credentials cache from /tmp to your home directory to circumvent this behavior.
+
+`
+    source cp_krb5.sh
+`
+
+cp_krb5.sh
+
+```
+    #! /bin/sh
+    CREDENTIAL_PATH=${KRB5CCNAME/FILE:/}
+    # Move to Home
+    cp ${CREDENTIAL_PATH} ${HOME}/$(basename $CREDENTIAL_PATH)
+    # Reset KRB5CCNAME
+    export KRB5CCNAME=FILE:${HOME}/$(basename $CREDENTIAL_PATH)</verbatim>
+```
