@@ -16,7 +16,7 @@ cmsRun kSkimming_run2_cfg.py [<argument1>=<value1> <argument2>=<value2> ...]
 > cmsRun kSkimming_run2_cfg.py \
 > testfile=root://xrootd.unl.edu//store/data/Run2015C_25ns/DoubleMuon/MINIAOD/16Dec2015-v1/20000/081A3AE2-ABB5-E511-9A0D-7845C4FC368C.root \
 > nickname=DoubleMuon_Run2015C25ns_16Dec2015v1_13TeV_MINIAOD \
-> globalTag=76X_dataRun2_16Dec2015_v0
+> globalTag=76X_dataRun2_16Dec2015_v0 #this is deprecated syntax. Please check VBF example below
 > ```
 > A (xrootd) path to a testfile for a given sample you find by [searching the sample in DAS](https://cmsweb.cern.ch/das/request?view=list&limit=50&instance=prod%2Fglobal&input=dataset%3D%2FDoubleMuon%2FRun2015C_25ns-16Dec2015-v1%2FMINIAOD), [clicking on *Files*](https://cmsweb.cern.ch/das/request?input=file%20dataset%3D/DoubleMuon/Run2015C_25ns-16Dec2015-v1/MINIAOD&instance=prod/global&idx=0&limit=10) and then [clicking on *Download*](https://cmsweb.cern.ch/das/download?lfn=/store/data/Run2015C_25ns/DoubleMuon/MINIAOD/16Dec2015-v1/20000/081A3AE2-ABB5-E511-9A0D-7845C4FC368C.root).
 > 
@@ -24,32 +24,14 @@ cmsRun kSkimming_run2_cfg.py [<argument1>=<value1> <argument2>=<value2> ...]
 > 
 > The global tag is different for simulation and data. The most recently used versions can be looked up in [Kappa/Skimming/higgsTauTau/crabConfig.py](https://github.com/KappaAnalysis/Kappa/blob/master/Skimming/higgsTauTau/crabConfig.py#L95). A complete list of global tags is found in the [SWGuideFrontierConditions TWiki](https://twiki.cern.ch/twiki/bin/view/CMSPublic/SWGuideFrontierConditions).
 
-> ## Example: skimming of one file of a DY MC sample
-> ### miniAOD, Fall15:
+> ## Example: skimming of one file of a VBF MC sample
+> ### miniAOD, Fall17:
 > ```bash
-> cd $CMSSW_BASE/src/Kappa/Skimming/higgsTauTau/
-> cmsRun kSkimming_run2_cfg.py \
-> testfile=root://cms-xrd-global.cern.ch//store/mc/RunIIFall15MiniAODv2/DYJetsToLL_M-50_TuneCUETP8M1_13TeV-madgraphMLM-pythia8/MINIAODSIM/PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext1-v1/10000/004544CB-6DD8-E511-97E4-0026189438F6.root \
-> nickname=DYJetsToLLM50_RunIIFall15MiniAODv2_PU25nsData2015v1_13TeV_MINIAOD_madgraph-pythia8 \
-> globalTag=76X_mcRun2_asymptotic_RunIIFall15DR76_v1
-> ```
-> 
-> ### miniAOD, Spring16:
-> ```bash
-> cd $CMSSW_BASE/src/Kappa/Skimming/higgsTauTau/
-> cmsRun kSkimming_run2_cfg.py \
-> testfile=root://cms-xrd-global.cern.ch//store/mc/RunIISpring16MiniAODv2/DYJetsToLL_M-50_TuneCUETP8M1_13TeV-madgraphMLM-pythia8/MINIAODSIM/PUSpring16_80X_mcRun2_asymptotic_2016_miniAODv2_v0_ext1-v1/00000/00F0B3DC-211B-E611-A6A0-001E67248A39.root \
-> nickname=DYJetsToLLM50_RunIISpring16MiniAODv2_PUSpring16_13TeV_MINIAOD_madgraph-pythia8_ext1 \
-> globalTag=80X_mcRun2_asymptotic_2016_miniAODv2_v1
-> ```
-> 
-> ### miniAOD, Summer16:
-> ```bash
-> cd $CMSSW_BASE/src/Kappa/Skimming/higgsTauTau/
-> cmsRun kSkimming_run2_cfg.py \
-> testfile=root://cms-xrd-global.cern.ch//store/mc/RunIISummer16MiniAODv2/DYJetsToLL_M-50_TuneCUETP8M1_13TeV-madgraphMLM-pythia8/MINIAODSIM/PUMoriond17_80X_mcRun2_asymptotic_2016_TrancheIV_v6_ext1-v2/60000/CEAB3688-1CC7-E611-8BC3-C4346BBCB6A8.root \
-> nickname=DYJetsToLLM50_RunIISummer16MiniAODv2_PUMoriond17_13TeV_MINIAOD_madgraph-pythia8_ext1 \
-> globalTag=80X_mcRun2_asymptotic_2016_TrancheIV_v8
+> cmsRun Kappa/Skimming/higgsTauTau/kSkimming_run2_cfg_KappaOnly.py mode=local \
+> testfile='/store/mc/RunIIFall17MiniAODv2/VBFHToTauTau_M125_13TeV_powheg_pythia8/MINIAODSIM/PU2017_12Apr2018_94X_mc2017_realistic_v14-v1/90000/E04EE70F-B643-E811-9970-0CC47ABB5178.root \
+> nickname=VBFHToTauTauM125_RunIIFall17MiniAODv2_PU2017_13TeV_MINIAOD_powheg-pythia8_v1 \
+> usePostMiniAODSequences=True \
+> maxevents=100
 > ```
 > 
 
