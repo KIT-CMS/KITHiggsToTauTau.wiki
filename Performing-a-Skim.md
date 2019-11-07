@@ -680,11 +680,20 @@ The retrieved files have to be configured in Artus.
 
 ## Pile-up Weights
 
-Pile-up weights are determined using [puWeightCalc.py](https://github.com/artus-analysis/Artus/blob/master/KappaAnalysis/scripts/puWeightCalc.py):
+First run Artus with the MC files and the config [Run2PileUpReweighting2017_base.py](https://github.com/KIT-CMS/KITHiggsToTauTau/blob/reduced_trigger_objects/python/data/ArtusConfigs/Run2PileUpReweighting2017_base.py) (usable for all eras)
 
+Check instruction on this [TWiki](https://twiki.cern.ch/twiki/bin/viewauth/CMS/PileupJSONFileforData), especially for the part concerning data. Also get the latest pileup textfile from the indicated source.
+
+The pileup distribution of data is retrieved with the pileupCalc.py script of CMSSW. For example like:
 ```bash
-puWeightCalc.py -h
+pileupCalc.py -i <GoldenJSONtextfile> --inputLumiJSON pileup_latest_2018.txt --calcMode true --minBiasXsec 69200 --maxPileupBin 200 --numPileupBins 2000 MyDataPileupHistogram2016_90200_17SeptEarlyReReco2018ABC_PromptEraD_2000Bins.root
 ```
+Set the number of bins to 2000 if you derive inclusive weights or to 200 if you derive sample specific weights.
+
+For the next step adapt the script [HiggsAnalysis/KITHiggsToTauTau/scripts/pileup_reweighting.py](https://github.com/KIT-CMS/KITHiggsToTauTau/blob/reduced_trigger_objects/scripts/pileup_reweighting.py) to load the correct input files, i.e. the data distribution derived in the previous step, the MC samples from the Artus run.
+Also set the number of bins.
+For inclusive measurements you can hadd all mc to some made up sample name and run the script for this.
+In this case, comment out the dbs related part in the script, which just creates an additional file that is not needed.
 
 ## Cross Sections
 
